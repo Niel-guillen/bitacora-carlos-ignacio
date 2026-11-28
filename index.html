@@ -11,7 +11,7 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script>
-    tailwind.config = {
+    if (window.tailwind) tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -53,29 +53,26 @@
 </head>
 <body class="bg-sand-50 text-navy-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
 
-  <!-- ===================================================================== -->
-  <!-- CONFIGURACIÓN DE FIREBASE FIRESTORE (TIEMPO REAL MULTI-DISPOSITIVO)   -->
-  <!-- ===================================================================== -->
   <script>
     window.BITACORA_CONFIG = {
       babyName: "Carlos Ignacio Guillén",
+      babyId: "carlos_ignacio_guillen",
       firebase: {
-        ENABLED: false, // <-- Cambia a true cuando pegues tus credenciales reales
-        apiKey: "PEGA_AQUI_TU_API_KEY",
-        authDomain: "PEGA_AQUI_TU_PROYECTO.firebaseapp.com",
-        projectId: "PEGA_AQUI_TU_PROJECT_ID",
-        storageBucket: "PEGA_AQUI_TU_PROYECTO.appspot.com",
-        messagingSenderId: "PEGA_AQUI_TU_SENDER_ID",
-        appId: "PEGA_AQUI_TU_APP_ID",
+        ENABLED: true,
+        apiKey: "AIzaSyCQzE77XLxPCseGzLAElGzGLU3ms_P-m9A",
+        authDomain: "bitacora-carlos-ignacio.firebaseapp.com",
+        projectId: "bitacora-carlos-ignacio",
+        storageBucket: "bitacora-carlos-ignacio.firebasestorage.app",
+        messagingSenderId: "136711760578",
+        appId: "1:136711760578:web:9cf34a8f330ce894b5a95b",
         docPath: "bitacoras/carlos_ignacio_guillen"
       }
     };
   </script>
 
-  <!-- MODAL / PANTALLA DE ACCESO (CUIDADOR / GOOGLE) -->
-  <div id="authScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-900/70 backdrop-blur-xs">
-    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xl">
-      <div class="flex items-center justify-between mb-6">
+  <div id="authScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-900/70 backdrop-blur-sm overflow-y-auto">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-xl my-auto">
+      <div class="flex items-center justify-between mb-5">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-xl bg-navy-800 text-baby-200 flex items-center justify-center">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -87,18 +84,20 @@
             <h1 class="text-lg font-bold text-navy-900 dark:text-white leading-tight">Carlos Ignacio Guillén</h1>
           </div>
         </div>
-        <button onclick="toggleDarkMode()" title="Modo Nocturno" class="p-2 rounded-lg bg-sand-100 dark:bg-slate-800 text-navy-800 dark:text-baby-200 hover:bg-baby-100 dark:hover:bg-slate-700 transition cursor-pointer">
+        <button type="button" onclick="toggleDarkMode()" title="Modo Nocturno" class="p-2 rounded-lg bg-sand-100 dark:bg-slate-800 text-navy-800 dark:text-baby-200 hover:bg-baby-100 dark:hover:bg-slate-700 transition cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
           </svg>
         </button>
       </div>
 
-      <p class="text-xs text-slate-600 dark:text-slate-300 mb-5 leading-relaxed">
-        Ingresa con tu cuenta de <strong>Google</strong> o registra tus datos como cuidador para firmar cada toma, pañal, control o dosis en la bitácora.
+      <p class="text-xs text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+        Entra con tu cuenta de <strong>Google</strong> para ver y registrar tomas, pañales, controles y dosis en tiempo real.
       </p>
 
-      <button type="button" onclick="loginWithGoogle()" class="w-full mb-4 py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-sand-50 dark:bg-slate-800 hover:bg-baby-50 dark:hover:bg-slate-700 flex items-center justify-center gap-2.5 text-sm font-semibold text-navy-900 dark:text-white transition cursor-pointer">
+      <div id="authError" class="hidden mb-4 rounded-xl border border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/30 p-3 text-xs text-rose-700 dark:text-rose-300 leading-relaxed"></div>
+
+      <button type="button" id="googleBtn" onclick="loginWithGoogle()" class="w-full py-3 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-sand-50 dark:bg-slate-800 hover:bg-baby-50 dark:hover:bg-slate-700 flex items-center justify-center gap-2.5 text-sm font-semibold text-navy-900 dark:text-white transition cursor-pointer disabled:opacity-60">
         <svg class="w-4 h-4" viewBox="0 0 24 24">
           <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.54-1.14 2.85-2.4 3.72v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.22z"/>
           <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
@@ -107,36 +106,9 @@
         </svg>
         Continuar con Google
       </button>
-
-      <div class="relative flex py-2 items-center mb-4">
-        <div class="flex-grow border-t border-slate-200 dark:border-slate-700"></div>
-        <span class="flex-shrink mx-3 text-[11px] uppercase tracking-wider text-slate-400 font-medium">o acceso de cuidador</span>
-        <div class="flex-grow border-t border-slate-200 dark:border-slate-700"></div>
-      </div>
-
-      <form id="caregiverForm" onsubmit="handleCaregiverLogin(event)" class="space-y-3">
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold mb-1 text-navy-800 dark:text-slate-200">Nombre *</label>
-            <input type="text" id="firstNameInput" required placeholder="Ej. Carlos" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-baby-400" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1 text-navy-800 dark:text-slate-200">Apellido *</label>
-            <input type="text" id="lastNameInput" required placeholder="Ej. Guillén" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-baby-400" />
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1 text-navy-800 dark:text-slate-200">Correo electrónico *</label>
-          <input type="email" id="emailInput" required placeholder="cuidador@correo.com" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-baby-400" />
-        </div>
-        <button type="submit" class="w-full mt-2 py-2.5 px-4 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-sm font-semibold transition cursor-pointer">
-          Entrar a la Bitácora
-        </button>
-      </form>
     </div>
   </div>
 
-  <!-- TOP NAVBAR -->
   <header class="sticky top-0 z-30 bg-navy-900 text-white border-b border-navy-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
@@ -150,10 +122,10 @@
             <span class="font-bold text-sm sm:text-base tracking-tight truncate">Bitácora de Carlos Ignacio Guillén</span>
             <span id="syncStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
               <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <span id="syncText">Local + Offline listo</span>
+              <span id="syncText">Conectando...</span>
             </span>
           </div>
-          <p id="activeUserLabel" class="text-[11px] text-baby-200/80 truncate">Cargando cuidador...</p>
+          <p id="activeUserLabel" class="text-[11px] text-baby-200/80 truncate">Sin sesión iniciada</p>
         </div>
       </div>
 
@@ -169,52 +141,33 @@
           </svg>
         </button>
         <button onclick="openAuthModal()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-baby-400/15 hover:bg-baby-400/25 text-baby-200 border border-baby-400/30 transition cursor-pointer">
-          Cambiar
+          Cuenta
         </button>
       </div>
     </div>
 
-    <!-- NAVIGATION TABS -->
     <div class="bg-navy-800 border-t border-white/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto no-scrollbar">
         <button data-tab="insights" onclick="switchTab('insights')" class="tab-btn active-tab py-3 px-4 text-xs sm:text-sm font-semibold border-b-2 border-baby-400 text-white whitespace-nowrap flex items-center gap-2 cursor-pointer">
-          <svg class="w-4 h-4 text-baby-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
-          </svg>
           Insights 360°
         </button>
         <button data-tab="feeding" onclick="switchTab('feeding')" class="tab-btn py-3 px-4 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap flex items-center gap-2 cursor-pointer">
-          <svg class="w-4 h-4 text-baby-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
           Alimentación y Pañales
         </button>
         <button data-tab="growth" onclick="switchTab('growth')" class="tab-btn py-3 px-4 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap flex items-center gap-2 cursor-pointer">
-          <svg class="w-4 h-4 text-baby-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/>
-          </svg>
           Peso y Talla
         </button>
         <button data-tab="meds" onclick="switchTab('meds')" class="tab-btn py-3 px-4 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap flex items-center gap-2 cursor-pointer">
-          <svg class="w-4 h-4 text-baby-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
-          </svg>
           Tratamientos Médicos
         </button>
         <button data-tab="reports" onclick="switchTab('reports')" class="tab-btn py-3 px-4 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap flex items-center gap-2 cursor-pointer">
-          <svg class="w-4 h-4 text-baby-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-          </svg>
           Reportes Pediatra
         </button>
       </div>
     </div>
   </header>
 
-  <!-- MAIN CONTAINER -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-
-    <!-- KPI CARDS ROW (ALWAYS VISIBLE) -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="flat-card rounded-2xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-4">
         <div class="flex items-center justify-between mb-2">
@@ -231,11 +184,7 @@
       <div class="flat-card rounded-2xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-4">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Última Toma</span>
-          <span class="w-8 h-8 rounded-lg bg-sand-100 dark:bg-slate-800 text-navy-800 dark:text-baby-300 flex items-center justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-          </span>
+          <span class="w-8 h-8 rounded-lg bg-sand-100 dark:bg-slate-800 text-navy-800 dark:text-baby-300 flex items-center justify-center text-xs font-bold">HR</span>
         </div>
         <div id="kpiSinceLast" class="text-2xl font-extrabold text-navy-900 dark:text-white">--:--</div>
         <p id="kpiLastDetail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">Sin tomas aún</p>
@@ -258,23 +207,14 @@
       <div class="flat-card rounded-2xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-4">
         <div class="flex items-center justify-between mb-2">
           <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Pañales Hoy</span>
-          <span class="w-8 h-8 rounded-lg bg-sand-100 dark:bg-slate-800 text-navy-800 dark:text-baby-300 flex items-center justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-            </svg>
-          </span>
+          <span class="w-8 h-8 rounded-lg bg-sand-100 dark:bg-slate-800 text-navy-800 dark:text-baby-300 flex items-center justify-center text-xs font-bold">PÑ</span>
         </div>
         <div id="kpiDiapersToday" class="text-2xl font-extrabold text-navy-900 dark:text-white">0</div>
         <p id="kpiDiapersBreakdown" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">0 pipí · 0 popó · 0 ambos</p>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- TAB 0: INSIGHTS 360° (RESUMEN INTEGRAL EN TIEMPO REAL)              -->
-    <!-- =================================================================== -->
     <section id="tab-insights" class="tab-panel space-y-6">
-
-      <!-- EXECUTIVE PULSE BANNER -->
       <div class="rounded-2xl bg-navy-900 text-white border border-navy-800 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="space-y-1.5 max-w-2xl">
           <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-baby-400/15 border border-baby-400/30 text-baby-200 text-[11px] font-bold uppercase tracking-wider">
@@ -293,20 +233,11 @@
         </div>
       </div>
 
-      <!-- 4 CLINICAL & OPERATIONAL INSIGHT CARDS -->
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-        <!-- Card 1: Feeding Pattern -->
         <div class="flat-card rounded-2xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between space-y-3">
           <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-baby-500 dark:text-baby-400">Nutrición · 7 Días</span>
-              <span class="w-7 h-7 rounded-lg bg-baby-100 dark:bg-navy-800 text-navy-800 dark:text-baby-300 flex items-center justify-center">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-                </svg>
-              </span>
-            </div>
-            <p id="insAvgDailyOz" class="text-2xl font-extrabold text-navy-900 dark:text-white">0.0 oz/día</p>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-baby-500 dark:text-baby-400">Nutrición · 7 Días</span>
+            <p id="insAvgDailyOz" class="text-2xl font-extrabold text-navy-900 dark:text-white mt-2">0.0 oz/día</p>
             <p id="insAvgPerFeed" class="text-xs text-slate-600 dark:text-slate-300 mt-1">Promedio por toma: -- oz</p>
           </div>
           <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
@@ -315,18 +246,10 @@
           </div>
         </div>
 
-        <!-- Card 2: Hydration & Diapers -->
         <div class="flat-card rounded-2xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between space-y-3">
           <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-baby-500 dark:text-baby-400">Hidratación · 24h</span>
-              <span class="w-7 h-7 rounded-lg bg-sand-100 dark:bg-slate-800 text-navy-800 dark:text-baby-300 flex items-center justify-center">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                </svg>
-              </span>
-            </div>
-            <p id="insDiapers24h" class="text-2xl font-extrabold text-navy-900 dark:text-white">0 pañales</p>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-baby-500 dark:text-baby-400">Hidratación · 24h</span>
+            <p id="insDiapers24h" class="text-2xl font-extrabold text-navy-900 dark:text-white mt-2">0 pañales</p>
             <p id="insDiaperStatus" class="text-xs text-slate-600 dark:text-slate-300 mt-1">Calculando ritmo de eliminación...</p>
           </div>
           <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
@@ -335,18 +258,10 @@
           </div>
         </div>
 
-        <!-- Card 3: Anthropometry / Growth -->
         <div class="flat-card rounded-2xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between space-y-3">
           <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-baby-500 dark:text-baby-400">Crecimiento Actual</span>
-              <span class="w-7 h-7 rounded-lg bg-baby-100 dark:bg-navy-800 text-navy-800 dark:text-baby-300 flex items-center justify-center">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
-                </svg>
-              </span>
-            </div>
-            <p id="insLatestWeightHeight" class="text-2xl font-extrabold text-navy-900 dark:text-white">-- kg · -- cm</p>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-baby-500 dark:text-baby-400">Crecimiento Actual</span>
+            <p id="insLatestWeightHeight" class="text-2xl font-extrabold text-navy-900 dark:text-white mt-2">-- kg · -- cm</p>
             <p id="insGrowthVelocity" class="text-xs text-slate-600 dark:text-slate-300 mt-1">Ganancia: -- g/día</p>
           </div>
           <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
@@ -355,18 +270,10 @@
           </div>
         </div>
 
-        <!-- Card 4: Medical Treatments -->
         <div class="flat-card rounded-2xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between space-y-3">
           <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-baby-500 dark:text-baby-400">Tratamientos Médicos</span>
-              <span class="w-7 h-7 rounded-lg bg-sand-100 dark:bg-slate-800 text-navy-800 dark:text-baby-300 flex items-center justify-center">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                </svg>
-              </span>
-            </div>
-            <p id="insNextMedTitle" class="text-lg font-extrabold text-navy-900 dark:text-white truncate">Sin pendientes</p>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-baby-500 dark:text-baby-400">Tratamientos Médicos</span>
+            <p id="insNextMedTitle" class="text-lg font-extrabold text-navy-900 dark:text-white mt-2 truncate">Sin pendientes</p>
             <p id="insNextMedTime" class="text-xs text-slate-600 dark:text-slate-300 mt-1">Todos los tratamientos al día</p>
           </div>
           <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
@@ -376,9 +283,7 @@
         </div>
       </div>
 
-      <!-- ANALYTICS CHARTS ROW -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- 7-Day Volume Bar Chart -->
         <div class="lg:col-span-7 flat-card rounded-2xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-5 sm:p-6">
           <div class="flex items-center justify-between mb-4">
             <div>
@@ -392,7 +297,6 @@
           </div>
         </div>
 
-        <!-- Milk Mix + Caregiver Activity -->
         <div class="lg:col-span-5 flat-card rounded-2xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-5 sm:p-6 flex flex-col justify-between space-y-5">
           <div>
             <h3 class="text-base font-bold text-navy-900 dark:text-white">Distribución por Tipo de Leche</h3>
@@ -409,12 +313,11 @@
         </div>
       </div>
 
-      <!-- RECENT CONSOLIDATED FEED -->
       <div class="flat-card rounded-2xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-5 sm:p-6">
         <div class="flex items-center justify-between mb-4">
           <div>
             <h3 class="text-base font-bold text-navy-900 dark:text-white">Últimos Movimientos en la Bitácora</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Vista rápida de los 5 registros más recientes</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Vista rápida de los registros más recientes</p>
           </div>
           <button onclick="switchTab('feeding')" class="text-xs font-bold text-navy-800 dark:text-baby-300 hover:underline cursor-pointer">
             Ver historial completo →
@@ -422,24 +325,13 @@
         </div>
         <div id="insRecentActivityList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
-
     </section>
 
-    <!-- =================================================================== -->
-    <!-- TAB 1: ALIMENTACIÓN Y PAÑALES                                      -->
-    <!-- =================================================================== -->
     <section id="tab-feeding" class="tab-panel hidden space-y-6">
       <div id="repeatLastBanner" class="hidden rounded-2xl bg-sand-100 dark:bg-slate-900 border border-sand-200 dark:border-slate-800 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-navy-800 text-baby-200 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-            </svg>
-          </div>
-          <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-navy-700 dark:text-baby-300">Acceso Rápido · Madrugada</p>
-            <p id="repeatLastText" class="text-sm font-semibold text-navy-900 dark:text-white">Repetir última toma...</p>
-          </div>
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-navy-700 dark:text-baby-300">Acceso Rápido · Madrugada</p>
+          <p id="repeatLastText" class="text-sm font-semibold text-navy-900 dark:text-white">Repetir última toma...</p>
         </div>
         <div class="flex items-center gap-2">
           <button onclick="preloadLastFeedForm()" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold hover:bg-baby-50 dark:hover:bg-slate-700 transition cursor-pointer">
@@ -521,7 +413,6 @@
             </form>
           </div>
 
-          <!-- 1-TAP DIAPER LOGGER -->
           <div class="flat-card rounded-2xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-5">
             <h3 class="text-sm font-bold text-navy-900 dark:text-white mb-3">Cambio de Pañal (1 Toque)</h3>
             <div class="grid grid-cols-3 gap-2.5">
@@ -538,7 +429,6 @@
           </div>
         </div>
 
-        <!-- RIGHT COLUMN: TIMELINE & FILTER BY CAREGIVER -->
         <div class="lg:col-span-7">
           <div class="flat-card rounded-2xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-5 sm:p-6">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
@@ -564,9 +454,6 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- TAB 2: PESO Y TALLA                                                 -->
-    <!-- =================================================================== -->
     <section id="tab-growth" class="tab-panel hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-4 space-y-6">
@@ -631,9 +518,6 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- TAB 3: TRATAMIENTOS MÉDICOS                                        -->
-    <!-- =================================================================== -->
     <section id="tab-meds" class="tab-panel hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5">
@@ -684,9 +568,6 @@
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- TAB 4: REPORTES PARA EL PEDIATRA (WHATSAPP + PDF)                  -->
-    <!-- =================================================================== -->
     <section id="tab-reports" class="tab-panel hidden space-y-6">
       <div class="flat-card rounded-2xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -704,15 +585,9 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <button onclick="copyWhatsAppSummary()" class="py-3 px-4 rounded-xl bg-navy-800 hover:bg-navy-700 text-white text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer">
-            <svg class="w-4 h-4 text-baby-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
-            </svg>
             Copiar Resumen para WhatsApp
           </button>
           <button onclick="downloadPdfReport()" class="py-3 px-4 rounded-xl border-2 border-navy-800 dark:border-baby-400 text-navy-900 dark:text-baby-200 hover:bg-baby-50 dark:hover:bg-navy-800 text-sm font-bold flex items-center justify-center gap-2 transition cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-            </svg>
             Descargar Reporte en PDF
           </button>
         </div>
@@ -723,10 +598,8 @@
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- UNDO TOAST BANNER (6 SECONDS) -->
   <div id="undoBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md rounded-2xl bg-navy-900 text-white border border-baby-400/40 px-4 py-3 shadow-2xl flex items-center justify-between gap-3">
     <span id="undoMessage" class="text-xs font-semibold truncate">Registro guardado</span>
     <button onclick="undoLastAction()" class="px-3 py-1 rounded-lg bg-baby-400 text-navy-900 text-xs font-extrabold shrink-0 hover:bg-baby-200 transition cursor-pointer">
@@ -734,10 +607,8 @@
     </button>
   </div>
 
-  <!-- SIMPLE TOAST -->
   <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 rounded-xl bg-navy-800 text-white border border-baby-400/30 px-4 py-2.5 text-xs font-semibold shadow-lg"></div>
 
-  <!-- FIREBASE MODULAR SDK + OFFLINE/CLOUD SYNC ENGINE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -750,17 +621,18 @@
     import {
       getAuth,
       GoogleAuthProvider,
-      signInWithPopup
+      signInWithPopup,
+      onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const STORAGE_KEYS = {
-      user: 'bitacora_ci_user_v3',
-      events: 'bitacora_ci_events_v3',
-      growth: 'bitacora_ci_growth_v3',
-      meds: 'bitacora_ci_meds_v3',
-      queue: 'bitacora_ci_queue_v3',
-      dark: 'bitacora_ci_dark_v3',
-      updatedAt: 'bitacora_ci_updated_v3'
+      user: 'bitacora_ci_user_v4',
+      events: 'bitacora_ci_events_v4',
+      growth: 'bitacora_ci_growth_v4',
+      meds: 'bitacora_ci_meds_v4',
+      queue: 'bitacora_ci_queue_v4',
+      dark: 'bitacora_ci_dark_v4',
+      updatedAt: 'bitacora_ci_updated_v4'
     };
 
     let state = {
@@ -781,6 +653,18 @@
       auth: null,
       docRef: null
     };
+
+    function showAuthError(msg) {
+      const box = document.getElementById('authError');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function clearAuthError() {
+      const box = document.getElementById('authError');
+      if (box) box.classList.add('hidden');
+    }
 
     async function initFirebaseIfEnabled() {
       const cfg = window.BITACORA_CONFIG?.firebase;
@@ -805,48 +689,76 @@
         try {
           await enableIndexedDbPersistence(state.db);
         } catch (err) {
-          console.warn("Persistencia IndexedDB ya activa o no soportada:", err.code);
+          console.warn("Persistencia IndexedDB:", err.code);
         }
 
         const parts = (cfg.docPath || "bitacoras/carlos_ignacio_guillen").split("/");
         state.docRef = doc(state.db, parts[0], parts[1]);
         state.cloudReady = true;
 
-        onSnapshot(state.docRef, (snap) => {
-          if (snap.exists()) {
-            const remote = snap.data();
-            const remoteUpdated = remote.updatedAt || 0;
-            if (remoteUpdated > state.updatedAt && state.queue.length === 0) {
-              state.events = Array.isArray(remote.events) ? remote.events : [];
-              state.growth = Array.isArray(remote.growth) ? remote.growth : [];
-              state.meds = Array.isArray(remote.meds) ? remote.meds : [];
-              state.updatedAt = remoteUpdated;
-              persistLocalOnly();
-              refreshAllUI();
-            }
-          } else if (state.events.length || state.growth.length || state.meds.length) {
-            pushStateToCloud();
+        onAuthStateChanged(state.auth, (firebaseUser) => {
+          if (firebaseUser) {
+            state.user = {
+              fullName: firebaseUser.displayName || firebaseUser.email,
+              email: firebaseUser.email,
+              provider: 'google'
+            };
+            localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(state.user));
+            renderAuthOrMain();
+            startFirestoreListener();
+          } else {
+            state.user = null;
+            localStorage.removeItem(STORAGE_KEYS.user);
+            renderAuthOrMain();
           }
-          updateSyncBadge();
-        }, (error) => {
-          console.error("Error de escucha Firestore:", error);
           updateSyncBadge();
         });
 
-        if (navigator.onLine && state.queue.length > 0) {
+        if (navigator.onLine && state.queue.length > 0 && state.auth.currentUser) {
           await pushStateToCloud();
         }
       } catch (e) {
-        console.error("No se pudo inicializar Firebase:", e);
+        console.error("Error inicializando Firebase:", e);
+        showAuthError("No se pudo conectar con Firebase. Revisa la configuración del proyecto.");
       }
       updateSyncBadge();
     }
 
+    let unsubscribeSnapshot = null;
+
+    function startFirestoreListener() {
+      if (unsubscribeSnapshot || !state.docRef) return;
+      unsubscribeSnapshot = onSnapshot(state.docRef, (snap) => {
+        if (snap.exists()) {
+          const remote = snap.data();
+          const remoteUpdated = remote.updatedAt || 0;
+          if (remoteUpdated > state.updatedAt && state.queue.length === 0) {
+            state.events = Array.isArray(remote.events) ? remote.events : [];
+            state.growth = Array.isArray(remote.growth) ? remote.growth : [];
+            state.meds = Array.isArray(remote.meds) ? remote.meds : [];
+            state.updatedAt = remoteUpdated;
+            persistLocalOnly();
+            refreshAllUI();
+          }
+        } else if (state.events.length || state.growth.length || state.meds.length) {
+          pushStateToCloud();
+        }
+        updateSyncBadge();
+      }, (error) => {
+        console.error("Error de escucha Firestore:", error);
+        if (error.code === 'permission-denied') {
+          showAuthError("Tu correo no tiene permisos en Firestore o faltan reglas de seguridad.");
+        }
+        updateSyncBadge();
+      });
+    }
+
     async function pushStateToCloud() {
-      if (!state.cloudReady || !state.docRef || !navigator.onLine) return false;
+      if (!state.cloudReady || !state.docRef || !navigator.onLine || !state.auth?.currentUser) return false;
       try {
         await setDoc(state.docRef, {
           babyName: window.BITACORA_CONFIG.babyName,
+          babyId: window.BITACORA_CONFIG.babyId,
           events: state.events,
           growth: state.growth,
           meds: state.meds,
@@ -884,7 +796,7 @@
       }
 
       updateSyncBadge();
-      if (state.cloudReady && navigator.onLine) {
+      if (state.cloudReady && navigator.onLine && state.auth?.currentUser) {
         pushStateToCloud();
       }
     }
@@ -899,99 +811,6 @@
         state.updatedAt = parseInt(localStorage.getItem(STORAGE_KEYS.updatedAt) || '0', 10);
       } catch (e) {
         console.error('Error leyendo almacenamiento local:', e);
-      }
-    }
-
-    function seedInitialSamplesIfEmpty() {
-      if (state.events.length === 0 && state.growth.length === 0 && state.meds.length === 0 && !window.BITACORA_CONFIG?.firebase?.ENABLED) {
-        const now = Date.now();
-        const day = 86400 * 1000;
-        state.events = [
-          {
-            id: 'ev-1',
-            kind: 'feed',
-            timestamp: new Date(now - 2 * 3600 * 1000).toISOString(),
-            ounces: 3.5,
-            feedType: 'Leche Materna',
-            intervalHours: 3,
-            note: 'Buena toma',
-            caregiver: 'Carlos Guillén'
-          },
-          {
-            id: 'ev-2',
-            kind: 'diaper',
-            timestamp: new Date(now - 1.5 * 3600 * 1000).toISOString(),
-            diaperType: 'Pipí',
-            caregiver: 'Claudia'
-          },
-          {
-            id: 'ev-3',
-            kind: 'feed',
-            timestamp: new Date(now - 5.2 * 3600 * 1000).toISOString(),
-            ounces: 4.0,
-            feedType: 'Fórmula',
-            intervalHours: 3,
-            note: 'Se quedó dormido',
-            caregiver: 'Claudia'
-          },
-          {
-            id: 'ev-4',
-            kind: 'diaper',
-            timestamp: new Date(now - 6 * 3600 * 1000).toISOString(),
-            diaperType: 'Ambos',
-            caregiver: 'Carlos Guillén'
-          },
-          {
-            id: 'ev-5',
-            kind: 'feed',
-            timestamp: new Date(now - 1 * day - 3 * 3600 * 1000).toISOString(),
-            ounces: 3.5,
-            feedType: 'Leche Materna',
-            intervalHours: 3,
-            note: '',
-            caregiver: 'Claudia'
-          },
-          {
-            id: 'ev-6',
-            kind: 'feed',
-            timestamp: new Date(now - 2 * day - 4 * 3600 * 1000).toISOString(),
-            ounces: 3.0,
-            feedType: 'Ambas',
-            intervalHours: 3,
-            note: '',
-            caregiver: 'Carlos Guillén'
-          }
-        ];
-        state.growth = [
-          {
-            id: 'gr-1',
-            date: new Date(now - 14 * day).toISOString().split('T')[0],
-            weightKg: 3.85,
-            heightCm: 51.5,
-            note: 'Control inicial',
-            caregiver: 'Carlos Guillén'
-          },
-          {
-            id: 'gr-2',
-            date: new Date().toISOString().split('T')[0],
-            weightKg: 4.25,
-            heightCm: 53.2,
-            note: 'Control quincenal',
-            caregiver: 'Carlos Guillén'
-          }
-        ];
-        state.meds = [
-          {
-            id: 'med-1',
-            name: 'Vitamina D3',
-            dose: '5 gotas',
-            frequencyHours: 24,
-            lastDoseAt: new Date(now - 6 * 3600 * 1000).toISOString(),
-            note: '1 vez al día',
-            caregiver: 'Claudia'
-          }
-        ];
-        persistLocalOnly();
       }
     }
 
@@ -1011,7 +830,7 @@
     function renderAuthOrMain() {
       const authScreen = document.getElementById('authScreen');
       const label = document.getElementById('activeUserLabel');
-      if (state.user) {
+      if (state.user && state.user.email) {
         authScreen.classList.add('hidden');
         label.textContent = `Cuidador: ${state.user.fullName} (${state.user.email})`;
       } else {
@@ -1021,69 +840,40 @@
     }
 
     window.openAuthModal = function () {
-      if (state.user) {
-        document.getElementById('firstNameInput').value = state.user.firstName || '';
-        document.getElementById('lastNameInput').value = state.user.lastName || '';
-        document.getElementById('emailInput').value = state.user.email || '';
-      }
+      clearAuthError();
       document.getElementById('authScreen').classList.remove('hidden');
     };
 
     window.loginWithGoogle = async function () {
-      if (state.cloudReady && state.auth) {
-        try {
-          const provider = new GoogleAuthProvider();
-          const res = await signInWithPopup(state.auth, provider);
-          const u = res.user;
-          const parts = (u.displayName || 'Cuidador Google').split(' ');
-          state.user = {
-            firstName: parts[0] || 'Cuidador',
-            lastName: parts.slice(1).join(' ') || '',
-            fullName: u.displayName || u.email,
-            email: u.email,
-            provider: 'google'
-          };
-          localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(state.user));
-          renderAuthOrMain();
-          refreshAllUI();
-          showToast(`Conectado con Google: ${state.user.fullName}`);
+      clearAuthError();
+      const btn = document.getElementById('googleBtn');
+      if (btn) btn.disabled = true;
+
+      try {
+        if (!state.auth) {
+          showAuthError("Firebase Auth no está inicializado.");
           return;
-        } catch (err) {
-          console.warn("Google Auth popup no disponible o cancelado, usando acceso rápido:", err.message);
         }
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: 'select_account' });
+        const res = await signInWithPopup(state.auth, provider);
+        const u = res.user;
+        state.user = {
+          fullName: u.displayName || u.email,
+          email: u.email,
+          provider: 'google'
+        };
+        localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(state.user));
+        renderAuthOrMain();
+        startFirestoreListener();
+        refreshAllUI();
+        showToast(`Conectado como ${state.user.fullName}`);
+      } catch (err) {
+        console.error("Error al iniciar sesión con Google:", err);
+        showAuthError(`No se pudo iniciar sesión con Google (${err.code || err.message}). Verifica que el dominio esté autorizado en Firebase.`);
+      } finally {
+        if (btn) btn.disabled = false;
       }
-
-      state.user = {
-        firstName: 'Carlos',
-        lastName: 'Guillén',
-        fullName: 'Carlos Guillén',
-        email: 'cuidador@bitacora.app',
-        provider: 'google-local'
-      };
-      localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(state.user));
-      renderAuthOrMain();
-      refreshAllUI();
-      showToast('Sesión iniciada');
-    };
-
-    window.handleCaregiverLogin = function (e) {
-      e.preventDefault();
-      const firstName = document.getElementById('firstNameInput').value.trim();
-      const lastName = document.getElementById('lastNameInput').value.trim();
-      const email = document.getElementById('emailInput').value.trim();
-      if (!firstName || !lastName || !email) return;
-
-      state.user = {
-        firstName,
-        lastName,
-        fullName: `${firstName} ${lastName}`,
-        email,
-        provider: 'caregiver'
-      };
-      localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(state.user));
-      renderAuthOrMain();
-      refreshAllUI();
-      showToast(`Bienvenido, ${firstName}`);
     };
 
     function getCaregiverName() {
@@ -1101,17 +891,17 @@
       if (!navigator.onLine) {
         dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
         text.textContent = `Offline · ${pending} pendiente${pending === 1 ? '' : 's'}`;
-      } else if (state.cloudReady) {
+      } else if (state.cloudReady && state.auth?.currentUser) {
         if (pending > 0) {
           dot.className = 'w-1.5 h-1.5 rounded-full bg-baby-400 animate-pulse';
-          text.textContent = `Subiendo a nube (${pending})...`;
+          text.textContent = `Subiendo (${pending})...`;
         } else {
           dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
           text.textContent = 'En vivo · Sincronizado';
         }
       } else {
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-baby-400';
-        text.textContent = 'Modo Local + Offline activo';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
+        text.textContent = 'Inicia sesión con Google';
       }
     }
 
@@ -1119,20 +909,11 @@
       const icon = document.getElementById('syncIcon');
       if (icon) icon.classList.add('animate-spin');
 
-      if (state.cloudReady && navigator.onLine) {
+      if (state.cloudReady && navigator.onLine && state.auth?.currentUser) {
         const ok = await pushStateToCloud();
-        if (manual) showToast(ok ? 'Bitácora sincronizada en la nube' : 'Guardado localmente (reintentando nube)');
-      } else {
-        setTimeout(() => {
-          if (!state.cloudReady) {
-            state.queue = [];
-            localStorage.setItem(STORAGE_KEYS.queue, JSON.stringify([]));
-          }
-          updateSyncBadge();
-          if (manual) {
-            showToast(navigator.onLine ? 'Datos locales al día' : 'Sin conexión: cambios guardados en cola offline');
-          }
-        }, 300);
+        if (manual) showToast(ok ? 'Bitácora sincronizada en la nube' : 'Reintentando sincronización');
+      } else if (manual) {
+        showToast('Inicia sesión con Google para sincronizar en la nube');
       }
       if (icon) setTimeout(() => icon.classList.remove('animate-spin'), 350);
     };
@@ -1363,9 +1144,6 @@
       document.getElementById('kpiDiapersBreakdown').textContent = `${peeCount} pipí · ${poopCount} popó · ${bothCount} ambos`;
     }
 
-    // =========================================================================
-    // INSIGHTS 360° RENDERING & ANALYTICS
-    // =========================================================================
     function renderInsightsTab() {
       const now = Date.now();
       const dayMs = 86400 * 1000;
@@ -1379,7 +1157,6 @@
       const allDiapers = state.events.filter(e => e.kind === 'diaper').sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
       const diapers24h = allDiapers.filter(d => new Date(d.timestamp).getTime() >= last24h);
 
-      // 1. Feeding Insights
       const totalOz7d = feeds7d.reduce((acc, f) => acc + (parseFloat(f.ounces) || 0), 0);
       const activeDays = Math.max(1, Math.min(7, new Set(feeds7d.map(f => new Date(f.timestamp).toDateString())).size || 1));
       const avgDailyOz = totalOz7d / activeDays;
@@ -1390,7 +1167,6 @@
         ? `Promedio por toma: ${avgPerFeed.toFixed(1)} oz (${feeds7d.length} tomas en 7d)`
         : 'Sin tomas registradas en los últimos 7 días';
 
-      // Real average interval between consecutive feeds
       let avgIntervalStr = 'Intervalo real: --';
       if (allFeeds.length >= 2) {
         const sample = allFeeds.slice(0, 8);
@@ -1415,7 +1191,6 @@
         ? `Predomina: ${dominantMilk[0]}`
         : 'Sin datos';
 
-      // 2. Hydration / Diaper Insights
       document.getElementById('insDiapers24h').textContent = `${diapers24h.length} pañal${diapers24h.length === 1 ? '' : 'es'}`;
       const wet24h = diapers24h.filter(d => d.diaperType === 'Pipí' || d.diaperType === 'Ambos').length;
       document.getElementById('insDiaperStatus').textContent = diapers24h.length > 0
@@ -1431,7 +1206,6 @@
         ? `Pipí: ${formatTimeAgo(new Date(lastPee.timestamp))}`
         : 'Pipí: --';
 
-      // 3. Growth Insights
       const sortedGrowth = [...state.growth].sort((a, b) => new Date(a.date) - new Date(b.date));
       if (sortedGrowth.length > 0) {
         const latestG = sortedGrowth[sortedGrowth.length - 1];
@@ -1452,7 +1226,6 @@
         document.getElementById('insLastGrowthDate').textContent = 'Último control: --';
       }
 
-      // 4. Medications Insights
       document.getElementById('insActiveMedsCount').textContent = `${state.meds.length} tratamiento${state.meds.length === 1 ? '' : 's'} activo${state.meds.length === 1 ? '' : 's'}`;
       if (state.meds.length > 0) {
         const upcoming = state.meds.map(m => {
@@ -1470,7 +1243,6 @@
         document.getElementById('insNextMedTime').textContent = 'No hay tratamientos activos';
       }
 
-      // 5. Executive Headline
       const oz24h = feeds24h.reduce((s, f) => s + (parseFloat(f.ounces) || 0), 0);
       const lastFeed = allFeeds[0];
       const nextFeedText = lastFeed
@@ -1479,7 +1251,6 @@
       document.getElementById('insightHeadline').textContent = `Carlos Ignacio acumula ${oz24h.toFixed(1)} oz y ${diapers24h.length} pañales en las últimas 24 horas.`;
       document.getElementById('insightSubheadline').textContent = `Ritmo promedio de ${avgDailyOz.toFixed(1)} oz/día (${avgPerFeed.toFixed(1)} oz por toma) · ${nextFeedText}.`;
 
-      // 6. Caregiver breakdown
       const cgBox = document.getElementById('insCaregiverBreakdown');
       const recentEvents = state.events.filter(e => new Date(e.timestamp).getTime() >= last7d);
       const cgCounts = {};
@@ -1508,7 +1279,6 @@
         cgBox.innerHTML = `<p class="text-slate-400">Sin actividad registrada en los últimos 7 días.</p>`;
       }
 
-      // 7. Recent 5 items
       const recentList = document.getElementById('insRecentActivityList');
       const topRecent = [...state.events].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)).slice(0, 6);
       if (topRecent.length) {
@@ -1545,7 +1315,6 @@
 
       document.getElementById('ins7dTotalBadge').textContent = `${totalOz7d.toFixed(1)} oz total`;
 
-      // Build last 7 days buckets
       const labels = [];
       const values = [];
       for (let i = 6; i >= 0; i--) {
@@ -1576,9 +1345,7 @@
           options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false }
-            },
+            plugins: { legend: { display: false } },
             scales: {
               x: { ticks: { color: textColor, font: { family: 'Montserrat', size: 11 } }, grid: { display: false } },
               y: { beginAtZero: true, ticks: { color: textColor, font: { family: 'Montserrat', size: 11 } }, grid: { color: gridColor } }
@@ -1626,7 +1393,7 @@
     function populateCaregiverFilter() {
       const select = document.getElementById('caregiverFilter');
       const currentVal = select.value;
-      const caregivers = new Set(['Carlos Guillén', 'Claudia']);
+      const caregivers = new Set();
       state.events.forEach(e => e.caregiver && caregivers.add(e.caregiver));
       if (state.user?.fullName) caregivers.add(state.user.fullName);
 
@@ -1654,7 +1421,7 @@
         .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="text-center py-10 text-xs text-slate-400">No hay registros que coincidan con el filtro seleccionado.</div>`;
+        container.innerHTML = `<div class="text-center py-10 text-xs text-slate-400">No hay registros aún.</div>`;
         return;
       }
 
@@ -1994,8 +1761,7 @@
         : 'Sin controles registrados';
 
       const medsLines = state.meds.length
-        ? state.meds.map(m => `- ${m.name}: ${m.dose} (cada ${m.frequencyHours}h)`).join('
-')
+        ? state.meds.map(m => `- ${m.name}: ${m.dose} (cada ${m.frequencyHours}h)`).join('\n')
         : '- Sin tratamientos activos';
 
       return [
@@ -2015,8 +1781,7 @@
         ``,
         `TRATAMIENTOS MÉDICOS`,
         medsLines
-      ].join('
-');
+      ].join('\n');
     }
 
     function renderReportPreview() {
@@ -2115,7 +1880,6 @@
     document.addEventListener('DOMContentLoaded', async () => {
       initTheme();
       loadState();
-      seedInitialSamplesIfEmpty();
       renderAuthOrMain();
       setNowInFeedForm();
       setNowInMedForm();
