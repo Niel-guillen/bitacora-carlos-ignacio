@@ -39,6 +39,7 @@ sprout: {
 600: '#2D6A4F',
 700: '#245A43',
 800: '#1B4332',
+900: '#133527',
 950: '#0B1F17',
 },
 peach: {
@@ -199,30 +200,52 @@ Ocultar
 </button>
 </div>
 </section>
+<!-- TAB 1: INICIO -->
+<section id="tab-insights" class="tab-panel space-y-5">
+<!-- Tarjeta "Ahora" -->
+<section id="nowHero" class="soft-card rounded-3xl p-5">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-extrabold uppercase tracking-wider text-sprout-600 dark:text-sprout-300">Próxima toma</span>
+<span id="heroNextBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200">—</span>
+</div>
+<div id="heroNextCountdown" class="font-display text-4xl font-extrabold tracking-tight text-sprout-800 dark:text-white mt-1">--</div>
+<p id="heroNextDetail" class="text-xs text-sprout-700/80 dark:text-sprout-200/80 mt-1">Registra la primera toma con el botón +</p>
+<div id="heroReminderRow" class="hidden flex gap-2 mt-3">
+<button type="button" onclick="scheduleNextFeedCalendar()" class="text-[11px] font-bold px-3 py-1.5 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">Agregar al calendario</button>
+<button type="button" onclick="testAlertSoundAndNotify('Próxima toma de ' + getBabyName() + ' lista')" class="text-[11px] font-bold px-3 py-1.5 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">Probar alarma</button>
+</div>
+<div class="grid grid-cols-2 gap-2.5 mt-4">
+<button type="button" onclick="toggleSleepQuick()" class="rounded-2xl bg-sprout-100 dark:bg-sprout-800 p-3 text-left cursor-pointer">
+<span class="block text-[11px] font-bold text-sprout-600 dark:text-sprout-300">Sueño</span>
+<span id="heroSleepText" class="block text-sm font-extrabold text-sprout-800 dark:text-white mt-0.5">Despierto</span>
+<span id="heroSleepAction" class="block text-[11px] font-semibold text-sprout-600/80 dark:text-sprout-300/80 mt-0.5">Toca si se durmió</span>
+</button>
+<button type="button" onclick="openQuickActionSheet('diaper')" class="rounded-2xl bg-sprout-100 dark:bg-sprout-800 p-3 text-left cursor-pointer">
+<span class="block text-[11px] font-bold text-sprout-600 dark:text-sprout-300">Último pañal</span>
+<span id="heroDiaperText" class="block text-sm font-extrabold text-sprout-800 dark:text-white mt-0.5">Sin registros</span>
+<span class="block text-[11px] font-semibold text-sprout-600/80 dark:text-sprout-300/80 mt-0.5">Toca para registrar</span>
+</button>
+</div>
+</section>
 <!-- Widgets Superiores Personalizados -->
-<section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-<div class="soft-card rounded-3xl p-4">
-<div class="flex items-center justify-between mb-2">
-<span id="kpiOzTitle" class="text-xs font-bold text-sprout-700 dark:text-sprout-300">Tomas de Carlos Ignacio</span>
-<span class="w-8 h-8 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-600 dark:text-sprout-300 flex items-center justify-center font-extrabold text-xs">oz</span>
+<section class="grid grid-cols-3 gap-2.5">
+<div class="soft-card rounded-2xl p-3.5 min-w-0">
+<span id="kpiOzTitle" class="block text-[11px] font-bold text-sprout-600 dark:text-sprout-300 truncate">Tomas hoy</span>
+<div class="text-xl font-extrabold text-sprout-800 dark:text-white mt-1 leading-tight"><span id="kpiOzToday">0.0</span><span class="text-xs font-bold"> oz</span></div>
+<p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80"><span id="kpiOz24h">0.0</span> oz en 24 h</p>
+<p id="kpiFeedCount" class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-0.5 truncate">0 tomas</p>
 </div>
-<div class="flex items-baseline gap-1.5">
-<span id="kpiOzToday" class="text-2xl font-extrabold text-sprout-800 dark:text-white">0.0</span>
-<span class="text-xs font-medium text-sprout-600/80 dark:text-sprout-300/80">/ <span id="kpiOz24h">0.0</span> oz (24h)</span>
+<div class="soft-card rounded-2xl p-3.5 min-w-0">
+<span id="kpiSleepTitle" class="block text-[11px] font-bold text-sprout-600 dark:text-sprout-300 truncate">Sueño hoy</span>
+<div id="kpiSleepToday" class="text-xl font-extrabold text-sprout-800 dark:text-white mt-1 leading-tight">0h 0m</div>
+<p id="kpiSleepStatus" class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-0.5 truncate">Sin siestas</p>
 </div>
-<p id="kpiFeedCount" class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1">0 tomas registradas hoy</p>
+<div class="soft-card rounded-2xl p-3.5 min-w-0">
+<span id="kpiDiaperTitle" class="block text-[11px] font-bold text-sprout-600 dark:text-sprout-300 truncate">Pañales hoy</span>
+<div id="kpiDiapersToday" class="text-xl font-extrabold text-sprout-800 dark:text-white mt-1 leading-tight">0</div>
+<p id="kpiDiapersBreakdown" class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-0.5 truncate">0 pipí · 0 popó</p>
 </div>
-<div class="soft-card rounded-3xl p-4">
-<div class="flex items-center justify-between mb-2">
-<span id="kpiSleepTitle" class="text-xs font-bold text-sprout-700 dark:text-sprout-300">Sueño de Carlos Ignacio</span>
-<span class="w-8 h-8 rounded-xl bg-sprout-200/70 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center">
-<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-</span>
-</div>
-<div id="kpiSleepToday" class="text-2xl font-extrabold text-sprout-800 dark:text-white">0h 0m</div>
-<p id="kpiSleepStatus" class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1 truncate">Despierto · Sin siesta activa</p>
-</div>
-<div id="nextFeedCard" class="soft-card rounded-3xl p-4 bg-sprout-100/80 dark:bg-sprout-800/60">
+<div id="nextFeedCard" class="hidden soft-card rounded-3xl p-4 bg-sprout-100/80 dark:bg-sprout-800/60">
 <div class="flex items-center justify-between mb-2">
 <span class="text-xs font-bold text-sprout-700 dark:text-sprout-200">Próxima Toma</span>
 <span id="nextFeedBadge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-sprout-200 dark:bg-sprout-700 text-sprout-800 dark:text-sprout-100">Aviso</span>
@@ -240,17 +263,8 @@ Tono
 </div>
 </div>
 </div>
-<div class="soft-card rounded-3xl p-4">
-<div class="flex items-center justify-between mb-2">
-<span id="kpiDiaperTitle" class="text-xs font-bold text-sprout-700 dark:text-sprout-300">Pañales de Carlos Ignacio</span>
-<span class="w-8 h-8 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-600 dark:text-sprout-300 flex items-center justify-center font-extrabold text-xs">PÑ</span>
-</div>
-<div id="kpiDiapersToday" class="text-2xl font-extrabold text-sprout-800 dark:text-white">0</div>
-<p id="kpiDiapersBreakdown" class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1">0 pipí · 0 popó · 0 ambos</p>
-</div>
 </section>
-<!-- TAB 1: INICIO -->
-<section id="tab-insights" class="tab-panel space-y-6">
+
 <div class="rounded-3xl bg-sprout-600 text-white p-5 sm:p-6 soft-pill flex flex-col lg:flex-row lg:items-center justify-between gap-4">
 <div class="space-y-1.5 max-w-2xl">
 <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sprout-100 text-[11px] font-bold uppercase tracking-wider">
@@ -707,6 +721,70 @@ Descargar PDF
 </button>
 </div>
 </nav>
+<!-- Hoja de acciones rápidas -->
+<div id="quickSheet" class="hidden fixed inset-0 z-50">
+<div class="absolute inset-0 bg-sprout-950/50 backdrop-blur-[2px]" onclick="closeQuickSheet()"></div>
+<div class="absolute inset-x-0 bottom-0 max-w-md mx-auto rounded-t-3xl bg-white dark:bg-sprout-900 px-5 pt-3 shadow-2xl max-h-[92vh] overflow-y-auto" style="padding-bottom: max(1.25rem, env(safe-area-inset-bottom));">
+<div class="w-10 h-1.5 rounded-full bg-sprout-200 dark:bg-sprout-700 mx-auto mb-4"></div>
+<!-- Menú -->
+<div id="qsMenu">
+<h3 class="font-display text-lg font-extrabold text-sprout-800 dark:text-white mb-3">¿Qué quieres registrar?</h3>
+<div class="grid grid-cols-2 gap-3">
+<button type="button" onclick="qsShow('feed')" class="h-28 rounded-3xl bg-sprout-600 text-white p-4 text-left flex flex-col justify-between cursor-pointer">
+<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v3l-2 3v10a2 2 0 002 2h4a2 2 0 002-2V9l-2-3V3"/></svg>
+<span><span class="block text-base font-extrabold">Toma</span><span id="qsFeedHint" class="block text-[11px] opacity-80">Igual a la última</span></span>
+</button>
+<button type="button" onclick="qsShow('diaper')" class="h-28 rounded-3xl bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-white p-4 text-left flex flex-col justify-between cursor-pointer">
+<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16l-1.5 6.5A5 5 0 0113.6 17h-3.2a5 5 0 01-4.9-3.5L4 7z"/></svg>
+<span><span class="block text-base font-extrabold">Pañal</span><span class="block text-[11px] opacity-70">Pipí, popó o ambos</span></span>
+</button>
+<button type="button" onclick="toggleSleepQuick(); closeQuickSheet();" class="h-28 rounded-3xl bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-white p-4 text-left flex flex-col justify-between cursor-pointer">
+<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+<span><span id="qsSleepLabel" class="block text-base font-extrabold">Se durmió</span><span id="qsSleepHint" class="block text-[11px] opacity-70">Inicia el cronómetro</span></span>
+</button>
+<button type="button" onclick="closeQuickSheet(); switchTab('meds');" class="h-28 rounded-3xl bg-peach-400/20 dark:bg-sprout-800 text-sprout-800 dark:text-white p-4 text-left flex flex-col justify-between cursor-pointer">
+<svg class="w-7 h-7 text-peach-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 20.5l10-10a4.95 4.95 0 10-7-7l-10 10a4.95 4.95 0 107 7zM8.5 8.5l7 7"/></svg>
+<span><span class="block text-base font-extrabold">Medicina</span><span class="block text-[11px] opacity-70">Dosis y tratamientos</span></span>
+</button>
+</div>
+</div>
+<!-- Toma rápida -->
+<div id="qsFeed" class="hidden">
+<div class="flex items-center justify-between mb-2">
+<button type="button" onclick="qsShow('menu')" class="text-sm font-bold text-sprout-600 dark:text-sprout-300 cursor-pointer">‹ Volver</button>
+<h3 class="font-display text-lg font-extrabold text-sprout-800 dark:text-white">Nueva toma</h3>
+<span class="w-14"></span>
+</div>
+<div class="flex items-center justify-center gap-5 py-3">
+<button type="button" onclick="qsStep(-0.5)" class="w-14 h-14 rounded-2xl bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-white text-3xl font-bold cursor-pointer">−</button>
+<div class="text-center min-w-[7rem]"><span id="qsOz" class="font-display text-6xl font-extrabold text-sprout-800 dark:text-white">3</span><span class="block text-xs font-bold text-sprout-600 dark:text-sprout-300 -mt-1">onzas</span></div>
+<button type="button" onclick="qsStep(0.5)" class="w-14 h-14 rounded-2xl bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-white text-3xl font-bold cursor-pointer">+</button>
+</div>
+<p class="text-[11px] font-bold uppercase tracking-wider text-sprout-600 dark:text-sprout-300 mt-2 mb-1.5">Tipo</p>
+<div class="grid grid-cols-3 gap-2"><button type="button" data-qs-group="type" data-qs-val="Leche Materna" onclick="qsPick('type','Leche Materna')" class="qs-chip py-2.5 px-3 rounded-xl text-sm font-bold cursor-pointer">Materna</button><button type="button" data-qs-group="type" data-qs-val="Fórmula" onclick="qsPick('type','Fórmula')" class="qs-chip py-2.5 px-3 rounded-xl text-sm font-bold cursor-pointer">Fórmula</button><button type="button" data-qs-group="type" data-qs-val="Ambas" onclick="qsPick('type','Ambas')" class="qs-chip py-2.5 px-3 rounded-xl text-sm font-bold cursor-pointer">Ambas</button></div>
+<p class="text-[11px] font-bold uppercase tracking-wider text-sprout-600 dark:text-sprout-300 mt-3 mb-1.5">¿Cuándo?</p>
+<div class="grid grid-cols-4 gap-2"><button type="button" data-qs-group="ago" data-qs-val="0" onclick="qsPick('ago','0')" class="qs-chip py-2.5 px-3 rounded-xl text-sm font-bold cursor-pointer">Ahora</button><button type="button" data-qs-group="ago" data-qs-val="15" onclick="qsPick('ago','15')" class="qs-chip py-2.5 px-3 rounded-xl text-sm font-bold cursor-pointer">-15m</button><button type="button" data-qs-group="ago" data-qs-val="30" onclick="qsPick('ago','30')" class="qs-chip py-2.5 px-3 rounded-xl text-sm font-bold cursor-pointer">-30m</button><button type="button" data-qs-group="ago" data-qs-val="60" onclick="qsPick('ago','60')" class="qs-chip py-2.5 px-3 rounded-xl text-sm font-bold cursor-pointer">-1h</button></div>
+<p class="text-[11px] font-bold uppercase tracking-wider text-sprout-600 dark:text-sprout-300 mt-3 mb-1.5">Próxima toma en</p>
+<div class="grid grid-cols-4 gap-2"><button type="button" data-qs-group="interval" data-qs-val="2" onclick="qsPick('interval','2')" class="qs-chip py-2.5 px-3 rounded-xl text-sm font-bold cursor-pointer">2 h</button><button type="button" data-qs-group="interval" data-qs-val="2.5" onclick="qsPick('interval','2.5')" class="qs-chip py-2.5 px-3 rounded-xl text-sm font-bold cursor-pointer">2½ h</button><button type="button" data-qs-group="interval" data-qs-val="3" onclick="qsPick('interval','3')" class="qs-chip py-2.5 px-3 rounded-xl text-sm font-bold cursor-pointer">3 h</button><button type="button" data-qs-group="interval" data-qs-val="3.5" onclick="qsPick('interval','3.5')" class="qs-chip py-2.5 px-3 rounded-xl text-sm font-bold cursor-pointer">3½ h</button></div>
+<button type="button" onclick="qsSaveFeed()" class="w-full mt-5 py-4 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-base font-extrabold cursor-pointer">Guardar toma</button>
+<button type="button" onclick="closeQuickSheet(); preloadLastFeedForm(); switchTab('feeding');" class="w-full mt-2 py-2 text-xs font-bold text-sprout-600 dark:text-sprout-300 cursor-pointer">Más opciones (nota, hora exacta)</button>
+</div>
+<!-- Pañal rápido -->
+<div id="qsDiaper" class="hidden">
+<div class="flex items-center justify-between mb-3">
+<button type="button" onclick="qsShow('menu')" class="text-sm font-bold text-sprout-600 dark:text-sprout-300 cursor-pointer">‹ Volver</button>
+<h3 class="font-display text-lg font-extrabold text-sprout-800 dark:text-white">Pañal</h3>
+<span class="w-14"></span>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<button type="button" onclick="quickLogDiaper('Pipí'); closeQuickSheet();" class="h-24 rounded-3xl bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-white text-base font-extrabold cursor-pointer">Pipí</button>
+<button type="button" onclick="quickLogDiaper('Popó'); closeQuickSheet();" class="h-24 rounded-3xl bg-peach-400/25 dark:bg-sprout-800 text-sprout-800 dark:text-white text-base font-extrabold cursor-pointer">Popó</button>
+<button type="button" onclick="quickLogDiaper('Ambos'); closeQuickSheet();" class="h-24 rounded-3xl bg-sprout-600 text-white text-base font-extrabold cursor-pointer">Ambos</button>
+</div>
+<p class="text-center text-[11px] text-sprout-600/70 dark:text-sprout-300/70 mt-3">Se registra con la hora actual</p>
+</div>
+</div>
+</div>
 <!-- Modal Edición / Continuar Toma -->
 <div id="editEventModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-sprout-950/60 backdrop-blur-sm">
 <div class="w-full max-w-md rounded-3xl soft-card p-6 space-y-4">
@@ -1357,16 +1435,44 @@ setTimeout(() => showToast(`Recuperados ${total} registros anteriores`), 1200);
 console.error('Error importando datos anteriores:', e);
 }
 }
-function initTheme() {
-if (localStorage.getItem(STORAGE_KEYS.dark) === 'true') {
-document.documentElement.classList.add('dark');
+// Modo noche automático: oscuro de 8 p.m. a 7 a.m. El botón de luna lo cambia
+// manualmente hasta el siguiente cambio automático.
+const THEME_OVERRIDE_KEY = 'sproutly_theme_override_v1';
+function isNightHour(d = new Date()) { const h = d.getHours(); return h >= 20 || h < 7; }
+function nextThemeBoundary(d = new Date()) {
+const n = new Date(d);
+const h = d.getHours();
+if (h >= 20) { n.setDate(n.getDate() + 1); n.setHours(7, 0, 0, 0); }
+else if (h < 7) { n.setHours(7, 0, 0, 0); }
+else { n.setHours(20, 0, 0, 0); }
+return n.getTime();
 }
+function desiredDark() {
+try {
+const o = JSON.parse(localStorage.getItem(THEME_OVERRIDE_KEY) || 'null');
+if (o && Date.now() < o.until) return o.mode === 'dark';
+} catch {}
+return isNightHour();
+}
+function applyThemeAuto(force = false) {
+const want = desiredDark();
+const has = document.documentElement.classList.contains('dark');
+if (want !== has || force) {
+document.documentElement.classList.toggle('dark', want);
+const meta = document.querySelector('meta[name="theme-color"]');
+if (meta) meta.setAttribute('content', want ? '#0B1F17' : '#2D6A4F');
+if (!force && typeof renderInsightsTab === 'function') { renderGrowthChart(); renderInsightsTab(); }
+}
+}
+function initTheme() {
+localStorage.removeItem(STORAGE_KEYS.dark);
+applyThemeAuto(true);
 }
 window.toggleDarkMode = function () {
-const isDark = document.documentElement.classList.toggle('dark');
-localStorage.setItem(STORAGE_KEYS.dark, String(isDark));
-renderGrowthChart();
-renderInsightsTab();
+const nowDark = document.documentElement.classList.contains('dark');
+localStorage.setItem(THEME_OVERRIDE_KEY, JSON.stringify({ mode: nowDark ? 'light' : 'dark', until: nextThemeBoundary() }));
+applyThemeAuto();
+showToast(nowDark ? 'Modo día' : 'Modo noche');
 };
 function renderAuthOrMain() {
 const authScreen = document.getElementById('authScreen');
@@ -1469,11 +1575,112 @@ if (tabName === 'insights') renderInsightsTab();
 if (tabName === 'growth') renderGrowthChart();
 if (tabName === 'reports') renderReportPreview();
 };
-window.openQuickActionSheet = function () {
-switchTab('feeding');
-setNowInFeedForm();
-document.getElementById('feedOunces').focus();
+const qs = { oz: 3, type: 'Fórmula', ago: '0', interval: '3' };
+function lastFeed() {
+return state.events.filter(e => e.kind === 'feed').sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))[0] || null;
+}
+function qsRender() {
+document.getElementById('qsOz').textContent = Number.isInteger(qs.oz) ? qs.oz : qs.oz.toFixed(1);
+document.querySelectorAll('.qs-chip').forEach(btn => {
+const on = String(qs[btn.dataset.qsGroup]) === btn.dataset.qsVal;
+btn.className = 'qs-chip py-2.5 px-2 rounded-xl text-sm font-bold cursor-pointer ' + (on ? 'bg-sprout-600 text-white' : 'bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100');
+});
+}
+window.qsPick = function (group, val) { qs[group] = val; qsRender(); if (navigator.vibrate) try { navigator.vibrate(8); } catch {} };
+window.qsStep = function (d) { qs.oz = Math.max(0, Math.min(12, Math.round((qs.oz + d) * 2) / 2)); qsRender(); };
+window.qsShow = function (view) {
+['menu', 'feed', 'diaper'].forEach(v => document.getElementById('qs' + v[0].toUpperCase() + v.slice(1)).classList.toggle('hidden', v !== view));
+if (view === 'feed') {
+const lf = lastFeed();
+qs.oz = lf ? (parseFloat(lf.ounces) || 3) : 3;
+qs.type = lf?.feedType || 'Fórmula';
+qs.interval = String(lf?.intervalHours || 3);
+if (!['2', '2.5', '3', '3.5'].includes(qs.interval)) qs.interval = '3';
+qs.ago = '0';
+qsRender();
+}
 };
+window.openQuickActionSheet = function (view = 'menu') {
+const lf = lastFeed();
+document.getElementById('qsFeedHint').textContent = lf ? `Última: ${lf.ounces} oz · ${lf.feedType}` : 'Registra la primera';
+const sleeping = !!state.sleepStartIso;
+document.getElementById('qsSleepLabel').textContent = sleeping ? 'Despertó' : 'Se durmió';
+document.getElementById('qsSleepHint').textContent = sleeping ? 'Detiene el cronómetro' : 'Inicia el cronómetro';
+qsShow(view);
+document.getElementById('quickSheet').classList.remove('hidden');
+};
+window.closeQuickSheet = function () { document.getElementById('quickSheet').classList.add('hidden'); };
+window.qsSaveFeed = function () {
+unlockAudioContext();
+const item = {
+id: 'ev-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+kind: 'feed',
+timestamp: new Date(Date.now() - parseInt(qs.ago, 10) * 60000).toISOString(),
+ounces: qs.oz,
+feedType: qs.type,
+intervalHours: parseFloat(qs.interval),
+note: '',
+caregiver: getCaregiverName()
+};
+state.events.unshift(item);
+saveState(true, { type: 'feed', id: item.id });
+closeQuickSheet();
+refreshAllUI();
+triggerUndo(`Toma guardada (${item.ounces} oz · ${item.feedType})`, () => {
+state.events = state.events.filter(x => x.id !== item.id);
+saveState(true, { type: 'undo_feed', id: item.id });
+refreshAllUI();
+});
+};
+window.toggleSleepQuick = function () {
+if (state.sleepStartIso) stopSleepTimer(); else startSleepTimer(0);
+updateNowHero();
+};
+function agoText(ms) {
+const m = Math.max(0, Math.round(ms / 60000));
+if (m < 1) return 'justo ahora';
+if (m < 60) return `hace ${m} min`;
+const hh = Math.floor(m / 60), mm = m % 60;
+return `hace ${hh} h${mm ? ' ' + mm + ' min' : ''}`;
+}
+function updateNowHero() {
+const cd = document.getElementById('heroNextCountdown');
+if (!cd) return;
+const now = Date.now();
+const lf = lastFeed();
+const badge = document.getElementById('heroNextBadge');
+if (lf) {
+const next = new Date(lf.timestamp).getTime() + parseFloat(lf.intervalHours || 3) * 3600000;
+const diff = next - now;
+const mins = Math.round(Math.abs(diff) / 60000);
+const hh = Math.floor(mins / 60), mm = mins % 60;
+const dur = hh ? `${hh} h ${mm} min` : `${mm} min`;
+const late = diff < 0 && mins >= 1;
+cd.textContent = mins === 0 ? 'Ahora' : (diff > 0 ? `en ${dur}` : `atrasada ${dur}`);
+cd.className = 'font-display text-4xl font-extrabold tracking-tight mt-1 ' + (late || mins === 0 ? 'text-peach-500' : 'text-sprout-800 dark:text-white');
+badge.textContent = formatTimeOnly(new Date(next));
+badge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full ' + (late ? 'bg-peach-500 text-white' : 'bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200');
+document.getElementById('heroReminderRow').classList.remove('hidden');
+document.getElementById('heroNextDetail').textContent = `Última: ${lf.ounces} oz · ${lf.feedType} · ${agoText(now - new Date(lf.timestamp).getTime())}`;
+} else {
+cd.textContent = '--';
+badge.textContent = '—';
+document.getElementById('heroNextDetail').textContent = 'Registra la primera toma con el botón +';
+}
+const st = document.getElementById('heroSleepText'), sa = document.getElementById('heroSleepAction');
+if (state.sleepStartIso) {
+const s = Math.floor((now - new Date(state.sleepStartIso).getTime()) / 1000);
+const hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60);
+st.textContent = `Durmiendo · ${hh ? hh + ' h ' : ''}${mm} min`;
+sa.textContent = 'Toca cuando despierte';
+} else {
+const lastSleep = state.events.filter(e => e.kind === 'sleep').sort((a, b) => new Date(b.endTimestamp || b.timestamp) - new Date(a.endTimestamp || a.timestamp))[0];
+st.textContent = 'Despierto';
+sa.textContent = lastSleep ? `Durmió ${agoText(now - new Date(lastSleep.endTimestamp || lastSleep.timestamp).getTime())}` : 'Toca si se durmió';
+}
+const ld = state.events.filter(e => e.kind === 'diaper').sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))[0];
+document.getElementById('heroDiaperText').textContent = ld ? `${ld.diaperType} · ${agoText(now - new Date(ld.timestamp).getTime())}` : 'Sin registros';
+}
 // Cronómetro de Sueño
 window.startSleepTimer = function (minutesAgo = 0) {
 const start = new Date(Date.now() - minutesAgo * 60000);
@@ -1767,7 +1974,7 @@ const ozToday = feedsToday.reduce((acc, f) => acc + (parseFloat(f.ounces) || 0),
 const oz24h = feeds24h.reduce((acc, f) => acc + (parseFloat(f.ounces) || 0), 0);
 document.getElementById('kpiOzToday').textContent = ozToday.toFixed(1);
 document.getElementById('kpiOz24h').textContent = oz24h.toFixed(1);
-document.getElementById('kpiFeedCount').textContent = `${feedsToday.length} toma${feedsToday.length === 1 ? '' : 's'} hoy`;
+document.getElementById('kpiFeedCount').textContent = `${feedsToday.length} toma${feedsToday.length === 1 ? '' : 's'}`;
 const sleepsToday = state.events.filter(e => e.kind === 'sleep' && new Date(e.timestamp).getTime() >= startOfToday);
 const sleepMinsToday = sleepsToday.reduce((s, x) => s + (parseInt(x.durationMinutes, 10) || 0), 0);
 document.getElementById('kpiSleepToday').textContent = formatDurationMins(sleepMinsToday);
@@ -1806,7 +2013,7 @@ const peeCount = diapersToday.filter(d => d.diaperType === 'Pipí').length;
 const poopCount = diapersToday.filter(d => d.diaperType === 'Popó').length;
 const bothCount = diapersToday.filter(d => d.diaperType === 'Ambos').length;
 document.getElementById('kpiDiapersToday').textContent = diapersToday.length;
-document.getElementById('kpiDiapersBreakdown').textContent = `${peeCount} pipí · ${poopCount} popó · ${bothCount} ambos`;
+document.getElementById('kpiDiapersBreakdown').textContent = `${peeCount + bothCount} pipí · ${poopCount + bothCount} popó`;
 }
 // Solo toca el DOM si el contenido cambió (evita parpadeos en el refresco de cada segundo)
 Object.defineProperty(HTMLElement.prototype, 'safeHTML', {
@@ -2431,6 +2638,7 @@ return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '
 }
 function refreshAllUI() {
 applyBabyPersonalization();
+updateNowHero();
 updateKPIs();
 updateSleepTimerUI();
 renderInsightsTab();
@@ -2458,6 +2666,8 @@ await initFirebaseIfEnabled();
 document.body.addEventListener('touchstart', unlockAudioContext, { once: true, passive: true });
 document.body.addEventListener('click', unlockAudioContext, { once: true });
 setInterval(() => {
+updateNowHero();
+applyThemeAuto();
 updateSleepTimerUI();
 updateKPIs();
 renderInsightsTab();
