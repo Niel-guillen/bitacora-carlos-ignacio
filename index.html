@@ -1678,52 +1678,38 @@ alertBox.classList.toggle('hidden', !msg);
 // - Recomendaciones de atención posnatal: signos de alarma del recién nacido (OMS 2022)
 // - Actividad física, sedentarismo y sueño en menores de 5 años (OMS 2019)
 // - Estudio de Desarrollo Motor de la OMS (ventanas normales de logro, 2006)
-const WHO_SOURCES = {
-feeding: 'OMS · Alimentación del lactante y del niño pequeño',
-postnatal: 'OMS · Atención posnatal del recién nacido',
-activity: 'OMS · Actividad física y sueño en menores de 5 años',
-motor: 'OMS · Estudio de desarrollo motor'
+const WHO_LINKS = {
+feeding: 'https://www.who.int/es/news-room/fact-sheets/detail/infant-and-young-child-feeding',
+postnatal: 'https://www.who.int/publications/i/item/9789240045989',
+activity: 'https://www.who.int/es/news/item/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more',
+motor: 'https://www.who.int/tools/child-growth-standards/standards/motor-development-milestones',
+vaccines: 'https://www.who.int/es/health-topics/vaccines-and-immunization'
 };
-const DANGER_SIGNS = 'Busca atención médica de inmediato si notas: que dejó de alimentarse bien, convulsiones, respiración rápida (60 o más por minuto), hundimiento fuerte del pecho al respirar, que no se mueve por sí solo, fiebre de 37,5 °C o más, temperatura menor de 35,5 °C, piel amarilla en las primeras 24 horas o palmas y plantas amarillas a cualquier edad.';
+const DANGER_SHORT = 'Si deja de comer bien, tiene fiebre (37,5 °C o más) o está frío (menos de 35,5 °C), respira muy rápido, casi no se mueve, convulsiona o se pone amarillo: busca atención médica ya.';
 function whoStage(days) {
 if (days == null) return null;
-if (days < 0) return {
-key: 'prenatal', label: 'Antes de nacer',
-tips: [
-{ t: 'Lactancia desde la primera hora', d: 'La OMS y UNICEF recomiendan iniciar la lactancia materna en la primera hora de vida.', s: 'feeding' },
-{ t: 'Conoce los signos de alarma', d: DANGER_SIGNS, s: 'postnatal', alert: true },
-{ t: 'Controles después del parto', d: 'Planifica con tu pediatra los controles de las primeras semanas: son clave para revisar alimentación, peso y signos de alarma.', s: 'postnatal' }
-]
-};
+if (days < 0) return { label: 'Antes de nacer', tips: [
+{ t: 'Lactancia desde la primera hora', d: 'La OMS recomienda empezar a amamantar en la primera hora de vida.', s: 'feeding' },
+{ t: 'Signos de alarma', d: DANGER_SHORT, s: 'postnatal', alert: true }
+] };
 const m = days / 30.44;
 const tips = [];
-// Alimentación
-if (m < 6) tips.push({ t: 'Lactancia materna exclusiva', d: 'La OMS recomienda solo leche materna durante los primeros 6 meses, a demanda, de día y de noche, sin agua ni otros alimentos. Si usan fórmula, sigan la indicación de su pediatra.', s: 'feeding' });
-else if (m < 24) tips.push({ t: 'Alimentación complementaria', d: 'Desde los 6 meses, la OMS recomienda introducir alimentos sólidos seguros y nutritivos, y seguir con la lactancia hasta los 2 años o más.', s: 'feeding' });
-else tips.push({ t: 'Alimentación variada', d: 'Ofrece comidas nutritivas y variadas. La OMS recomienda que la lactancia pueda continuar hasta los 2 años o más si así lo desean.', s: 'feeding' });
-// Signos de alarma (recién nacido)
-if (days <= 42) tips.unshift({ t: 'Signos de alarma del recién nacido', d: DANGER_SIGNS, s: 'postnatal', alert: true });
-// Actividad, pantallas y sueño
+if (days <= 42) tips.push({ t: 'Signos de alarma', d: DANGER_SHORT, s: 'postnatal', alert: true });
+if (m < 6) tips.push({ t: 'Lactancia exclusiva', d: 'Solo leche materna hasta los 6 meses, a demanda. Con fórmula, sigue a tu pediatra.', s: 'feeding' });
+else tips.push({ t: 'Comida y lactancia', d: 'Desde los 6 meses, alimentos sólidos seguros y lactancia hasta los 2 años o más.', s: 'feeding' });
 if (m < 12) {
-tips.push({ t: 'Juego en el piso y tiempo boca abajo', d: 'La OMS recomienda que esté activo varias veces al día, sobre todo con juego en el piso. Si aún no se desplaza, al menos 30 minutos boca abajo repartidos en el día, mientras está despierto y vigilado.', s: 'activity' });
-tips.push({ t: 'Pantallas y tiempo sujeto', d: 'Sin pantallas antes del año. No más de 1 hora seguida sujeto en coche, silla alta o portabebé.', s: 'activity' });
-tips.push({ t: 'Sueño', d: m < 4 ? 'Entre 0 y 3 meses, la OMS recomienda de 14 a 17 horas de sueño de buena calidad al día, incluidas las siestas.' : 'Entre 4 y 11 meses, la OMS recomienda de 12 a 16 horas de sueño de buena calidad al día, incluidas las siestas.', s: 'activity' });
+tips.push({ t: 'Sueño', d: m < 4 ? 'De 14 a 17 horas al día, con siestas.' : 'De 12 a 16 horas al día, con siestas.', s: 'activity' });
+tips.push({ t: 'Movimiento y pantallas', d: 'Juego en el piso y 30 min boca abajo repartidos en el día. Sin pantallas antes del año.', s: 'activity' });
 } else if (m < 36) {
-tips.push({ t: 'Mucho movimiento', d: 'A partir de 1 año, la OMS recomienda al menos 180 minutos de actividad física al día, de cualquier intensidad, repartidos en el día.', s: 'activity' });
-tips.push({ t: 'Pantallas', d: m < 24 ? 'Al año, la OMS no recomienda pantallas.' : 'A los 2 años, máximo 1 hora de pantallas al día; mejor menos.', s: 'activity' });
-tips.push({ t: 'Sueño', d: 'Entre 1 y 2 años, la OMS recomienda de 11 a 14 horas de sueño al día, incluidas las siestas, con horarios regulares.', s: 'activity' });
+tips.push({ t: 'Sueño', d: 'De 11 a 14 horas al día, con horarios regulares.', s: 'activity' });
+tips.push({ t: 'Movimiento y pantallas', d: m < 24 ? 'Al menos 3 horas de actividad al día. Sin pantallas al año.' : 'Al menos 3 horas de actividad al día. Máximo 1 hora de pantallas.', s: 'activity' });
 }
-// Desarrollo motor: ventanas normales (percentil 1 a 99)
-const windows = [
-['sentarse sin apoyo', 3.8, 9.2], ['pararse con ayuda', 4.8, 11.4], ['gatear', 5.2, 13.5],
-['caminar con ayuda', 5.9, 13.7], ['pararse solo', 6.9, 16.9], ['caminar solo', 8.2, 17.6]
-];
-const open = windows.filter(([, a, b]) => m >= a - 0.5 && m <= b);
-if (open.length) tips.push({ t: 'Desarrollo motor', d: `Según la OMS es normal que en esta etapa empiece o logre: ${open.map(([n, a, b]) => `${n} (entre ${String(a).replace('.', ',')} y ${String(b).replace('.', ',')} meses)`).join('; ')}. Cada bebé tiene su ritmo; algunos nunca gatean y es normal.`, s: 'motor' });
-// Controles
-tips.push({ t: 'Controles y vacunas', d: 'Lleva a tu bebé a sus controles de niño sano y vacunas según el calendario de tu país.', s: 'postnatal' });
-const label = days < 28 ? 'Recién nacido' : m < 6 ? `${Math.floor(m)} ${Math.floor(m) === 1 ? 'mes' : 'meses'}` : m < 12 ? `${Math.floor(m)} meses` : m < 24 ? '1 año' : `${Math.floor(m / 12)} años`;
-return { key: 'm' + Math.floor(m), label, tips };
+const windows = [['sentarse', 3.8, 9.2], ['pararse con ayuda', 4.8, 11.4], ['gatear', 5.2, 13.5], ['caminar con ayuda', 5.9, 13.7], ['pararse solo', 6.9, 16.9], ['caminar solo', 8.2, 17.6]];
+const open = windows.filter(([, a, b]) => m >= a - 0.5 && m <= b).map(([n]) => n);
+if (open.length) tips.push({ t: 'Desarrollo', d: `Es normal que en esta etapa empiece a ${open.join(', ')}. Cada bebé tiene su ritmo.`, s: 'motor' });
+tips.push({ t: 'Controles y vacunas', d: 'Al día según el calendario de tu país.', s: 'vaccines' });
+const label = days < 28 ? 'Recién nacido' : m < 12 ? `${Math.floor(m)} ${Math.floor(m) === 1 ? 'mes' : 'meses'}` : m < 24 ? '1 año' : `${Math.floor(m / 12)} años`;
+return { label, tips };
 }
 let whoExpanded = false;
 window.toggleWhoTips = function () { whoExpanded = !whoExpanded; renderWhoCard(); };
@@ -1733,18 +1719,18 @@ if (!card) return;
 const stage = whoStage(babyAgeDays());
 if (!stage) { card.classList.add('hidden'); return; }
 card.classList.remove('hidden');
-const tips = whoExpanded ? stage.tips : stage.tips.slice(0, 2);
+const tips = whoExpanded ? stage.tips : stage.tips.slice(0, 3);
 card.safeHTML = `<div class="flex items-center justify-between gap-2">
 <span class="text-[11px] font-extrabold uppercase tracking-wider text-sprout-600 dark:text-sprout-300">Para esta etapa · ${escapeHtml(stage.label)}</span>
-<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200">Guías OMS</span>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200">OMS</span>
 </div>
-<div class="space-y-2.5 mt-3">${tips.map(x => `<div class="rounded-2xl ${x.alert ? 'bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800' : 'bg-sprout-50 dark:bg-sprout-800/60'} p-3">
-<p class="text-sm font-extrabold ${x.alert ? 'text-rose-800 dark:text-rose-200' : 'text-sprout-800 dark:text-white'}">${escapeHtml(x.t)}</p>
-<p class="text-xs leading-relaxed mt-0.5 ${x.alert ? 'text-rose-800 dark:text-rose-200' : 'text-sprout-700 dark:text-sprout-200'}">${escapeHtml(x.d)}</p>
-<p class="text-[10px] font-semibold mt-1 ${x.alert ? 'text-rose-700/70' : 'text-sprout-600/70 dark:text-sprout-300/70'}">${escapeHtml(WHO_SOURCES[x.s])}</p>
+<div class="divide-y divide-sprout-100 dark:divide-sprout-800 mt-2">${tips.map(x => `<div class="py-2.5">
+<p class="text-sm font-extrabold ${x.alert ? 'text-rose-700 dark:text-rose-300' : 'text-sprout-800 dark:text-white'}">${escapeHtml(x.t)}</p>
+<p class="text-xs leading-snug mt-0.5 ${x.alert ? 'text-rose-700 dark:text-rose-200' : 'text-sprout-700 dark:text-sprout-200'}">${escapeHtml(x.d)}</p>
+<a href="${WHO_LINKS[x.s]}" target="_blank" rel="noopener" class="inline-block text-[11px] font-bold text-sprout-600 dark:text-sprout-300 underline mt-1">Leer más en la OMS ↗</a>
 </div>`).join('')}</div>
-${stage.tips.length > 2 ? `<button type="button" onclick="toggleWhoTips()" class="w-full mt-3 py-2 rounded-xl text-xs font-bold text-sprout-700 dark:text-sprout-200 bg-sprout-100 dark:bg-sprout-800 cursor-pointer">${whoExpanded ? 'Ver menos' : `Ver las ${stage.tips.length} recomendaciones`}</button>` : ''}
-<p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-3 leading-snug">Información general de la Organización Mundial de la Salud. No reemplaza a tu pediatra: consúltale siempre ante cualquier duda.</p>`;
+${stage.tips.length > 3 ? `<button type="button" onclick="toggleWhoTips()" class="w-full mt-1 py-2 rounded-xl text-xs font-bold text-sprout-700 dark:text-sprout-200 bg-sprout-100 dark:bg-sprout-800 cursor-pointer">${whoExpanded ? 'Ver menos' : 'Ver más'}</button>` : ''}
+<p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-2">No reemplaza a tu pediatra: consúltale siempre ante cualquier duda.</p>`;
 }
 
 // ====================== PLANES: GRATIS Y PLUS ======================
