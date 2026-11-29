@@ -785,6 +785,25 @@ Descargar PDF
 </div>
 </div>
 </div>
+<!-- Recordatorio en calendario -->
+<div id="calSheet" class="hidden fixed inset-0 z-50">
+<div class="absolute inset-0 bg-sprout-950/50 backdrop-blur-[2px]" onclick="closeCalSheet()"></div>
+<div class="absolute inset-x-0 bottom-0 max-w-md mx-auto rounded-t-3xl bg-white dark:bg-sprout-900 px-5 pt-3 shadow-2xl max-h-[92vh] overflow-y-auto" style="padding-bottom: max(1.25rem, env(safe-area-inset-bottom));">
+<div class="w-10 h-1.5 rounded-full bg-sprout-200 dark:bg-sprout-700 mx-auto mb-4"></div>
+<h3 class="font-display text-lg font-extrabold text-sprout-800 dark:text-white">Recordatorio en calendario</h3>
+<p id="calSheetWhen" class="text-sm font-semibold text-sprout-700 dark:text-sprout-200 mt-0.5"></p>
+<p class="text-[11px] font-bold uppercase tracking-wider text-sprout-600 dark:text-sprout-300 mt-4 mb-2">¿A quién invitas?</p>
+<div id="calFamilyList" class="space-y-2"></div>
+<div class="flex gap-2 mt-2">
+<input id="calNewEmail" type="email" inputmode="email" autocomplete="email" placeholder="Agregar correo de la familia" class="flex-1 min-w-0 rounded-xl bg-sprout-50 dark:bg-sprout-800 px-3 py-2.5 text-sm text-sprout-800 dark:text-white placeholder-sprout-600/50 border-0 focus:ring-2 focus:ring-sprout-400" />
+<button type="button" onclick="addFamilyEmail()" class="px-4 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-white text-sm font-bold cursor-pointer">Agregar</button>
+</div>
+<button type="button" onclick="calOpenGoogle()" class="w-full mt-5 py-3.5 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-base font-extrabold cursor-pointer">Abrir en Google Calendar</button>
+<p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1.5 leading-snug">Los invitados reciben el evento en su calendario. Google usa los avisos que cada uno tenga por defecto: ponlos en 10 y 5 minutos una sola vez en Configuración → Notificaciones predeterminadas.</p>
+<button type="button" onclick="calDownloadIcs()" class="w-full mt-3 py-3 rounded-2xl bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-white text-sm font-extrabold cursor-pointer">Calendario del iPhone (avisa 10, 5 min y a la hora)</button>
+<p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1.5 leading-snug">Solo para este teléfono. Suena aunque esté bloqueado.</p>
+</div>
+</div>
 <!-- Modal Edición / Continuar Toma -->
 <div id="editEventModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-sprout-950/60 backdrop-blur-sm">
 <div class="w-full max-w-md rounded-3xl soft-card p-6 space-y-4">
@@ -1086,6 +1105,7 @@ document.getElementById('profileModal').classList.add('hidden');
 window.saveBabyProfile = function (e) {
 e.preventDefault();
 state.babyProfile = {
+...state.babyProfile,
 name: document.getElementById('profileBabyName').value.trim() || 'Carlos Ignacio',
 birthDate: document.getElementById('profileBabyBirthDate').value || window.BITACORA_CONFIG.babyBirthDate,
 inviteCode: state.babyProfile?.inviteCode || 'SPROUT-CI-2026'
@@ -1281,6 +1301,9 @@ out.deleted = deleted;
 out.babyProfile = (state.profileDirty || !remote.babyProfile)
 ? { ...(remote.babyProfile || {}), ...state.babyProfile }
 : { ...state.babyProfile, ...remote.babyProfile };
+const famMap = new Map();
+[...(remote.babyProfile?.family || []), ...(state.babyProfile?.family || [])].forEach(m => { if (m && m.email) famMap.set(m.email.toLowerCase(), m); });
+out.babyProfile.family = [...famMap.values()];
 return out;
 }
 function sameCollections(a, b) {
@@ -1293,6 +1316,7 @@ state.deleted = m.deleted;
 localStorage.setItem(STORAGE_KEYS.deleted, JSON.stringify(state.deleted));
 state.babyProfile = m.babyProfile;
 localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(state.babyProfile));
+ensureSelfInFamily();
 persistLocalOnly();
 applyBabyPersonalization();
 refreshAllUI();
@@ -1479,6 +1503,7 @@ const authScreen = document.getElementById('authScreen');
 const label = document.getElementById('activeUserLabel');
 if (state.user && state.user.email) {
 authScreen.classList.add('hidden');
+if (ensureSelfInFamily() && state.cloudReady) saveState(true, { type: 'family_self' });
 label.textContent = `${state.user.fullName} · ${state.user.email}`;
 } else {
 authScreen.classList.remove('hidden');
@@ -2331,12 +2356,84 @@ testAlertSoundAndNotify(`¡Dosis de ${med.name} (${med.dose}) para ${name}!`);
 });
 }
 // Calendario (Google Calendar + archivo .ICS nativo para iPhone/Android)
+let pendingCalEvent = null;
+function getFamily() {
+const fam = Array.isArray(state.babyProfile?.family) ? state.babyProfile.family : [];
+return fam.filter(m => m && m.email);
+}
+function ensureSelfInFamily() {
+const email = (state.user?.email || '').toLowerCase();
+if (!email || !state.babyProfile) return false;
+const fam = getFamily();
+if (fam.some(m => m.email.toLowerCase() === email)) return false;
+state.babyProfile.family = [...fam, { name: state.user.fullName || email, email }];
+localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(state.babyProfile));
+state.profileDirty = true;
+localStorage.setItem(STORAGE_KEYS.profileDirty, 'true');
+return true;
+}
+function renderCalFamily() {
+const me = (state.user?.email || '').toLowerCase();
+const others = getFamily().filter(m => m.email.toLowerCase() !== me);
+const box = document.getElementById('calFamilyList');
+if (!others.length) {
+box.innerHTML = '<p class="text-xs text-sprout-600/80 dark:text-sprout-300/80">Aún no hay otros miembros. Aparecen solos cuando inician sesión en Sproutly, o agrégalos abajo.</p>';
+return;
+}
+const saved = JSON.parse(localStorage.getItem('sproutly_cal_invitees_v1') || 'null');
+box.innerHTML = others.map(m => {
+const checked = saved ? saved.includes(m.email.toLowerCase()) : true;
+return `<label class="flex items-center gap-3 rounded-xl bg-sprout-50 dark:bg-sprout-800 px-3 py-2.5 cursor-pointer"><input type="checkbox" class="cal-invitee w-5 h-5 rounded accent-sprout-600" value="${escapeHtml(m.email)}" ${checked ? 'checked' : ''}><span class="min-w-0"><span class="block text-sm font-bold text-sprout-800 dark:text-white truncate">${escapeHtml(m.name || m.email)}</span><span class="block text-[11px] text-sprout-600/80 dark:text-sprout-300/80 truncate">${escapeHtml(m.email)}</span></span></label>`;
+}).join('');
+}
+window.addFamilyEmail = function () {
+const input = document.getElementById('calNewEmail');
+const email = input.value.trim().toLowerCase();
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Escribe un correo válido'); return; }
+const fam = getFamily();
+if (!fam.some(m => m.email.toLowerCase() === email)) {
+state.babyProfile.family = [...fam, { name: email.split('@')[0], email }];
+localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(state.babyProfile));
+state.profileDirty = true;
+localStorage.setItem(STORAGE_KEYS.profileDirty, 'true');
+saveState(true, { type: 'family_add' });
+}
+input.value = '';
+renderCalFamily();
+};
 function openCalendarEvent(title, startDate, durationMins = 15, description = '') {
+pendingCalEvent = { title, startDate, durationMins, description };
+document.getElementById('calSheetWhen').textContent = `${title} · ${startDate.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })}, ${formatTimeOnly(startDate)}`;
+renderCalFamily();
+document.getElementById('calSheet').classList.remove('hidden');
+}
+window.closeCalSheet = function () { document.getElementById('calSheet').classList.add('hidden'); };
+window.calOpenGoogle = function () {
+if (!pendingCalEvent) return;
+const { title, startDate, durationMins, description } = pendingCalEvent;
 const endDate = new Date(startDate.getTime() + durationMins * 60000);
 const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${fmt(startDate)}/${fmt(endDate)}&details=${encodeURIComponent(description)}`;
-window.open(gcalUrl, '_blank', 'noopener,noreferrer');
-}
+const guests = [...document.querySelectorAll('.cal-invitee')].filter(c => c.checked).map(c => c.value.toLowerCase());
+const all = [...document.querySelectorAll('.cal-invitee')].map(c => c.value.toLowerCase());
+if (all.length) localStorage.setItem('sproutly_cal_invitees_v1', JSON.stringify(guests));
+let url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${fmt(startDate)}/${fmt(endDate)}&details=${encodeURIComponent(description + '\n\nAbrir Sproutly: ' + location.href.split('#')[0])}`;
+if (guests.length) url += `&add=${encodeURIComponent(guests.join(','))}`;
+closeCalSheet();
+// Misma pestaña: en iPhone abre la app de Google Calendar y Sproutly queda donde estaba
+// (antes se abría una pestaña nueva que quedaba vacía al volver).
+const a = document.createElement('a');
+a.href = url;
+a.rel = 'noopener';
+document.body.appendChild(a);
+a.click();
+a.remove();
+};
+window.calDownloadIcs = function () {
+if (!pendingCalEvent) return;
+const { title, startDate, durationMins, description } = pendingCalEvent;
+closeCalSheet();
+downloadIcsEvent(title, startDate, durationMins, description);
+};
 function downloadIcsEvent(title, startDate, durationMins = 15, description = '') {
 const endDate = new Date(startDate.getTime() + durationMins * 60000);
 const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
@@ -2351,11 +2448,7 @@ const ics = [
 `DTEND:${fmt(endDate)}`,
 `SUMMARY:${title}`,
 `DESCRIPTION:${description}`,
-'BEGIN:VALARM',
-'TRIGGER:-PT0M',
-'ACTION:DISPLAY',
-`DESCRIPTION:${title}`,
-'END:VALARM',
+...[10, 5, 0].flatMap(m => ['BEGIN:VALARM', `TRIGGER:-PT${m}M`, 'ACTION:DISPLAY', `DESCRIPTION:${m ? title + ' en ' + m + ' min' : title + ' ahora'}`, 'END:VALARM']),
 'END:VEVENT',
 'END:VCALENDAR'
 ].join('\r\n');
@@ -2389,7 +2482,7 @@ const interval = parseFloat(document.getElementById('feedInterval').value || '3'
 const ounces = document.getElementById('feedOunces').value || '';
 if (!dtVal) return;
 const nextDate = new Date(new Date(dtVal).getTime() + interval * 3600 * 1000);
-downloadIcsEvent(
+openCalendarEvent(
 `Toma de ${getBabyName()}${ounces ? ' (' + ounces + ' oz)' : ''}`,
 nextDate,
 15,
