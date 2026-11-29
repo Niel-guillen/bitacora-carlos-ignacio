@@ -33,7 +33,6 @@ sprout: {
 950: '#061911',
 },
 peach: {
-300: '#F8BE8C',
 400: '#F4A261',
 500: '#E78A44',
 }
@@ -47,7 +46,6 @@ body {
 font-family: 'DM Sans', sans-serif;
 background-color: #FFFFFF;
 color: #1C4535;
-overflow-x: hidden;
 }
 h1, h2, h3, .font-display {
 font-family: 'Outfit', sans-serif;
@@ -55,7 +53,7 @@ font-family: 'Outfit', sans-serif;
 .soft-card {
 background-color: #FFFFFF;
 border: none !important;
-box-shadow: 0 12px 30px -10px rgba(28, 69, 53, 0.09), 0 4px 12px -4px rgba(56, 125, 98, 0.05);
+box-shadow: 0 10px 28px -8px rgba(28, 69, 53, 0.08), 0 4px 12px -4px rgba(56, 125, 98, 0.05);
 transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 .dark .soft-card {
@@ -64,13 +62,13 @@ box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.45);
 }
 .soft-pill {
 border: none !important;
-box-shadow: 0 6px 16px -6px rgba(28, 69, 53, 0.1);
+box-shadow: 0 4px 14px -4px rgba(28, 69, 53, 0.08);
 }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 </style>
 </head>
-<body class="bg-white text-sprout-800 dark:bg-sprout-950 dark:text-sprout-50 min-h-screen pb-28 transition-colors duration-200">
+<body class="bg-white text-sprout-800 dark:bg-sprout-950 dark:text-sprout-50 min-h-screen pb-24 transition-colors duration-200">
 <script>
 window.BITACORA_CONFIG = {
 babyName: "Carlos Ignacio",
@@ -89,22 +87,18 @@ docPath: "bitacoras/carlos_ignacio_guillen"
 }
 };
 </script>
-<!-- Logo SVG Original Sproutly: Hoja verde salvia izquierda + silueta/hoja durazno cálido con bebé floreciendo derecha + tallo y punto -->
+<!-- Logo SVG Original Sproutly Template -->
 <template id="sproutlyLogoTemplate">
 <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-<!-- Hoja verde salvia izquierda -->
-<path d="M58 67C43 46 19 42 11 55C19 71 40 76 58 67Z" fill="#55B58F"/>
-<!-- Hoja durazno cálido derecha con figura de bebé floreciendo -->
-<path d="M62 63C77 41 102 36 109 49C101 66 80 71 62 63Z" fill="#F4A261"/>
-<circle cx="88" cy="45" r="4.6" fill="#FFFFFF"/>
-<path d="M75 56C79 50 85 49 91 51C95 52 97 55 95 58C91 61 82 61 75 56Z" fill="#FFFFFF"/>
-<!-- Tallo verde bosque y punto base -->
-<path d="M60 64V94" stroke="#387D62" stroke-width="5.5" stroke-linecap="round"/>
-<circle cx="60" cy="105" r="4.5" fill="#245844"/>
+<path d="M58 64C44 45 22 42 14 54C22 68 41 72 58 64Z" fill="#55B58F"/>
+<path d="M62 60C76 42 98 38 106 50C98 64 79 68 62 60Z" fill="#F4A261"/>
+<path d="M77 45C80 41 85 40 89 42" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M60 62V92" stroke="#387D62" stroke-width="5.5" stroke-linecap="round"/>
+<circle cx="60" cy="103" r="4.5" fill="#245844"/>
 </svg>
 </template>
 <!-- Pantalla de Acceso -->
-<div id="authScreen" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-sprout-950/60 backdrop-blur-sm overflow-y-auto">
+<div id="authScreen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-sprout-950/60 backdrop-blur-sm overflow-y-auto">
 <div class="w-full max-w-md rounded-3xl soft-card p-6 sm:p-8 my-auto">
 <div class="flex items-center justify-between mb-5">
 <div class="flex items-center gap-3">
@@ -155,69 +149,76 @@ Crear cuenta
 </form>
 </div>
 </div>
-<!-- Header Principal Compacto y Limpio -->
+<!-- Header Principal -->
 <header class="sticky top-0 z-30 bg-white/95 dark:bg-sprout-950/95 backdrop-blur-md">
-<div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
 <div class="flex items-center gap-3 min-w-0">
-<div class="w-10 h-10 rounded-2xl bg-sprout-100 dark:bg-sprout-800/70 p-1 flex items-center justify-center shrink-0 soft-pill">
+<div class="w-10 h-10 rounded-2xl bg-sprout-100 dark:bg-sprout-800/70 p-1 flex items-center justify-center shrink-0">
 <span class="sprout-logo-slot w-full h-full"></span>
 </div>
 <div class="min-w-0">
-<div class="flex items-center gap-2">
-<span class="font-display font-extrabold text-base tracking-tight text-sprout-800 dark:text-white">Sproutly</span>
-<span id="headerBabyAge" class="text-xs font-semibold text-sprout-600 dark:text-sprout-300 whitespace-nowrap"></span>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-sprout-800 dark:text-white">Sproutly</span>
+<button type="button" onclick="openProfileModal()" class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 hover:bg-sprout-200 transition cursor-pointer">
+<span id="headerBabyName">Carlos Ignacio</span>
+<span id="headerBabyAge" class="text-[11px] font-semibold text-sprout-600 dark:text-sprout-300"></span>
+</button>
+<span id="syncStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200">
+<span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-sprout-500"></span>
+<span id="syncText">Conectando...</span>
+</span>
 </div>
-<p id="activeUserLabel" class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 truncate">Carlos Ignacio · En vivo</p>
+<p id="activeUserLabel" class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 truncate">Sin sesión iniciada</p>
 </div>
 </div>
-<div class="flex items-center gap-1.5 shrink-0">
-<button type="button" onclick="openMilestoneModal()" title="Mesversarios y Celebraciones" class="p-2 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-peach-500 hover:bg-sprout-200 transition cursor-pointer">
+<div class="flex items-center gap-2 shrink-0">
+<button type="button" onclick="openMilestoneModal()" title="Mesversarios y Celebraciones" class="p-2.5 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-peach-500 hover:bg-sprout-200 transition cursor-pointer">
 <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
 </svg>
 </button>
-<button type="button" onclick="syncPendingQueue(true)" title="Sincronizar ahora" class="p-2 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 hover:bg-sprout-200 transition cursor-pointer">
+<button type="button" onclick="syncPendingQueue(true)" title="Sincronizar ahora" class="p-2.5 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 hover:bg-sprout-200 transition cursor-pointer">
 <svg id="syncIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
 </svg>
 </button>
-<button type="button" onclick="toggleDarkMode()" title="Alternar Modo Nocturno" class="p-2 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 hover:bg-sprout-200 transition cursor-pointer">
+<button type="button" onclick="toggleDarkMode()" title="Alternar Modo Nocturno" class="p-2.5 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 hover:bg-sprout-200 transition cursor-pointer">
 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
 <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
 </svg>
 </button>
-<button type="button" onclick="openProfileModal()" class="text-[11px] font-bold px-3 py-2 rounded-xl bg-sprout-600 hover:bg-sprout-700 text-white transition cursor-pointer whitespace-nowrap">
+<button type="button" onclick="openProfileModal()" class="text-xs font-bold px-3 py-2 rounded-xl bg-sprout-600 hover:bg-sprout-700 text-white transition cursor-pointer">
 Perfil y Familia
 </button>
 </div>
 </div>
 <!-- Pestañas de Navegación -->
 <div class="bg-white/95 dark:bg-sprout-950/95">
-<div class="max-w-7xl mx-auto px-4 py-1.5 flex gap-2 overflow-x-auto no-scrollbar">
-<button data-tab="insights" onclick="switchTab('insights')" class="tab-btn active-tab py-2 px-3.5 rounded-2xl text-xs font-bold bg-sprout-600 text-white whitespace-nowrap flex items-center gap-1.5 soft-pill cursor-pointer shrink-0">
-<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-2 py-2 overflow-x-auto no-scrollbar">
+<button data-tab="insights" onclick="switchTab('insights')" class="tab-btn active-tab py-2 px-4 rounded-2xl text-xs sm:text-sm font-bold bg-sprout-600 text-white whitespace-nowrap flex items-center gap-2 soft-pill cursor-pointer">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
 Inicio
 </button>
-<button data-tab="feeding" onclick="switchTab('feeding')" class="tab-btn py-2 px-3.5 rounded-2xl text-xs font-semibold bg-sprout-100 dark:bg-sprout-900 text-sprout-800 dark:text-sprout-200 whitespace-nowrap flex items-center gap-1.5 cursor-pointer shrink-0">
-<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v3l-2 3v10a2 2 0 002 2h4a2 2 0 002-2V9l-2-3V3"/></svg>
+<button data-tab="feeding" onclick="switchTab('feeding')" class="tab-btn py-2 px-4 rounded-2xl text-xs sm:text-sm font-semibold bg-sprout-100 dark:bg-sprout-900 text-sprout-800 dark:text-sprout-200 whitespace-nowrap flex items-center gap-2 cursor-pointer">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v3l-2 3v10a2 2 0 002 2h4a2 2 0 002-2V9l-2-3V3"/></svg>
 Tomas, Sueño y Pañales
 </button>
-<button data-tab="growth" onclick="switchTab('growth')" class="tab-btn py-2 px-3.5 rounded-2xl text-xs font-semibold bg-sprout-100 dark:bg-sprout-900 text-sprout-800 dark:text-sprout-200 whitespace-nowrap flex items-center gap-1.5 cursor-pointer shrink-0">
-<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+<button data-tab="growth" onclick="switchTab('growth')" class="tab-btn py-2 px-4 rounded-2xl text-xs sm:text-sm font-semibold bg-sprout-100 dark:bg-sprout-900 text-sprout-800 dark:text-sprout-200 whitespace-nowrap flex items-center gap-2 cursor-pointer">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
 Crecimiento
 </button>
-<button data-tab="meds" onclick="switchTab('meds')" class="tab-btn py-2 px-3.5 rounded-2xl text-xs font-semibold bg-sprout-100 dark:bg-sprout-900 text-sprout-800 dark:text-sprout-200 whitespace-nowrap flex items-center gap-1.5 cursor-pointer shrink-0">
-<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+<button data-tab="meds" onclick="switchTab('meds')" class="tab-btn py-2 px-4 rounded-2xl text-xs sm:text-sm font-semibold bg-sprout-100 dark:bg-sprout-900 text-sprout-800 dark:text-sprout-200 whitespace-nowrap flex items-center gap-2 cursor-pointer">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
 Salud y Alertas
 </button>
-<button data-tab="reports" onclick="switchTab('reports')" class="tab-btn py-2 px-3.5 rounded-2xl text-xs font-semibold bg-sprout-100 dark:bg-sprout-900 text-sprout-800 dark:text-sprout-200 whitespace-nowrap flex items-center gap-1.5 cursor-pointer shrink-0">
-<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+<button data-tab="reports" onclick="switchTab('reports')" class="tab-btn py-2 px-4 rounded-2xl text-xs sm:text-sm font-semibold bg-sprout-100 dark:bg-sprout-900 text-sprout-800 dark:text-sprout-200 whitespace-nowrap flex items-center gap-2 cursor-pointer">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
 Pediatra
 </button>
 </div>
 </div>
 </header>
-<main class="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-5">
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-6">
 <!-- Banner Celebratorio de Mesversario -->
 <section id="milestoneBanner" class="hidden rounded-3xl bg-sprout-100 dark:bg-sprout-800/80 p-5 soft-pill flex flex-col sm:flex-row sm:items-center justify-between gap-4">
 <div class="flex items-center gap-3.5">
@@ -236,19 +237,19 @@ Pediatra
 <button type="button" onclick="openMilestoneModal()" class="px-3.5 py-2 rounded-xl bg-sprout-600 hover:bg-sprout-700 text-white text-xs font-bold transition cursor-pointer">
 Ver tarjeta
 </button>
-<button type="button" onclick="dismissMilestoneBanner()" class="px-3.5 py-2 rounded-xl bg-white dark:bg-sprout-900 text-sprout-700 dark:text-sprout-200 text-xs font-bold cursor-pointer soft-pill">
+<button type="button" onclick="dismissMilestoneBanner()" class="px-3 py-2 rounded-xl bg-white dark:bg-sprout-900 text-sprout-700 dark:text-sprout-200 text-xs font-bold cursor-pointer">
 Ocultar
 </button>
 </div>
 </section>
-<!-- Widgets Superiores Personalizados (Sin bordes, sombra suave) -->
-<section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+<!-- Widgets Superiores Personalizados -->
+<section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
 <div class="soft-card rounded-3xl p-4">
 <div class="flex items-center justify-between mb-2">
-<span id="kpiOzTitle" class="text-xs font-bold text-sprout-700 dark:text-sprout-300 leading-snug">Tomas de Carlos Ignacio</span>
-<span class="w-8 h-8 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-600 dark:text-sprout-300 flex items-center justify-center font-extrabold text-xs shrink-0">oz</span>
+<span id="kpiOzTitle" class="text-xs font-bold text-sprout-700 dark:text-sprout-300">Tomas de Carlos Ignacio</span>
+<span class="w-8 h-8 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-600 dark:text-sprout-300 flex items-center justify-center font-extrabold text-xs">oz</span>
 </div>
-<div class="flex items-baseline gap-1.5 flex-wrap">
+<div class="flex items-baseline gap-1.5">
 <span id="kpiOzToday" class="text-2xl font-extrabold text-sprout-800 dark:text-white">0.0</span>
 <span class="text-xs font-medium text-sprout-600/80 dark:text-sprout-300/80">/ <span id="kpiOz24h">0.0</span> oz (24h)</span>
 </div>
@@ -256,15 +257,15 @@ Ocultar
 </div>
 <div class="soft-card rounded-3xl p-4">
 <div class="flex items-center justify-between mb-2">
-<span id="kpiSleepTitle" class="text-xs font-bold text-sprout-700 dark:text-sprout-300 leading-snug">Sueño de Carlos Ignacio</span>
-<span class="w-8 h-8 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center shrink-0">
+<span id="kpiSleepTitle" class="text-xs font-bold text-sprout-700 dark:text-sprout-300">Sueño de Carlos Ignacio</span>
+<span class="w-8 h-8 rounded-xl bg-sprout-200/70 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center">
 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
 </span>
 </div>
 <div id="kpiSleepToday" class="text-2xl font-extrabold text-sprout-800 dark:text-white">0h 0m</div>
 <p id="kpiSleepStatus" class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1 truncate">Despierto · Sin siesta activa</p>
 </div>
-<div id="nextFeedCard" class="soft-card rounded-3xl p-4 bg-sprout-100/85 dark:bg-sprout-800/60">
+<div id="nextFeedCard" class="soft-card rounded-3xl p-4 bg-sprout-100/80 dark:bg-sprout-800/60">
 <div class="flex items-center justify-between mb-2">
 <span class="text-xs font-bold text-sprout-700 dark:text-sprout-200">Próxima Toma</span>
 <span id="nextFeedBadge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-sprout-200 dark:bg-sprout-700 text-sprout-800 dark:text-sprout-100">Aviso</span>
@@ -272,22 +273,27 @@ Ocultar
 <div id="kpiNextFeedTime" class="text-2xl font-extrabold text-sprout-800 dark:text-white">--:--</div>
 <div class="mt-1.5 flex items-center justify-between gap-2">
 <span id="kpiNextFeedStatus" class="text-[11px] text-sprout-700 dark:text-sprout-200 truncate">Calculando...</span>
-<button type="button" id="btnCalNextFeed" onclick="scheduleNextFeedInCalendar()" class="hidden text-[11px] font-bold px-2.5 py-1 rounded-xl bg-sprout-600 hover:bg-sprout-700 text-white shrink-0 cursor-pointer">
-+ Calendar
+<div class="flex items-center gap-1 shrink-0">
+<button type="button" id="btnCalendarNextFeed" onclick="scheduleNextFeedCalendar()" title="Agendar en Google Calendar" class="hidden text-[11px] font-bold px-2 py-1 rounded-xl bg-white dark:bg-sprout-900 text-sprout-800 dark:text-sprout-100 hover:bg-sprout-200 transition cursor-pointer">
++ Cal
 </button>
+<button type="button" id="btnSoundNextFeed" onclick="testAlertSoundAndNotify('Próxima toma de ' + getBabyName() + ' lista')" class="hidden text-[11px] font-bold px-2 py-1 rounded-xl bg-sprout-600 hover:bg-sprout-700 text-white cursor-pointer">
+Tono
+</button>
+</div>
 </div>
 </div>
 <div class="soft-card rounded-3xl p-4">
 <div class="flex items-center justify-between mb-2">
-<span id="kpiDiaperTitle" class="text-xs font-bold text-sprout-700 dark:text-sprout-300 leading-snug">Pañales de Carlos Ignacio</span>
-<span class="w-8 h-8 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-600 dark:text-sprout-300 flex items-center justify-center font-extrabold text-xs shrink-0">PÑ</span>
+<span id="kpiDiaperTitle" class="text-xs font-bold text-sprout-700 dark:text-sprout-300">Pañales de Carlos Ignacio</span>
+<span class="w-8 h-8 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-600 dark:text-sprout-300 flex items-center justify-center font-extrabold text-xs">PÑ</span>
 </div>
 <div id="kpiDiapersToday" class="text-2xl font-extrabold text-sprout-800 dark:text-white">0</div>
 <p id="kpiDiapersBreakdown" class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1">0 pipí · 0 popó · 0 ambos</p>
 </div>
 </section>
 <!-- TAB 1: INICIO -->
-<section id="tab-insights" class="tab-panel space-y-5">
+<section id="tab-insights" class="tab-panel space-y-6">
 <div class="rounded-3xl bg-sprout-600 text-white p-5 sm:p-6 soft-pill flex flex-col lg:flex-row lg:items-center justify-between gap-4">
 <div class="space-y-1.5 max-w-2xl">
 <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-white/15 text-sprout-100 text-[11px] font-bold uppercase tracking-wider">
@@ -427,7 +433,7 @@ Ver historial →
 <p id="repeatLastText" class="text-sm font-bold text-sprout-800 dark:text-white">Repetir última toma...</p>
 </div>
 <div class="flex items-center gap-2">
-<button type="button" onclick="preloadLastFeedForm()" class="px-3 py-2 rounded-xl bg-white dark:bg-sprout-900 text-xs font-bold text-sprout-800 dark:text-sprout-100 transition cursor-pointer soft-pill">
+<button type="button" onclick="preloadLastFeedForm()" class="px-3 py-2 rounded-xl bg-white dark:bg-sprout-900 text-xs font-bold text-sprout-800 dark:text-sprout-100 transition cursor-pointer">
 Ajustar hora
 </button>
 <button type="button" onclick="repeatLastFeedNow()" class="px-4 py-2 rounded-xl bg-sprout-600 hover:bg-sprout-700 text-white text-xs font-bold transition cursor-pointer">
@@ -437,6 +443,7 @@ Repetir ahora
 </div>
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 <div class="lg:col-span-5 space-y-6">
+<!-- Formulario de Toma -->
 <div class="soft-card rounded-3xl p-5 sm:p-6">
 <div class="flex items-center justify-between mb-3">
 <h2 class="text-base font-bold text-sprout-800 dark:text-white">Registrar Toma</h2>
@@ -444,6 +451,7 @@ Repetir ahora
 Ahora
 </button>
 </div>
+<!-- Atajos rápidos de hora -->
 <div class="flex flex-wrap gap-1.5 mb-3">
 <button type="button" onclick="setRelativeTimeInFeedForm(0)" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 cursor-pointer">Ahora</button>
 <button type="button" onclick="setRelativeTimeInFeedForm(15)" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 cursor-pointer">Hace 15m</button>
@@ -454,7 +462,7 @@ Ahora
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 <div>
 <label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Fecha y hora *</label>
-<input type="datetime-local" id="feedDatetime" required class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
+<input type="datetime-local" id="feedDatetime" onchange="updateNextFeedPreview()" required class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
 </div>
 <div>
 <label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Cantidad (onzas) *</label>
@@ -496,15 +504,21 @@ Ahora
 <p class="text-[11px] font-bold text-sprout-700 dark:text-sprout-200">Próxima toma estimada</p>
 <p id="formNextFeedPreview" class="text-sm font-extrabold text-sprout-800 dark:text-white">--:--</p>
 </div>
+<div class="flex items-center gap-1.5">
+<button type="button" onclick="downloadIcsForFormFeed()" title="Descargar alerta para calendario del teléfono (.ics)" class="px-2.5 py-1.5 rounded-xl bg-white dark:bg-sprout-900 text-sprout-800 dark:text-sprout-100 text-xs font-bold hover:bg-sprout-200 transition cursor-pointer">
+.ICS
+</button>
 <button type="button" onclick="scheduleFormNextFeedCalendar()" class="px-3 py-1.5 rounded-xl bg-sprout-600 hover:bg-sprout-700 text-white text-xs font-bold transition cursor-pointer">
 + Calendar
 </button>
+</div>
 </div>
 <button type="submit" class="w-full py-3 px-4 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-sm font-extrabold transition cursor-pointer">
 Guardar Toma
 </button>
 </form>
 </div>
+<!-- Cambio de Pañal + Registro Manual de Sueño -->
 <div class="soft-card rounded-3xl p-5 space-y-4">
 <div>
 <h3 class="text-sm font-bold text-sprout-800 dark:text-white mb-2.5">Pañal rápido (Ahora)</h3>
@@ -520,13 +534,14 @@ Ambos
 </button>
 </div>
 </div>
-<div class="pt-1">
+<div class="pt-2">
 <button type="button" onclick="openManualSleepModal()" class="w-full py-2.5 px-4 rounded-2xl bg-sprout-100 hover:bg-sprout-200 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 text-xs font-bold transition cursor-pointer">
 + Agregar siesta o sueño con hora exacta
 </button>
 </div>
 </div>
 </div>
+<!-- Historial Editable -->
 <div class="lg:col-span-7">
 <div class="soft-card rounded-3xl p-5 sm:p-6">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
@@ -612,18 +627,25 @@ Guardar Medición
 </div>
 </div>
 </section>
-<!-- TAB 4: SALUD Y ALERTAS CON SONIDO -->
+<!-- TAB 4: SALUD Y ALERTAS CON SONIDO + CALENDARIO -->
 <section id="tab-meds" class="tab-panel hidden space-y-6">
+<!-- Panel de Notificaciones, Sonido y Calendario -->
 <div class="soft-card rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
 <div class="space-y-1">
-<h2 class="text-base font-bold text-sprout-800 dark:text-white">Recordatorios y Calendario</h2>
+<h2 class="text-base font-bold text-sprout-800 dark:text-white">Alertas, Sonido y Calendario del Teléfono</h2>
 <p id="alertPermStatus" class="text-xs text-sprout-700 dark:text-sprout-200">
-Agenda dosis y tomas directamente en Google Calendar para tener avisos confiables en tu teléfono.
+Activa las notificaciones, prueba el tono o agenda en el calendario para recibir alarma nativa en tu teléfono aunque cierres Safari/Chrome.
 </p>
 </div>
 <div class="flex flex-wrap gap-2 shrink-0">
 <button type="button" onclick="requestNotificationPermission()" class="px-4 py-2.5 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-xs font-bold transition cursor-pointer">
 Activar Notificaciones
+</button>
+<button type="button" onclick="testAlertSoundAndNotify('Aviso de prueba en Sproutly')" class="px-4 py-2.5 rounded-2xl bg-sprout-100 hover:bg-sprout-200 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 text-xs font-bold transition cursor-pointer">
+Probar sonido
+</button>
+<button type="button" onclick="scheduleNextFeedCalendar()" class="px-4 py-2.5 rounded-2xl bg-sprout-100 hover:bg-sprout-200 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 text-xs font-bold transition cursor-pointer">
+Agendar próxima toma
 </button>
 </div>
 </div>
@@ -704,7 +726,7 @@ Descargar PDF
 </section>
 </main>
 <!-- Barra Inferior con Botón Central + -->
-<nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-sprout-950/95 backdrop-blur-md px-4 py-2 soft-pill">
+<nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-sprout-950/95 backdrop-blur-md px-4 py-2.5 soft-pill">
 <div class="max-w-md mx-auto flex items-center justify-around">
 <button type="button" onclick="switchTab('insights')" class="flex flex-col items-center gap-1 text-[11px] font-bold text-sprout-700 dark:text-sprout-200 cursor-pointer">
 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
@@ -837,13 +859,13 @@ Cerrar sesión
 </div>
 </div>
 <!-- Undo & Toast -->
-<div id="undoBanner" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md rounded-2xl bg-sprout-800 text-white px-4 py-3 shadow-2xl flex items-center justify-between gap-3">
+<div id="undoBanner" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md rounded-2xl bg-sprout-800 text-white px-4 py-3 shadow-2xl flex items-center justify-between gap-3">
 <span id="undoMessage" class="text-xs font-semibold truncate">Registro guardado</span>
 <button type="button" onclick="undoLastAction()" class="px-3 py-1 rounded-xl bg-sprout-300 text-sprout-950 text-xs font-extrabold shrink-0 hover:bg-sprout-200 transition cursor-pointer">
 Deshacer
 </button>
 </div>
-<div id="toastBanner" class="hidden fixed bottom-24 right-5 z-50 rounded-2xl bg-sprout-800 text-white px-4 py-2.5 text-xs font-bold shadow-lg"></div>
+<div id="toastBanner" class="hidden fixed bottom-20 right-5 z-50 rounded-2xl bg-sprout-800 text-white px-4 py-2.5 text-xs font-bold shadow-lg"></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
@@ -857,6 +879,8 @@ import {
 getAuth,
 GoogleAuthProvider,
 signInWithPopup,
+signInWithRedirect,
+getRedirectResult,
 signInWithEmailAndPassword,
 createUserWithEmailAndPassword,
 updateProfile,
@@ -873,9 +897,11 @@ dark: 'bitacora_ci_dark_v4',
 updatedAt: 'bitacora_ci_updated_v4',
 profile: 'sproutly_baby_profile_v1',
 sleepTimer: 'sproutly_sleep_timer_v1',
-simMilestone: 'sproutly_sim_milestone_v1'
+simMilestone: 'sproutly_sim_milestone_v1',
+notifiedAlerts: 'sproutly_notified_alerts_v1'
 };
 let authRegisterMode = false;
+let notifiedAlertIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.notifiedAlerts) || '[]'));
 let state = {
 user: null,
 events: [],
@@ -902,6 +928,12 @@ db: null,
 auth: null,
 docRef: null
 };
+function markAlertNotified(key) {
+notifiedAlertIds.add(key);
+const arr = [...notifiedAlertIds].slice(-100);
+notifiedAlertIds = new Set(arr);
+localStorage.setItem(STORAGE_KEYS.notifiedAlerts, JSON.stringify(arr));
+}
 function mountOriginalLogos() {
 const tpl = document.getElementById('sproutlyLogoTemplate');
 if (!tpl) return;
@@ -913,45 +945,14 @@ slot.appendChild(tpl.content.cloneNode(true));
 function getBabyName() {
 return (state.babyProfile?.name || 'Carlos Ignacio').trim();
 }
-function parseBirthDateSafe(birthDateStr) {
-if (!birthDateStr) return null;
-const clean = String(birthDateStr).trim().slice(0, 10);
-const parts = clean.split('-');
-if (parts.length === 3) {
-const y = parseInt(parts[0], 10);
-const m = parseInt(parts[1], 10) - 1;
-const d = parseInt(parts[2], 10);
-const dt = new Date(y, m, d, 12, 0, 0);
-if (!isNaN(dt.getTime())) return dt;
-}
-const fallback = new Date(birthDateStr);
-return isNaN(fallback.getTime()) ? null : fallback;
-}
-function getAgeBreakdown(birthDateStr) {
-const b = parseBirthDateSafe(birthDateStr);
-if (!b) return { months: 0, days: 0, label: '' };
-const now = new Date();
-if (b > now) return { months: 0, days: 0, label: '' };
-let months = (now.getFullYear() - b.getFullYear()) * 12 + (now.getMonth() - b.getMonth());
-const anchor = new Date(b.getFullYear(), b.getMonth() + months, b.getDate(), 12, 0, 0);
-if (anchor > now) {
-months--;
-}
-const safeMonths = Math.max(0, months);
-const lastMonthAnniv = new Date(b.getFullYear(), b.getMonth() + safeMonths, b.getDate(), 12, 0, 0);
-const remDays = Math.max(0, Math.floor((now.getTime() - lastMonthAnniv.getTime()) / 86400000));
-let label = '';
-if (safeMonths === 0) {
-label = ⁠${remDays} ${remDays === 1 ? 'día' : 'días'}⁠;
-} else if (remDays === 0) {
-label = ⁠${safeMonths} ${safeMonths === 1 ? 'mes' : 'meses'}⁠;
-} else {
-label = ⁠${safeMonths} ${safeMonths === 1 ? 'mes' : 'meses'}, ${remDays}d⁠;
-}
-return { months: safeMonths, days: remDays, label };
-}
 function getCompletedMonths(birthDateStr) {
-return getAgeBreakdown(birthDateStr).months;
+if (!birthDateStr) return 0;
+const b = new Date(birthDateStr + 'T12:00:00');
+if (isNaN(b.getTime())) return 0;
+const now = new Date();
+let months = (now.getFullYear() - b.getFullYear()) * 12 + (now.getMonth() - b.getMonth());
+if (now.getDate() < b.getDate()) months--;
+return Math.max(0, months);
 }
 function isMonthiversaryToday(birthDateStr) {
 if (state.simulateMilestone) return true;
@@ -964,10 +965,10 @@ return months >= 1 && now.getDate() === b.getDate();
 }
 function applyBabyPersonalization() {
 const name = getBabyName();
-const age = getAgeBreakdown(state.babyProfile?.birthDate);
-const months = age.months;
+const months = getCompletedMonths(state.babyProfile?.birthDate);
 document.title = ⁠Sproutly — ${name}⁠;
-document.getElementById('headerBabyAge').textContent = age.label ? ⁠· ${age.label}⁠ : '';
+document.getElementById('headerBabyName').textContent = name;
+document.getElementById('headerBabyAge').textContent = months > 0 ? ⁠· ${months} ${months === 1 ? 'mes' : 'meses'}⁠ : '';
 document.getElementById('authBabyTitle').textContent = name;
 document.getElementById('authBabyInline').textContent = name;
 document.getElementById('kpiOzTitle').textContent = ⁠Tomas de ${name}⁠;
@@ -1113,6 +1114,17 @@ console.warn("Persistencia:", err.code);
 const parts = (cfg.docPath || "bitacoras/carlos_ignacio_guillen").split("/");
 state.docRef = doc(state.db, parts[0], parts[1]);
 state.cloudReady = true;
+try {
+const redir = await getRedirectResult(state.auth);
+if (redir?.user) {
+state.user = {
+fullName: redir.user.displayName || redir.user.email,
+email: redir.user.email,
+provider: 'google'
+};
+localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(state.user));
+}
+} catch (e) { console.warn("Redirect auth:", e); }
 onAuthStateChanged(state.auth, (firebaseUser) => {
 if (firebaseUser) {
 state.user = {
@@ -1150,13 +1162,8 @@ if (remoteUpdated > state.updatedAt && state.queue.length === 0) {
 state.events = Array.isArray(remote.events) ? remote.events : [];
 state.growth = Array.isArray(remote.growth) ? remote.growth : [];
 state.meds = Array.isArray(remote.meds) ? remote.meds : [];
-if (remote.babyProfile) {
-state.babyProfile = {
-...state.babyProfile,
-...remote.babyProfile,
-name: remote.babyProfile.name || state.babyProfile.name,
-birthDate: remote.babyProfile.birthDate || state.babyProfile.birthDate
-};
+if (remote.babyProfile?.name) {
+state.babyProfile = { ...state.babyProfile, ...remote.babyProfile };
 localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(state.babyProfile));
 }
 state.updatedAt = remoteUpdated;
@@ -1247,10 +1254,10 @@ const authScreen = document.getElementById('authScreen');
 const label = document.getElementById('activeUserLabel');
 if (state.user && state.user.email) {
 authScreen.classList.add('hidden');
-label.textContent = ⁠${getBabyName()} · ${state.user.fullName}⁠;
+label.textContent = ⁠${state.user.fullName} · ${state.user.email}⁠;
 } else {
-authScreen.classList.add('hidden');
-label.textContent = ⁠${getBabyName()} · En vivo⁠;
+authScreen.classList.remove('hidden');
+label.textContent = 'Sin sesión iniciada';
 }
 }
 window.loginWithGoogle = async function () {
@@ -1264,6 +1271,7 @@ return;
 }
 const provider = new GoogleAuthProvider();
 provider.setCustomParameters({ prompt: 'select_account' });
+try {
 const res = await signInWithPopup(state.auth, provider);
 const u = res.user;
 state.user = { fullName: u.displayName || u.email, email: u.email, provider: 'google' };
@@ -1272,6 +1280,13 @@ renderAuthOrMain();
 startFirestoreListener();
 refreshAllUI();
 showToast(⁠Conectado como ${state.user.fullName}⁠);
+} catch (popupErr) {
+if (popupErr.code === 'auth/popup-blocked' || popupErr.code === 'auth/cancelled-popup-request' || /iPhone|iPad|Android/i.test(navigator.userAgent)) {
+await signInWithRedirect(state.auth, provider);
+return;
+}
+throw popupErr;
+}
 } catch (err) {
 showAuthError(⁠No se pudo iniciar sesión con Google (${err.code || err.message}).⁠);
 } finally {
@@ -1279,13 +1294,14 @@ if (btn) btn.disabled = false;
 }
 };
 function getCaregiverName() {
-return state.user ? state.user.fullName : 'Carlos';
+return state.user ? state.user.fullName : 'Cuidador';
 }
 function updateSyncBadge() {
 const badge = document.getElementById('syncStatusBadge');
 const dot = document.getElementById('syncDot');
 const text = document.getElementById('syncText');
-if (!badge || !dot || !text) return;
+if (!badge) return;
+badge.classList.remove('hidden');
 const pending = state.queue.length;
 if (!navigator.onLine) {
 dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
@@ -1294,8 +1310,8 @@ text.textContent = ⁠Sin conexión · ${pending}⁠;
 dot.className = 'w-1.5 h-1.5 rounded-full bg-sprout-500';
 text.textContent = pending > 0 ? ⁠Subiendo (${pending})...⁠ : 'En vivo';
 } else {
-dot.className = 'w-1.5 h-1.5 rounded-full bg-sprout-500';
-text.textContent = 'En vivo';
+dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
+text.textContent = 'Inicia sesión';
 }
 }
 window.syncPendingQueue = async function (manual = false) {
@@ -1305,7 +1321,7 @@ if (state.cloudReady && navigator.onLine && state.auth?.currentUser) {
 const ok = await pushStateToCloud();
 if (manual) showToast(ok ? 'Sincronizado en tiempo real' : 'Reintentando...');
 } else if (manual) {
-showToast('Datos locales activos');
+showToast('Inicia sesión para sincronizar');
 }
 if (icon) setTimeout(() => icon.classList.remove('animate-spin'), 350);
 };
@@ -1330,6 +1346,7 @@ switchTab('feeding');
 setNowInFeedForm();
 document.getElementById('feedOunces').focus();
 };
+// Cronómetro de Sueño
 window.startSleepTimer = function (minutesAgo = 0) {
 const start = new Date(Date.now() - minutesAgo * 60000);
 state.sleepStartIso = start.toISOString();
@@ -1436,6 +1453,7 @@ preview.textContent = formatTimeOnly(new Date(new Date(dtVal).getTime() + interv
 };
 window.handleAddFeeding = function (e) {
 e.preventDefault();
+unlockAudioContext();
 const dtVal = document.getElementById('feedDatetime').value;
 const ounces = parseFloat(document.getElementById('feedOunces').value);
 const feedType = document.getElementById('feedType').value;
@@ -1462,6 +1480,7 @@ document.getElementById('feedNote').value = '';
 setNowInFeedForm();
 refreshAllUI();
 };
+// Editar o Continuar Toma
 window.openEditEventModal = function (id, continueMode = false) {
 const ev = state.events.find(x => x.id === id);
 if (!ev) return;
@@ -1553,6 +1572,7 @@ text.textContent = ⁠Última de ${getBabyName()}: ${last.ounces} oz · ${last.f
 window.repeatLastFeedNow = function () {
 const last = getLastFeed();
 if (!last) return;
+unlockAudioContext();
 const item = {
 id: 'ev-' + Date.now(),
 kind: 'feed',
@@ -1626,7 +1646,8 @@ document.getElementById('kpiSleepToday').textContent = formatDurationMins(sleepM
 document.getElementById('kpiSleepStatus').textContent = state.sleepStartIso
 ? ⁠Durmiendo desde ${formatTimeOnly(new Date(state.sleepStartIso))}⁠
 : ⁠${sleepsToday.length} siesta${sleepsToday.length === 1 ? '' : 's'} hoy⁠;
-const soundBtn = document.getElementById('btnCalNextFeed');
+const soundBtn = document.getElementById('btnSoundNextFeed');
+const calBtn = document.getElementById('btnCalendarNextFeed');
 const nextBadge = document.getElementById('nextFeedBadge');
 if (feeds.length > 0) {
 const lastFeed = feeds[0];
@@ -1635,6 +1656,7 @@ const interval = parseFloat(lastFeed.intervalHours || 3);
 const nextDate = new Date(lastDate.getTime() + interval * 3600 * 1000);
 document.getElementById('kpiNextFeedTime').textContent = formatTimeOnly(nextDate);
 soundBtn.classList.remove('hidden');
+calBtn.classList.remove('hidden');
 const minsToNext = Math.round((nextDate.getTime() - now.getTime()) / 60000);
 if (minsToNext < 0) {
 nextBadge.textContent = 'A la hora';
@@ -1649,6 +1671,7 @@ document.getElementById('kpiNextFeedStatus').textContent = ⁠En ${minsToNext} m
 document.getElementById('kpiNextFeedTime').textContent = '--:--';
 document.getElementById('kpiNextFeedStatus').textContent = 'Registra una toma';
 soundBtn.classList.add('hidden');
+calBtn.classList.add('hidden');
 }
 const diapersToday = state.events.filter(e => e.kind === 'diaper' && new Date(e.timestamp).getTime() >= startOfToday);
 const peeCount = diapersToday.filter(d => d.diaperType === 'Pipí').length;
@@ -1843,87 +1866,189 @@ subtitle = ev.note ? escapeHtml(ev.note) : 'Descanso registrado';
 return ⁠<div class="rounded-2xl bg-sprout-50/90 dark:bg-sprout-900/60 p-3.5 flex items-start justify-between gap-2"> <div class="flex items-start gap-3 min-w-0"> <div class="w-9 h-9 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center font-extrabold text-xs shrink-0">${badge}</div> <div class="min-w-0"> <div class="flex flex-wrap items-center gap-2"> <span class="text-sm font-bold text-sprout-800 dark:text-white">${title}</span> <span class="text-[11px] font-semibold text-sprout-600/80 dark:text-sprout-300/80">${formatDateTimeShort(dt)}</span> </div> <p class="text-xs text-sprout-700 dark:text-sprout-200 mt-0.5 truncate">${subtitle}</p> <p class="text-[11px] text-sprout-600/75 dark:text-sprout-300/75 mt-1">Por: ${escapeHtml(ev.caregiver || 'Cuidador')}</p> </div> </div> <div class="flex items-center gap-1 shrink-0"> ${ev.kind === 'feed' ?⁠<button type="button" onclick="openEditEventModal('${ev.id}', true)" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-sprout-200/80 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">+ Continuar</button>⁠: ''} <button type="button" onclick="openEditEventModal('${ev.id}', false)" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-white dark:bg-sprout-950 text-sprout-700 dark:text-sprout-200 cursor-pointer">Editar</button> <button type="button" onclick="deleteEvent('${ev.id}')" class="text-xs text-sprout-600/60 hover:text-rose-500 px-1.5 py-1 cursor-pointer">✕</button> </div> </div>⁠;
 }).join('');
 };
-window.requestNotificationPermission = async function () {
-if (!('Notification' in window)) {
-showToast('Tu navegador no soporta notificaciones');
-return;
-}
-const perm = await Notification.requestPermission();
-updateAlertPermissionLabel(perm);
-if (perm === 'granted') testAlertSoundAndNotify(⁠Alertas activadas para ${getBabyName()}⁠);
-};
-function updateAlertPermissionLabel(perm = ('Notification' in window ? Notification.permission : 'default')) {
-const el = document.getElementById('alertPermStatus');
-if (!el) return;
-el.textContent = perm === 'granted'
-? 'Notificaciones activadas. La app emitirá tono y aviso al llegar la hora.'
-: 'Toca "Activar Notificaciones" para recibir avisos con sonido en tu teléfono o computadora.';
-}
-window.testAlertSoundAndNotify = function (message = 'Aviso de Sproutly') {
+// AudioContext persistente y Notificaciones Automáticas
+let sharedAudioCtx = null;
+function unlockAudioContext() {
 try {
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
-if (AudioCtx) {
-const ctx = new AudioCtx();
-const notes = [523.25, 659.25, 783.99];
+if (!AudioCtx) return null;
+if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+return sharedAudioCtx;
+} catch (e) {
+return null;
+}
+}
+function playChimeSound() {
+try {
+const ctx = unlockAudioContext();
+if (!ctx) return;
+const notes = [523.25, 659.25, 783.99, 1046.5];
 notes.forEach((freq, idx) => {
 const osc = ctx.createOscillator();
 const gain = ctx.createGain();
 osc.type = 'sine';
 osc.frequency.value = freq;
-gain.gain.setValueAtTime(0.08, ctx.currentTime + idx * 0.14);
-gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.35);
+gain.gain.setValueAtTime(0.14, ctx.currentTime + idx * 0.14);
+gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.45);
 osc.connect(gain);
 gain.connect(ctx.destination);
 osc.start(ctx.currentTime + idx * 0.14);
-osc.stop(ctx.currentTime + idx * 0.14 + 0.36);
+osc.stop(ctx.currentTime + idx * 0.14 + 0.46);
 });
-}
 } catch (e) { console.warn('Audio:', e); }
+}
+window.requestNotificationPermission = async function () {
+unlockAudioContext();
+if (!('Notification' in window)) {
+showToast('En iPhone: usa "Compartir > Agregar a inicio" o agenda en Calendario (+ Cal)');
+return;
+}
+const perm = await Notification.requestPermission();
+updateAlertPermissionLabel(perm);
+if (perm === 'granted') {
+testAlertSoundAndNotify(⁠Alertas activadas para ${getBabyName()}⁠);
+} else {
+showToast('Permiso denegado. Usa "+ Cal" para recibir alarma en tu calendario.');
+}
+};
+function updateAlertPermissionLabel(perm = ('Notification' in window ? Notification.permission : 'unsupported')) {
+const el = document.getElementById('alertPermStatus');
+if (!el) return;
+if (perm === 'granted') {
+el.textContent = 'Notificaciones activadas. La app avisará con sonido al cumplirse la hora de toma o medicina (también puedes agendar en Calendario).';
+} else if (perm === 'unsupported') {
+el.textContent = 'En navegador móvil, agrega la web a pantalla de inicio o toca "+ Cal" para que tu calendario te avise con alarma.';
+} else {
+el.textContent = 'Toca "Activar Notificaciones" o usa "+ Cal" para que la alarma suene en el calendario de tu teléfono.';
+}
+}
+window.testAlertSoundAndNotify = function (message = 'Aviso de Sproutly') {
+playChimeSound();
+if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
 if ('Notification' in window && Notification.permission === 'granted') {
-new Notification('Sproutly', { body: message });
+try {
+new Notification('Sproutly · ' + getBabyName(), { body: message, tag: 'sproutly-alert' });
+} catch (e) { console.warn('Notif:', e); }
 }
 showToast(message);
 };
-function openGoogleCalendarEvent(title, startDate, details = '') {
-const endDate = new Date(startDate.getTime() + 15 * 60 * 1000);
-const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-const url = ⁠https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${fmt(startDate)}/${fmt(endDate)}&details=${encodeURIComponent(details)}⁠;
-window.open(url, '_blank', 'noopener,noreferrer');
-}
-window.scheduleNextFeedInCalendar = function () {
+function checkScheduledAlerts() {
+const now = Date.now();
+const name = getBabyName();
+// 1. Revisar próxima toma
 const feeds = state.events.filter(e => e.kind === 'feed').sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-if (!feeds.length) {
-showToast('Registra una toma primero');
-return;
-}
+if (feeds.length > 0) {
 const lastFeed = feeds[0];
 const interval = parseFloat(lastFeed.intervalHours || 3);
-const nextDate = new Date(new Date(lastFeed.timestamp).getTime() + interval * 3600 * 1000);
-openGoogleCalendarEvent(
-⁠Próxima toma de ${getBabyName()}⁠,
-nextDate,
-⁠Última toma: ${lastFeed.ounces} oz (${lastFeed.feedType}) · Intervalo cada ${interval}h⁠
-);
-};
-window.scheduleMedInCalendar = function (medId) {
-const med = state.meds.find(m => m.id === medId);
-if (!med) return;
-const nextDate = new Date(new Date(med.lastDoseAt).getTime() + (med.frequencyHours || 8) * 3600 * 1000);
-openGoogleCalendarEvent(
-⁠${med.name} (${med.dose}) — ${getBabyName()}⁠,
-nextDate,
-⁠Frecuencia cada ${med.frequencyHours}h${med.note ? ' · ' + med.note : ''}⁠
-);
-};
+const dueMs = new Date(lastFeed.timestamp).getTime() + interval * 3600 * 1000;
+const alertKey = ⁠feed_${lastFeed.id}_${Math.round(dueMs / 60000)}⁠;
+if (now >= dueMs && now - dueMs < 15 * 60000 && !notifiedAlertIds.has(alertKey)) {
+markAlertNotified(alertKey);
+testAlertSoundAndNotify(⁠¡Hora de la toma de ${name}! (${lastFeed.ounces} oz · ${lastFeed.feedType})⁠);
+}
+}
+// 2. Revisar medicamentos
+state.meds.forEach(med => {
+const dueMs = new Date(med.lastDoseAt).getTime() + (med.frequencyHours || 8) * 3600 * 1000;
+const alertKey = ⁠med_${med.id}_${Math.round(dueMs / 60000)}⁠;
+if (now >= dueMs && now - dueMs < 15 * 60000 && !notifiedAlertIds.has(alertKey)) {
+markAlertNotified(alertKey);
+testAlertSoundAndNotify(⁠¡Dosis de ${med.name} (${med.dose}) para ${name}!⁠);
+}
+});
+}
+// Calendario (Google Calendar + archivo .ICS nativo para iPhone/Android)
+function openCalendarEvent(title, startDate, durationMins = 15, description = '') {
+const endDate = new Date(startDate.getTime() + durationMins * 60000);
+const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+const gcalUrl = ⁠https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${fmt(startDate)}/${fmt(endDate)}&details=${encodeURIComponent(description)}⁠;
+window.open(gcalUrl, '_blank', 'noopener,noreferrer');
+}
+function downloadIcsEvent(title, startDate, durationMins = 15, description = '') {
+const endDate = new Date(startDate.getTime() + durationMins * 60000);
+const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+const ics = [
+'BEGIN:VCALENDAR',
+'VERSION:2.0',
+'PRODID:-//Sproutly//Crianza//ES',
+'BEGIN:VEVENT',
+⁠UID:sproutly-${Date.now()}@bitacora⁠,
+⁠DTSTAMP:${fmt(new Date())}⁠,
+⁠DTSTART:${fmt(startDate)}⁠,
+⁠DTEND:${fmt(endDate)}⁠,
+⁠SUMMARY:${title}⁠,
+⁠DESCRIPTION:${description}⁠,
+'BEGIN:VALARM',
+'TRIGGER:-PT0M',
+'ACTION:DISPLAY',
+⁠DESCRIPTION:${title}⁠,
+'END:VALARM',
+'END:VEVENT',
+'END:VCALENDAR'
+].join('\r\n');
+const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = ⁠alerta-sproutly-${startDate.getHours()}h${String(startDate.getMinutes()).padStart(2, '0')}.ics⁠;
+document.body.appendChild(a);
+a.click();
+a.remove();
+setTimeout(() => URL.revokeObjectURL(url), 1000);
+showToast('Evento descargado para tu calendario');
+}
 window.scheduleFormNextFeedCalendar = function () {
 const dtVal = document.getElementById('feedDatetime').value;
 const interval = parseFloat(document.getElementById('feedInterval').value || '3');
 const ounces = document.getElementById('feedOunces').value || '';
 if (!dtVal) return;
 const nextDate = new Date(new Date(dtVal).getTime() + interval * 3600 * 1000);
-const endDate = new Date(nextDate.getTime() + 15 * 60 * 1000);
-const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-window.open(⁠https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(⁠Toma de {getBabyName()}{ounces ? ' (' + ounces + ' oz)' : ''}⁠)}&dates=${fmt(nextDate)}/${fmt(endDate)}⁠, '_blank', 'noopener,noreferrer');
+openCalendarEvent(
+⁠Toma de ${getBabyName()}${ounces ? ' (' + ounces + ' oz)' : ''}⁠,
+nextDate,
+15,
+⁠Recordatorio automático de Sproutly para ${getBabyName()}.⁠
+);
+};
+window.downloadIcsForFormFeed = function () {
+const dtVal = document.getElementById('feedDatetime').value;
+const interval = parseFloat(document.getElementById('feedInterval').value || '3');
+const ounces = document.getElementById('feedOunces').value || '';
+if (!dtVal) return;
+const nextDate = new Date(new Date(dtVal).getTime() + interval * 3600 * 1000);
+downloadIcsEvent(
+⁠Toma de ${getBabyName()}${ounces ? ' (' + ounces + ' oz)' : ''}⁠,
+nextDate,
+15,
+⁠Recordatorio de Sproutly para ${getBabyName()}.⁠
+);
+};
+window.scheduleNextFeedCalendar = function () {
+const last = getLastFeed();
+if (!last) {
+scheduleFormNextFeedCalendar();
+return;
+}
+const interval = parseFloat(last.intervalHours || 3);
+const nextDate = new Date(new Date(last.timestamp).getTime() + interval * 3600 * 1000);
+openCalendarEvent(
+⁠Toma de ${getBabyName()} (${last.ounces} oz · ${last.feedType})⁠,
+nextDate,
+15,
+⁠Recordatorio de Sproutly para ${getBabyName()}.⁠
+);
+};
+window.scheduleMedCalendar = function (medId) {
+const med = state.meds.find(m => m.id === medId);
+if (!med) return;
+const nextDate = new Date(new Date(med.lastDoseAt).getTime() + (med.frequencyHours || 8) * 3600 * 1000);
+openCalendarEvent(
+⁠${med.name} (${med.dose}) — ${getBabyName()}⁠,
+nextDate,
+15,
+med.note || ⁠Dosis cada ${med.frequencyHours} horas en Sproutly.⁠
+);
 };
 window.handleAddGrowth = function (e) {
 e.preventDefault();
@@ -2000,6 +2125,7 @@ y1: { type: 'linear', position: 'right', ticks: { color: textColor, font: { fami
 }
 window.handleAddMedication = function (e) {
 e.preventDefault();
+unlockAudioContext();
 const item = {
 id: 'med-' + Date.now(),
 name: document.getElementById('medName').value.trim(),
@@ -2044,7 +2170,7 @@ container.innerHTML = state.meds.map(med => {
 const lastDate = new Date(med.lastDoseAt);
 const nextDate = new Date(lastDate.getTime() + (med.frequencyHours || 8) * 3600 * 1000);
 const isOverdue = nextDate.getTime() < now;
-return ⁠<div class="rounded-2xl ${isOverdue ? 'bg-peach-400/15' : 'bg-sprout-50/90 dark:bg-sprout-900/60'} p-4"> <div class="flex items-start justify-between gap-2"> <div> <div class="flex items-center gap-2 flex-wrap"> <h3 class="text-sm font-bold">${escapeHtml(med.name)}</h3> <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isOverdue ? 'bg-peach-500 text-white' : 'bg-sprout-200 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100'}">${isOverdue ? 'Toca ahora' : 'Próxima: ' + formatTimeOnly(nextDate)}</span> </div> <p class="text-xs text-sprout-700 dark:text-sprout-200 mt-1">Dosis: <strong>${escapeHtml(med.dose)}</strong> · Cada <strong>${med.frequencyHours}h</strong></p> </div> <button type="button" onclick="deleteMed('${med.id}')" class="text-xs text-sprout-600/60 hover:text-rose-500 px-2 py-1 cursor-pointer">✕</button> </div> <div class="mt-3 flex flex-wrap gap-2"> <button type="button" onclick="markMedTakenNow('${med.id}')" class="px-3 py-1.5 rounded-xl bg-sprout-600 hover:bg-sprout-700 text-white text-xs font-bold cursor-pointer">Dosis tomada ahora</button> <button type="button" onclick="scheduleMedInCalendar('${med.id}')" class="px-3 py-1.5 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 text-xs font-bold cursor-pointer">+ Calendar</button> </div> </div>⁠;
+return ⁠<div class="rounded-2xl ${isOverdue ? 'bg-peach-400/15' : 'bg-sprout-50/90 dark:bg-sprout-900/60'} p-4"> <div class="flex items-start justify-between gap-2"> <div> <div class="flex items-center gap-2 flex-wrap"> <h3 class="text-sm font-bold">${escapeHtml(med.name)}</h3> <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isOverdue ? 'bg-peach-500 text-white' : 'bg-sprout-200 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100'}">${isOverdue ? 'Toca ahora' : 'Próxima: ' + formatTimeOnly(nextDate)}</span> </div> <p class="text-xs text-sprout-700 dark:text-sprout-200 mt-1">Dosis: <strong>${escapeHtml(med.dose)}</strong> · Cada <strong>${med.frequencyHours}h</strong></p> </div> <button type="button" onclick="deleteMed('${med.id}')" class="text-xs text-sprout-600/60 hover:text-rose-500 px-2 py-1 cursor-pointer">✕</button> </div> <div class="mt-3 flex flex-wrap gap-2"> <button type="button" onclick="markMedTakenNow('${med.id}')" class="px-3 py-1.5 rounded-xl bg-sprout-600 hover:bg-sprout-700 text-white text-xs font-bold cursor-pointer">Dosis tomada ahora</button> <button type="button" onclick="scheduleMedCalendar('${med.id}')" class="px-3 py-1.5 rounded-xl bg-white dark:bg-sprout-950 text-sprout-800 dark:text-sprout-100 text-xs font-bold cursor-pointer">+ Calendar</button> <button type="button" onclick="testAlertSoundAndNotify('${escapeHtml(med.name)} (${escapeHtml(med.dose)}) para ${getBabyName()}')" class="px-3 py-1.5 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-xs font-bold cursor-pointer">Probar tono</button> </div> </div>⁠;
 }).join('');
 }
 window.setReportRange = function (range) {
@@ -2069,11 +2195,14 @@ const cutoff = getCutoffTimestamp();
 const name = getBabyName();
 const feeds = state.events.filter(e => e.kind === 'feed' && new Date(e.timestamp).getTime() >= cutoff);
 const diapers = state.events.filter(e => e.kind === 'diaper' && new Date(e.timestamp).getTime() >= cutoff);
+const sleeps = state.events.filter(e => e.kind === 'sleep' && new Date(e.timestamp).getTime() >= cutoff);
 const totalOz = feeds.reduce((s, f) => s + (parseFloat(f.ounces) || 0), 0);
+const totalSleepMins = sleeps.reduce((s, x) => s + (parseInt(x.durationMinutes, 10) || 0), 0);
 const latestGrowth = [...state.growth].sort((a, b) => new Date(b.date) - new Date(a.date))[0];
 return [
 ⁠SPROUTLY · ${name.toUpperCase()}⁠,
 ⁠Tomas: ${feeds.length} (${totalOz.toFixed(1)} oz)⁠,
+⁠Sueño: ${sleeps.length} registros (${formatDurationMins(totalSleepMins)})⁠,
 ⁠Pañales: ${diapers.length} (${diapers.filter(d => d.diaperType === 'Pipí').length} pipí, ${diapers.filter(d => d.diaperType === 'Popó').length} popó, ${diapers.filter(d => d.diaperType === 'Ambos').length} ambos)⁠,
 ⁠Crecimiento: ${latestGrowth ? latestGrowth.weightKg.toFixed(2) + ' kg · ' + latestGrowth.heightCm.toFixed(1) + ' cm' : 'Sin registros'}⁠
 ].join('\n');
@@ -2160,11 +2289,15 @@ document.getElementById('growthDate').value = new Date().toISOString().split('T'
 updateSyncBadge();
 refreshAllUI();
 await initFirebaseIfEnabled();
+// Desbloquear audio al primer toque en pantalla móvil
+document.body.addEventListener('touchstart', unlockAudioContext, { once: true, passive: true });
+document.body.addEventListener('click', unlockAudioContext, { once: true });
 setInterval(() => {
 updateSleepTimerUI();
 updateKPIs();
 renderInsightsTab();
 renderMeds();
+checkScheduledAlerts();
 }, 1000);
 window.addEventListener('online', () => { updateSyncBadge(); syncPendingQueue(false); });
 window.addEventListener('offline', () => { updateSyncBadge(); });
