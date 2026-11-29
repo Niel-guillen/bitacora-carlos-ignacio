@@ -148,32 +148,32 @@ Crear cuenta
 <!-- Header Principal -->
 <header class="sticky top-0 z-30 bg-sprout-50/95 dark:bg-sprout-950/95 backdrop-blur-md" style="padding-top: env(safe-area-inset-top);">
 <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-<button type="button" onclick="openBitacoraSwitcher()" class="flex items-center gap-2.5 min-w-0 text-left cursor-pointer">
+<button type="button" onclick="openBitacoraSwitcher()" class="flex items-center gap-2 min-w-0 text-left cursor-pointer">
 <span class="w-10 h-10 shrink-0"><span class="sprout-logo-slot block w-full h-full"></span></span>
 <span class="min-w-0">
-<span class="block font-display font-extrabold text-lg leading-none tracking-tight text-sprout-600 dark:text-white">Sproutly</span>
-<span class="flex items-center gap-1.5 mt-1 text-xs font-semibold text-sprout-800/80 dark:text-sprout-200 truncate">
-<span id="headerBabyName">Carlos Ignacio</span>
-<svg class="w-3.5 h-3.5 -ml-0.5 opacity-70 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-<span id="headerBabyAge" class="font-medium text-sprout-600/80 dark:text-sprout-300"></span>
-<span id="syncStatusBadge" class="hidden items-center gap-1 text-[11px] font-medium text-sprout-600/80 dark:text-sprout-300">
+<span class="flex items-center gap-1.5 font-display font-extrabold text-lg leading-none tracking-tight text-sprout-600 dark:text-white">Sproutly <span id="syncStatusBadge" class="hidden items-center gap-1 text-[11px] font-medium text-sprout-600/80 dark:text-sprout-300">
 <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-sprout-500"></span>
 <span id="syncText" class="hidden sm:inline">Conectando...</span>
-</span>
+</span></span>
+<span class="flex items-center gap-1.5 mt-1 text-xs font-semibold text-sprout-800/80 dark:text-sprout-200 min-w-0">
+<span id="headerBabyName" class="truncate">Carlos Ignacio</span>
+<svg class="w-3.5 h-3.5 -ml-0.5 opacity-70 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+<span id="headerBabyAge" class="font-medium text-sprout-600/80 dark:text-sprout-300 whitespace-nowrap shrink-0"></span>
+
 </span>
 </span>
 </button>
 <p id="activeUserLabel" class="hidden">Sin sesión iniciada</p>
-<div class="flex items-center gap-1.5 shrink-0">
-<button type="button" onclick="openChat()" title="Chat de la familia" class="relative w-10 h-10 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center cursor-pointer">
+<div class="flex items-center gap-1 shrink-0">
+<button type="button" onclick="openChat()" title="Chat de la familia" class="relative w-9 h-9 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center cursor-pointer">
 <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4-.83L3 20l1.4-3.72A7.97 7.97 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
 <span id="chatBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-peach-500 text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
 </button>
 <svg id="syncIcon" class="hidden" viewBox="0 0 24 24"></svg>
-<button type="button" onclick="toggleDarkMode()" title="Modo nocturno" class="w-10 h-10 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center cursor-pointer">
+<button type="button" onclick="toggleDarkMode()" title="Modo nocturno" class="w-9 h-9 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center cursor-pointer">
 <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
 </button>
-<button type="button" onclick="openProfileModal()" title="Perfil y familia" class="w-10 h-10 rounded-xl bg-sprout-600 text-white flex items-center justify-center cursor-pointer">
+<button type="button" onclick="openProfileModal()" title="Perfil y familia" class="w-9 h-9 rounded-xl bg-sprout-600 text-white flex items-center justify-center cursor-pointer">
 <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
 </button>
 </div>
@@ -189,9 +189,10 @@ Crear cuenta
 </svg>
 </div>
 <div>
-<span class="text-[11px] font-extrabold uppercase tracking-wider text-peach-500">¡Mesversario Especial!</span>
+<span id="milestoneKicker" class="text-[11px] font-extrabold uppercase tracking-wider text-peach-500">¡Mesversario Especial!</span>
 <h2 id="milestoneTitle" class="text-base sm:text-lg font-extrabold text-sprout-800 dark:text-white">¡Feliz mes de vida para Carlos Ignacio!</h2>
 <p id="milestoneSubtitle" class="text-xs text-sprout-700 dark:text-sprout-200 mt-0.5">Cada día crece y aprende algo nuevo junto a ustedes.</p>
+<div id="milestoneTip" class="mt-2"></div>
 </div>
 </div>
 <div class="flex items-center gap-2 shrink-0">
@@ -1010,13 +1011,14 @@ Cerrar sesión
 <span class="sprout-logo-slot w-full h-full"></span>
 </div>
 <div>
-<span class="text-xs font-extrabold uppercase tracking-wider text-peach-500">Celebración Mensual</span>
+<span id="modalMilestoneKicker" class="text-xs font-extrabold uppercase tracking-wider text-peach-500">Celebración</span>
 <h3 id="modalMilestoneHeading" class="text-xl font-extrabold text-sprout-800 dark:text-white mt-1">¡Feliz mes de vida para Carlos Ignacio!</h3>
 <p id="modalMilestoneBody" class="text-xs text-sprout-700 dark:text-sprout-200 mt-1.5 leading-relaxed"></p>
 </div>
+<div id="modalMilestoneTip" class="text-left"></div>
 <label class="inline-flex items-center gap-2 text-xs font-semibold text-sprout-700 dark:text-sprout-200 cursor-pointer">
 <input type="checkbox" id="simulateMilestoneToggle" onchange="toggleMilestoneSimulation(this.checked)" class="rounded" />
-<span>Simular que hoy cumple mes (para probar la tarjeta)</span>
+<span>Ver la próxima celebración (vista previa)</span>
 </label>
 <div>
 <button type="button" onclick="closeMilestoneModal()" class="w-full py-2.5 px-4 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-sm font-bold transition cursor-pointer">
@@ -1145,6 +1147,50 @@ let months = (now.getFullYear() - b.getFullYear()) * 12 + (now.getMonth() - b.ge
 if (now.getDate() < b.getDate()) months--;
 return Math.max(0, months);
 }
+// Celebraciones: 1 semana, 15 días, 3 semanas, 100 días y cada mes. Cada tarjeta
+// trae un consejo de alimentación basado en la OMS, con enlace y recordatorio del pediatra.
+function celebrationForDay(days, birthDateStr, onDate) {
+if (days == null || days < 1) return null;
+const special = { 7: '1 semana', 15: '15 días', 21: '3 semanas', 100: '100 días' };
+const b = new Date(birthDateStr + 'T12:00:00');
+let label = special[days] || null, kicker = '¡Día especial!';
+if (!label && onDate.getDate() === b.getDate()) {
+const months = (onDate.getFullYear() - b.getFullYear()) * 12 + (onDate.getMonth() - b.getMonth());
+if (months >= 1) {
+label = months % 12 === 0 ? `${months / 12} ${months === 12 ? 'año' : 'años'}` : `${months} ${months === 1 ? 'mes' : 'meses'}`;
+kicker = months % 12 === 0 ? '¡Cumpleaños!' : '¡Mesversario!';
+}
+}
+if (!label) return null;
+const m = days / 30.44 + 0.1;
+let tip;
+if (m < 5) tip = { t: 'Lactancia a demanda', d: 'La OMS recomienda solo leche materna durante los primeros 6 meses, de día y de noche, sin agua ni otros líquidos. Pregunta a tu pediatra si tu bebé necesita algún suplemento, como vitamina D.' };
+else if (m < 6) tip = { t: 'Se acerca la comida', d: 'La OMS recomienda empezar con alimentos complementarios a los 6 meses, sin dejar la lactancia. Planifica ese paso con tu pediatra.' };
+else if (m < 7) tip = { t: 'Primeras comidas', d: 'A los 6 meses la OMS recomienda introducir alimentos seguros y nutritivos y seguir con la lactancia.' };
+else if (m < 12) tip = { t: 'Comida variada', d: 'Ofrece alimentos variados y nutritivos, evita bebidas azucaradas y sigue con la lactancia, como recomienda la OMS.' };
+else tip = { t: 'Lactancia y comida en familia', d: 'La OMS recomienda que la lactancia pueda continuar hasta los 2 años o más, junto con comidas variadas.' };
+return { label, kicker, tip };
+}
+function todaysCelebration() {
+const bd = state.babyProfile?.birthDate;
+const days = babyAgeDays();
+if (!bd || days == null) return null;
+if (!state.simulateMilestone) return celebrationForDay(days, bd, new Date());
+for (let i = 0; i < 400; i++) {
+const d = new Date(); d.setDate(d.getDate() + i);
+const c = celebrationForDay(days + i, bd, d);
+if (c) return c;
+}
+return null;
+}
+function celebrationTipHtml(c) {
+return `<div class="rounded-2xl bg-white/80 dark:bg-sprout-950/60 p-3 mt-1">
+<p class="text-xs font-extrabold text-sprout-800 dark:text-white">💡 ${escapeHtml(c.tip.t)}</p>
+<p class="text-xs text-sprout-700 dark:text-sprout-200 mt-0.5 leading-snug">${escapeHtml(c.tip.d)}</p>
+<a href="${WHO_LINKS.feeding}" target="_blank" rel="noopener" class="inline-block text-[11px] font-bold text-sprout-600 dark:text-sprout-300 underline mt-1">Leer más en la OMS ↗</a>
+<p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1">Consulta con tu pediatra antes de cambiar su alimentación o darle vitaminas.</p>
+</div>`;
+}
 function isMonthiversaryToday(birthDateStr) {
 if (state.simulateMilestone) return true;
 if (!birthDateStr) return false;
@@ -1193,15 +1239,21 @@ document.getElementById('kpiSleepTitle').textContent = 'Sueño hoy';
 document.getElementById('kpiDiaperTitle').textContent = 'Pañales hoy';
 document.getElementById('sleepWidgetLabel').textContent = `Sueño de ${name}`;
 document.getElementById('recentActivityHeading').textContent = `Últimos Movimientos de ${name}`;
-const shownMonths = Math.max(1, months);
-const msg = `¡Feliz ${shownMonths}° mes de vida para ${name}! Qué alegría acompañar cada día de su crecimiento.`;
-document.getElementById('milestoneTitle').textContent = `¡Feliz ${shownMonths}° mes para ${name}!`;
+const cel = todaysCelebration();
+if (cel) {
+const msg = 'Qué alegría acompañar cada día de su crecimiento.';
+document.getElementById('milestoneKicker').textContent = cel.kicker;
+document.getElementById('modalMilestoneKicker').textContent = cel.kicker;
+document.getElementById('milestoneTitle').textContent = `¡${name} cumple ${cel.label}!`;
 document.getElementById('milestoneSubtitle').textContent = msg;
-document.getElementById('modalMilestoneHeading').textContent = `¡Feliz ${shownMonths}° mes para ${name}!`;
+document.getElementById('modalMilestoneHeading').textContent = `¡${name} cumple ${cel.label}!`;
 document.getElementById('modalMilestoneBody').textContent = msg;
+document.getElementById('milestoneTip').safeHTML = celebrationTipHtml(cel);
+document.getElementById('modalMilestoneTip').safeHTML = celebrationTipHtml(cel);
+}
 const todayKey = new Date().toISOString().slice(0, 10);
 const banner = document.getElementById('milestoneBanner');
-if (isMonthiversaryToday(state.babyProfile?.birthDate) && state.milestoneDismissedKey !== todayKey) {
+if (cel && state.milestoneDismissedKey !== todayKey) {
 banner.classList.remove('hidden');
 } else {
 banner.classList.add('hidden');
