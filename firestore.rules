@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.email != null;
+    }
+    function myEmail() {
+      return request.auth.token.email.lower();
+    }
+
+    // Cada bitácora guarda la lista de correos de su familia en "memberEmails".
+    // Solo esos correos pueden leerla o editarla.
+    match /bitacoras/{bitacoraId} {
+      allow read: if signedIn()
+        && myEmail() in resource.data.memberEmails;
+      allow update: if signedIn()
+        && myEmail() in resource.data.memberEmails
+        && myEmail() in request.resource.data.memberEmails;
+      allow create: if signedIn()
+        && myEmail() in request.resource.data.memberEmails;
+      allow delete: if false;
+    }
+  }
+}

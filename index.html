@@ -872,10 +872,14 @@ Guardar Cambios
 <label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Fecha de nacimiento (para edad y mesversarios)</label>
 <input type="date" id="profileBabyBirthDate" required class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm" />
 </div>
-<div class="rounded-2xl bg-sprout-100/80 dark:bg-sprout-800/60 p-3 space-y-1">
-<p class="text-[11px] font-bold uppercase tracking-wider text-sprout-700 dark:text-sprout-200">Espacio compartido con Claudia</p>
-<p class="text-xs text-sprout-800 dark:text-white">Código familiar: <strong id="profileInviteCode">SPROUT-CI-2026</strong></p>
-<p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80">Ambos inician sesión en la misma bitácora y ven los cambios al instante.</p>
+<div class="rounded-2xl bg-sprout-100/80 dark:bg-sprout-800/60 p-3 space-y-2">
+<p class="text-[11px] font-bold uppercase tracking-wider text-sprout-700 dark:text-sprout-200">Familia con acceso</p>
+<p class="text-[11px] text-sprout-600/90 dark:text-sprout-300/90 leading-snug">Solo estos correos pueden ver y editar la bitácora. Para sumar a alguien, agrega su correo y pídele que inicie sesión con ese mismo correo.</p>
+<div id="profileFamilyList" class="space-y-1.5"></div>
+<div class="flex gap-2">
+<input id="profileNewEmail" type="email" inputmode="email" placeholder="correo@ejemplo.com" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white dark:bg-sprout-950 text-sm" />
+<button type="button" onclick="addFamilyEmail('profileNewEmail')" class="px-3 rounded-xl bg-sprout-600 text-white text-xs font-bold cursor-pointer">Agregar</button>
+</div>
 </div>
 <button type="submit" class="w-full py-2.5 px-4 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-sm font-bold transition cursor-pointer">
 Guardar Perfil
@@ -1094,9 +1098,10 @@ state.milestoneDismissedKey = '';
 applyBabyPersonalization();
 };
 window.openProfileModal = function () {
+renderProfileFamily();
 document.getElementById('profileBabyName').value = getBabyName();
 document.getElementById('profileBabyBirthDate').value = state.babyProfile?.birthDate || window.BITACORA_CONFIG.babyBirthDate;
-document.getElementById('profileInviteCode').textContent = state.babyProfile?.inviteCode || 'SPROUT-CI-2026';
+const _pic = document.getElementById('profileInviteCode'); if (_pic) _pic.textContent = state.babyProfile?.inviteCode || '';
 document.getElementById('profileModal').classList.remove('hidden');
 };
 window.closeProfileModal = function () {
@@ -1330,7 +1335,11 @@ const remote = snap.exists() ? snap.data() : {};
 const m = computeMerge(remote);
 applyMerged(m);
 const remoteView = { events: remote.events || [], growth: remote.growth || [], meds: remote.meds || [], deleted: remote.deleted || {} };
-const needsPush = !snap.exists() ? (m.events.length + m.growth.length + m.meds.length > 0) : (!sameCollections(m, remoteView) || state.profileDirty);
+const myEmail = (state.auth?.currentUser?.email || '').toLowerCase();
+const famEmails = (m.babyProfile?.family || []).map(f => (f.email || '').toLowerCase()).filter(Boolean);
+const remoteMembers = Array.isArray(remote.memberEmails) ? remote.memberEmails : [];
+const membersOutdated = snap.exists() && [myEmail, ...famEmails].some(e => e && !remoteMembers.includes(e));
+const needsPush = !snap.exists() ? (m.events.length + m.growth.length + m.meds.length > 0) : (!sameCollections(m, remoteView) || state.profileDirty || membersOutdated);
 if (needsPush) {
 pushStateToCloud();
 } else {
@@ -1365,6 +1374,7 @@ events: m.events,
 growth: m.growth,
 meds: m.meds,
 deleted: m.deleted,
+memberEmails: [...new Set([...(Array.isArray(remote.memberEmails) ? remote.memberEmails : []), ...(m.babyProfile.family || []).map(f => (f.email || '').toLowerCase()), (state.auth?.currentUser?.email || '').toLowerCase()].filter(Boolean))],
 updatedAt: Date.now(),
 lastEditor: getCaregiverName(),
 schemaVersion: 2
@@ -2372,6 +2382,13 @@ state.profileDirty = true;
 localStorage.setItem(STORAGE_KEYS.profileDirty, 'true');
 return true;
 }
+function renderProfileFamily() {
+const box = document.getElementById('profileFamilyList');
+if (!box) return;
+const me = (state.user?.email || '').toLowerCase();
+const fam = getFamily();
+box.innerHTML = fam.length ? fam.map(m => `<div class="flex items-center justify-between gap-2 rounded-xl bg-white/70 dark:bg-sprout-950/60 px-3 py-2"><span class="min-w-0"><span class="block text-xs font-bold text-sprout-800 dark:text-white truncate">${escapeHtml(m.name || m.email)}${m.email.toLowerCase() === me ? ' (tú)' : ''}</span><span class="block text-[11px] text-sprout-600/80 dark:text-sprout-300/80 truncate">${escapeHtml(m.email)}</span></span></div>`).join('') : '<p class="text-xs text-sprout-600/80">Inicia sesión para aparecer aquí.</p>';
+}
 function renderCalFamily() {
 const me = (state.user?.email || '').toLowerCase();
 const others = getFamily().filter(m => m.email.toLowerCase() !== me);
@@ -2386,8 +2403,8 @@ const checked = saved ? saved.includes(m.email.toLowerCase()) : true;
 return `<label class="flex items-center gap-3 rounded-xl bg-sprout-50 dark:bg-sprout-800 px-3 py-2.5 cursor-pointer"><input type="checkbox" class="cal-invitee w-5 h-5 rounded accent-sprout-600" value="${escapeHtml(m.email)}" ${checked ? 'checked' : ''}><span class="min-w-0"><span class="block text-sm font-bold text-sprout-800 dark:text-white truncate">${escapeHtml(m.name || m.email)}</span><span class="block text-[11px] text-sprout-600/80 dark:text-sprout-300/80 truncate">${escapeHtml(m.email)}</span></span></label>`;
 }).join('');
 }
-window.addFamilyEmail = function () {
-const input = document.getElementById('calNewEmail');
+window.addFamilyEmail = function (inputId = 'calNewEmail') {
+const input = document.getElementById(inputId);
 const email = input.value.trim().toLowerCase();
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Escribe un correo válido'); return; }
 const fam = getFamily();
@@ -2400,6 +2417,8 @@ saveState(true, { type: 'family_add' });
 }
 input.value = '';
 renderCalFamily();
+renderProfileFamily();
+showToast('Agregado a la familia');
 };
 function openCalendarEvent(title, startDate, durationMins = 15, description = '') {
 pendingCalEvent = { title, startDate, durationMins, description };
