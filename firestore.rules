@@ -8,9 +8,12 @@ service cloud.firestore {
     function myEmail() {
       return request.auth.token.email.lower();
     }
+    function isMemberOf(bitacoraId) {
+      return myEmail() in get(/databases/$(database)/documents/bitacoras/$(bitacoraId)).data.memberEmails;
+    }
 
-    // Cada bitácora guarda la lista de correos de su familia en "memberEmails".
-    // Solo esos correos pueden leerla o editarla.
+    // Cada bitácora (un bebé) guarda en "memberEmails" los correos de su familia.
+    // Solo esos correos pueden verla, buscarla o editarla.
     match /bitacoras/{bitacoraId} {
       allow read: if signedIn()
         && myEmail() in resource.data.memberEmails;
@@ -20,6 +23,18 @@ service cloud.firestore {
       allow create: if signedIn()
         && myEmail() in request.resource.data.memberEmails;
       allow delete: if false;
+
+      // Chat de la familia
+      match /messages/{messageId} {
+        allow read: if signedIn() && isMemberOf(bitacoraId);
+        allow create: if signedIn() && isMemberOf(bitacoraId)
+          && request.resource.data.authorEmail == myEmail()
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 1000
+          && request.resource.data.createdAt is int;
+        allow update, delete: if false;
+      }
     }
   }
 }

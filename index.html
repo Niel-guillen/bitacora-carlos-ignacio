@@ -110,7 +110,7 @@ docPath: "bitacoras/carlos_ignacio_guillen"
 </button>
 <div class="w-24 h-24 mb-2"><span class="sprout-logo-slot block w-full h-full"></span></div>
 <h1 class="font-display text-3xl font-extrabold tracking-tight text-sprout-600 dark:text-white">Sproutly</h1>
-<p class="text-xs font-semibold text-sprout-600/80 dark:text-sprout-300 mt-1">La bitácora de crianza de <span id="authBabyTitle">Carlos Ignacio</span></p>
+<p class="text-xs font-semibold text-sprout-600/80 dark:text-sprout-300 mt-1">La bitácora de crianza de tu bebé, en familia<span id="authBabyTitle" class="hidden"></span></p>
 </div>
 <p class="text-xs text-sprout-700 dark:text-sprout-200 mb-4 leading-relaxed">
 Entra con tu cuenta para compartir el espacio de <strong id="authBabyInline">Carlos Ignacio</strong> en tiempo real sin perder ninguno de sus registros guardados.
@@ -148,12 +148,13 @@ Crear cuenta
 <!-- Header Principal -->
 <header class="sticky top-0 z-30 bg-sprout-50/95 dark:bg-sprout-950/95 backdrop-blur-md" style="padding-top: env(safe-area-inset-top);">
 <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-<button type="button" onclick="openProfileModal()" class="flex items-center gap-2.5 min-w-0 text-left cursor-pointer">
+<button type="button" onclick="openBitacoraSwitcher()" class="flex items-center gap-2.5 min-w-0 text-left cursor-pointer">
 <span class="w-10 h-10 shrink-0"><span class="sprout-logo-slot block w-full h-full"></span></span>
 <span class="min-w-0">
 <span class="block font-display font-extrabold text-lg leading-none tracking-tight text-sprout-600 dark:text-white">Sproutly</span>
 <span class="flex items-center gap-1.5 mt-1 text-xs font-semibold text-sprout-800/80 dark:text-sprout-200 truncate">
 <span id="headerBabyName">Carlos Ignacio</span>
+<svg class="w-3.5 h-3.5 -ml-0.5 opacity-70 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
 <span id="headerBabyAge" class="font-medium text-sprout-600/80 dark:text-sprout-300"></span>
 <span id="syncStatusBadge" class="hidden items-center gap-1 text-[11px] font-medium text-sprout-600/80 dark:text-sprout-300">
 <span id="syncDot" class="w-1.5 h-1.5 rounded-full bg-sprout-500"></span>
@@ -164,9 +165,11 @@ Crear cuenta
 </button>
 <p id="activeUserLabel" class="hidden">Sin sesión iniciada</p>
 <div class="flex items-center gap-1.5 shrink-0">
-<button type="button" onclick="syncPendingQueue(true)" title="Sincronizar ahora" class="w-10 h-10 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center cursor-pointer">
-<svg id="syncIcon" class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+<button type="button" onclick="openChat()" title="Chat de la familia" class="relative w-10 h-10 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center cursor-pointer">
+<svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4-.83L3 20l1.4-3.72A7.97 7.97 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+<span id="chatBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-peach-500 text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
 </button>
+<svg id="syncIcon" class="hidden" viewBox="0 0 24 24"></svg>
 <button type="button" onclick="toggleDarkMode()" title="Modo nocturno" class="w-10 h-10 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center cursor-pointer">
 <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
 </button>
@@ -603,6 +606,18 @@ Guardar Medición
 </section>
 <!-- TAB 4: SALUD Y ALERTAS CON SONIDO + CALENDARIO -->
 <section id="tab-meds" class="tab-panel hidden space-y-6">
+<!-- Diario de salud -->
+<div class="soft-card rounded-3xl p-5 space-y-3">
+<div class="flex items-start justify-between gap-3">
+<div>
+<h2 class="text-base font-bold text-sprout-800 dark:text-white">Diario de salud</h2>
+<p class="text-xs text-sprout-600/80 dark:text-sprout-300/80">Síntomas, temperatura y notas. Van incluidos en el reporte para el pediatra.</p>
+</div>
+<button type="button" onclick="openHealthSheet()" class="shrink-0 px-3.5 py-2 rounded-xl bg-sprout-600 text-white text-xs font-bold cursor-pointer">+ Registrar</button>
+</div>
+<div id="healthAlert" class="hidden"></div>
+<div id="healthList" class="space-y-2"></div>
+</div>
 <!-- Panel de Notificaciones, Sonido y Calendario -->
 <div class="soft-card rounded-3xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
 <div class="space-y-1">
@@ -742,9 +757,9 @@ Descargar PDF
 <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
 <span><span id="qsSleepLabel" class="block text-base font-extrabold">Se durmió</span><span id="qsSleepHint" class="block text-[11px] opacity-70">Inicia el cronómetro</span></span>
 </button>
-<button type="button" onclick="closeQuickSheet(); switchTab('meds');" class="h-28 rounded-3xl bg-peach-400/20 dark:bg-sprout-800 text-sprout-800 dark:text-white p-4 text-left flex flex-col justify-between cursor-pointer">
+<button type="button" onclick="closeQuickSheet(); switchTab('meds'); openHealthSheet();" class="h-28 rounded-3xl bg-peach-400/20 dark:bg-sprout-800 text-sprout-800 dark:text-white p-4 text-left flex flex-col justify-between cursor-pointer">
 <svg class="w-7 h-7 text-peach-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 20.5l10-10a4.95 4.95 0 10-7-7l-10 10a4.95 4.95 0 107 7zM8.5 8.5l7 7"/></svg>
-<span><span class="block text-base font-extrabold">Medicina</span><span class="block text-[11px] opacity-70">Dosis y tratamientos</span></span>
+<span><span class="block text-base font-extrabold">Salud</span><span class="block text-[11px] opacity-70">Síntomas, fiebre, notas</span></span>
 </button>
 </div>
 </div>
@@ -802,6 +817,79 @@ Descargar PDF
 <p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1.5 leading-snug">Los invitados reciben el evento en su calendario. Google usa los avisos que cada uno tenga por defecto: ponlos en 10 y 5 minutos una sola vez en Configuración → Notificaciones predeterminadas.</p>
 <button type="button" onclick="calDownloadIcs()" class="w-full mt-3 py-3 rounded-2xl bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-white text-sm font-extrabold cursor-pointer">Calendario del iPhone (avisa 10, 5 min y a la hora)</button>
 <p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1.5 leading-snug">Solo para este teléfono. Suena aunque esté bloqueado.</p>
+</div>
+</div>
+<!-- Selector / creación de bitácora -->
+<div id="bitacoraPicker" class="hidden fixed inset-0 z-[60] bg-sprout-50 dark:bg-sprout-950 overflow-y-auto" style="padding-top: env(safe-area-inset-top);">
+<div class="max-w-md mx-auto px-5 py-8 min-h-full flex flex-col">
+<div class="flex items-center justify-between">
+<span class="w-12 h-12"><span class="sprout-logo-slot block w-full h-full"></span></span>
+<button id="pickerCloseBtn" type="button" onclick="hideBitacoraPicker()" class="hidden text-sm font-bold text-sprout-600 dark:text-sprout-300 cursor-pointer">Cerrar</button>
+</div>
+<h2 id="pickerTitle" class="font-display text-2xl font-extrabold text-sprout-800 dark:text-white mt-5">¿A qué bitácora quieres entrar?</h2>
+<p id="pickerSubtitle" class="text-sm text-sprout-700/80 dark:text-sprout-200/80 mt-1"></p>
+<div id="pickerList" class="space-y-3 mt-5"></div>
+<div id="pickerCreateBox" class="mt-6 rounded-3xl soft-card p-5">
+<h3 class="font-display text-base font-extrabold text-sprout-800 dark:text-white">Crear una bitácora nueva</h3>
+<p class="text-xs text-sprout-600/80 dark:text-sprout-300/80 mt-0.5">Para tu bebé. Solo la verán las personas que invites.</p>
+<label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mt-4 mb-1">Nombre del bebé</label>
+<input id="newBabyName" type="text" maxlength="40" placeholder="Ej. Sofía" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white" />
+<label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mt-3 mb-1">Fecha de nacimiento (o fecha probable de parto)</label>
+<input id="newBabyBirth" type="date" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white" />
+<button id="createBitacoraBtn" type="button" onclick="createBitacora()" class="w-full mt-4 py-3 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-sm font-extrabold cursor-pointer">Crear bitácora</button>
+<p id="createBitacoraError" class="hidden text-xs font-semibold text-rose-600 mt-2"></p>
+</div>
+<div class="mt-auto pt-8 text-center">
+<p id="pickerUserLabel" class="text-xs text-sprout-600/80 dark:text-sprout-300/80"></p>
+<button type="button" onclick="logoutCurrentUser()" class="mt-1 text-xs font-bold text-rose-600 cursor-pointer">Cerrar sesión</button>
+</div>
+</div>
+</div>
+<!-- Chat de la familia -->
+<div id="chatSheet" class="hidden fixed inset-0 z-50 flex flex-col bg-sprout-50 dark:bg-sprout-950" style="padding-top: env(safe-area-inset-top);">
+<div class="max-w-3xl w-full mx-auto px-4 h-14 flex items-center justify-between border-b border-sprout-100 dark:border-sprout-800">
+<button type="button" onclick="closeChat()" class="text-sm font-bold text-sprout-600 dark:text-sprout-300 cursor-pointer">‹ Volver</button>
+<div class="text-center min-w-0"><p class="font-display font-extrabold text-sprout-800 dark:text-white leading-none">Chat de la familia</p><p id="chatSubtitle" class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1 truncate"></p></div>
+<span class="w-14"></span>
+</div>
+<div id="chatMessages" class="flex-1 overflow-y-auto max-w-3xl w-full mx-auto px-4 py-4 space-y-2"></div>
+<form onsubmit="sendChatMessage(event)" class="max-w-3xl w-full mx-auto px-3 pt-2 flex items-end gap-2" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));">
+<textarea id="chatInput" rows="1" maxlength="1000" placeholder="Escribe un mensaje…" class="flex-1 resize-none max-h-32 px-4 py-3 rounded-2xl bg-white dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white shadow-sm border-0 focus:ring-2 focus:ring-sprout-400"></textarea>
+<button type="submit" class="w-12 h-12 shrink-0 rounded-2xl bg-sprout-600 text-white flex items-center justify-center cursor-pointer" title="Enviar">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+</button>
+</form>
+</div>
+<!-- Registro de salud -->
+<div id="healthSheet" class="hidden fixed inset-0 z-50">
+<div class="absolute inset-0 bg-sprout-950/50 backdrop-blur-[2px]" onclick="closeHealthSheet()"></div>
+<div class="absolute inset-x-0 bottom-0 max-w-md mx-auto rounded-t-3xl bg-white dark:bg-sprout-900 px-5 pt-3 shadow-2xl max-h-[92vh] overflow-y-auto" style="padding-bottom: max(1.25rem, env(safe-area-inset-bottom));">
+<div class="w-10 h-1.5 rounded-full bg-sprout-200 dark:bg-sprout-700 mx-auto mb-4"></div>
+<h3 class="font-display text-lg font-extrabold text-sprout-800 dark:text-white">¿Cómo está hoy?</h3>
+<div class="mt-3 rounded-2xl bg-sprout-50 dark:bg-sprout-800 p-3">
+<label class="flex items-center justify-between gap-3 cursor-pointer">
+<span class="text-sm font-bold text-sprout-800 dark:text-white">Tomé la temperatura</span>
+<input id="healthTempOn" type="checkbox" onchange="renderHealthTemp()" class="w-5 h-5 accent-sprout-600" />
+</label>
+<div id="healthTempRow" class="hidden flex items-center justify-center gap-4 pt-3">
+<button type="button" onclick="stepTemp(-0.1)" class="w-12 h-12 rounded-2xl bg-white dark:bg-sprout-900 text-2xl font-bold text-sprout-800 dark:text-white cursor-pointer">−</button>
+<div class="text-center"><span id="healthTempValue" class="font-display text-5xl font-extrabold text-sprout-800 dark:text-white">36.8</span><span class="block text-xs font-bold text-sprout-600 dark:text-sprout-300">°C</span></div>
+<button type="button" onclick="stepTemp(0.1)" class="w-12 h-12 rounded-2xl bg-white dark:bg-sprout-900 text-2xl font-bold text-sprout-800 dark:text-white cursor-pointer">+</button>
+</div>
+</div>
+<p class="text-[11px] font-bold uppercase tracking-wider text-sprout-600 dark:text-sprout-300 mt-4 mb-2">Síntomas</p>
+<div id="symptomChips" class="flex flex-wrap gap-2"><button type="button" data-sym="Fiebre" onclick="toggleSymptom(this)" class="sym-chip px-3 py-2 rounded-xl text-xs font-bold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">Fiebre</button><button type="button" data-sym="Tos" onclick="toggleSymptom(this)" class="sym-chip px-3 py-2 rounded-xl text-xs font-bold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">Tos</button><button type="button" data-sym="Congestión" onclick="toggleSymptom(this)" class="sym-chip px-3 py-2 rounded-xl text-xs font-bold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">Congestión</button><button type="button" data-sym="Mocos" onclick="toggleSymptom(this)" class="sym-chip px-3 py-2 rounded-xl text-xs font-bold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">Mocos</button><button type="button" data-sym="Vómito" onclick="toggleSymptom(this)" class="sym-chip px-3 py-2 rounded-xl text-xs font-bold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">Vómito</button><button type="button" data-sym="Diarrea" onclick="toggleSymptom(this)" class="sym-chip px-3 py-2 rounded-xl text-xs font-bold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">Diarrea</button><button type="button" data-sym="Estreñimiento" onclick="toggleSymptom(this)" class="sym-chip px-3 py-2 rounded-xl text-xs font-bold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">Estreñimiento</button><button type="button" data-sym="Cólicos" onclick="toggleSymptom(this)" class="sym-chip px-3 py-2 rounded-xl text-xs font-bold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">Cólicos</button><button type="button" data-sym="Sarpullido" onclick="toggleSymptom(this)" class="sym-chip px-3 py-2 rounded-xl text-xs font-bold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">Sarpullido</button><button type="button" data-sym="Irritable" onclick="toggleSymptom(this)" class="sym-chip px-3 py-2 rounded-xl text-xs font-bold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">Irritable</button><button type="button" data-sym="Llanto inconsolable" onclick="toggleSymptom(this)" class="sym-chip px-3 py-2 rounded-xl text-xs font-bold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">Llanto inconsolable</button><button type="button" data-sym="Come poco" onclick="toggleSymptom(this)" class="sym-chip px-3 py-2 rounded-xl text-xs font-bold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">Come poco</button><button type="button" data-sym="Muy dormido" onclick="toggleSymptom(this)" class="sym-chip px-3 py-2 rounded-xl text-xs font-bold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">Muy dormido</button></div>
+<p class="text-[11px] font-bold uppercase tracking-wider text-sprout-600 dark:text-sprout-300 mt-4 mb-2">Notas</p>
+<textarea id="healthNote" rows="3" maxlength="600" placeholder="Ej. Amaneció decaído, rechazó la toma de las 6 a. m." class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white"></textarea>
+<p class="text-[11px] font-bold uppercase tracking-wider text-sprout-600 dark:text-sprout-300 mt-3 mb-2">¿Cuándo?</p>
+<div class="grid grid-cols-4 gap-2">
+<button type="button" data-hago="0" onclick="pickHealthAgo(this)" class="hago-chip py-2 rounded-xl text-xs font-bold cursor-pointer">Ahora</button>
+<button type="button" data-hago="30" onclick="pickHealthAgo(this)" class="hago-chip py-2 rounded-xl text-xs font-bold cursor-pointer">-30m</button>
+<button type="button" data-hago="60" onclick="pickHealthAgo(this)" class="hago-chip py-2 rounded-xl text-xs font-bold cursor-pointer">-1h</button>
+<button type="button" data-hago="120" onclick="pickHealthAgo(this)" class="hago-chip py-2 rounded-xl text-xs font-bold cursor-pointer">-2h</button>
+</div>
+<button type="button" onclick="saveHealthEntry()" class="w-full mt-5 py-3.5 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-base font-extrabold cursor-pointer">Guardar</button>
+<p class="text-[11px] text-center text-sprout-600/70 dark:text-sprout-300/70 mt-2">Sproutly no reemplaza la opinión de tu pediatra.</p>
 </div>
 </div>
 <!-- Modal Edición / Continuar Toma -->
@@ -889,6 +977,7 @@ Guardar Perfil
 <button type="button" onclick="openMilestoneModal(); closeProfileModal();" class="text-xs font-bold text-peach-500 hover:underline cursor-pointer">
 Simular / ver mesversario →
 </button>
+<button type="button" onclick="syncPendingQueue(true)" class="text-xs font-bold text-sprout-600 hover:underline cursor-pointer">Sincronizar ahora</button>
 <button type="button" onclick="logoutCurrentUser()" class="text-xs font-bold text-rose-600 hover:underline cursor-pointer">
 Cerrar sesión
 </button>
@@ -933,6 +1022,13 @@ doc,
 setDoc,
 onSnapshot,
 runTransaction,
+collection,
+query,
+where,
+orderBy,
+limit,
+getDocs,
+addDoc,
 enableIndexedDbPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {
@@ -947,21 +1043,31 @@ updateProfile,
 signOut,
 onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+// ====================== MULTI-FAMILIA ======================
+// Cada bitácora (un bebé) es un documento en "bitacoras". Los datos locales de
+// cada bitácora se guardan con su propio sufijo para no mezclarse en el teléfono.
+const LEGACY_BITACORA_ID = 'carlos_ignacio_guillen';
+const ACTIVE_BITACORA_KEY = 'sproutly_active_bitacora_v1';
+const ACTIVE_BITACORA_ID = localStorage.getItem(ACTIVE_BITACORA_KEY) || LEGACY_BITACORA_ID;
+const IS_LEGACY_BITACORA = ACTIVE_BITACORA_ID === LEGACY_BITACORA_ID;
+const NS = IS_LEGACY_BITACORA ? '' : '::' + ACTIVE_BITACORA_ID;
 const STORAGE_KEYS = {
 user: 'bitacora_ci_user_v4',
-events: 'bitacora_ci_events_v4',
-growth: 'bitacora_ci_growth_v4',
-meds: 'bitacora_ci_meds_v4',
-queue: 'bitacora_ci_queue_v4',
+events: 'bitacora_ci_events_v4' + NS,
+growth: 'bitacora_ci_growth_v4' + NS,
+meds: 'bitacora_ci_meds_v4' + NS,
+queue: 'bitacora_ci_queue_v4' + NS,
 dark: 'bitacora_ci_dark_v4',
-updatedAt: 'bitacora_ci_updated_v4',
-profile: 'sproutly_baby_profile_v1',
-sleepTimer: 'sproutly_sleep_timer_v1',
-simMilestone: 'sproutly_sim_milestone_v1',
-notifiedAlerts: 'sproutly_notified_alerts_v1',
-syncBase: 'sproutly_sync_base_v1',
-deleted: 'sproutly_deleted_v1',
-profileDirty: 'sproutly_profile_dirty_v1'
+updatedAt: 'bitacora_ci_updated_v4' + NS,
+profile: 'sproutly_baby_profile_v1' + NS,
+sleepTimer: 'sproutly_sleep_timer_v1' + NS,
+simMilestone: 'sproutly_sim_milestone_v1' + NS,
+notifiedAlerts: 'sproutly_notified_alerts_v1' + NS,
+syncBase: 'sproutly_sync_base_v1' + NS,
+deleted: 'sproutly_deleted_v1' + NS,
+profileDirty: 'sproutly_profile_dirty_v1' + NS,
+health: 'sproutly_health_v1' + NS,
+chatRead: 'sproutly_chat_read_v1' + NS
 };
 let authRegisterMode = false;
 let notifiedAlertIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.notifiedAlerts) || '[]'));
@@ -972,11 +1078,13 @@ growth: [],
 meds: [],
 queue: [],
 updatedAt: 0,
-babyProfile: {
+babyProfile: IS_LEGACY_BITACORA ? {
 name: window.BITACORA_CONFIG.babyName || 'Carlos Ignacio',
-birthDate: window.BITACORA_CONFIG.babyBirthDate || window.BITACORA_CONFIG.babyBirthDate,
-inviteCode: window.BITACORA_CONFIG.familyInviteCode || 'SPROUT-CI-2026'
-},
+birthDate: window.BITACORA_CONFIG.babyBirthDate
+} : { name: '', birthDate: '' },
+health: [],
+messages: [],
+myBitacoras: [],
 sleepStartIso: null,
 simulateMilestone: false,
 milestoneDismissedKey: '',
@@ -1006,7 +1114,7 @@ slot.appendChild(tpl.content.cloneNode(true));
 });
 }
 function getBabyName() {
-return (state.babyProfile?.name || 'Carlos Ignacio').trim();
+return (state.babyProfile?.name || (IS_LEGACY_BITACORA ? 'Carlos Ignacio' : 'tu bebé')).trim();
 }
 window.getBabyName = getBabyName;
 function getCompletedMonths(birthDateStr) {
@@ -1029,7 +1137,7 @@ return months >= 1 && now.getDate() === b.getDate();
 }
 const LEGACY_WRONG_BIRTHDATE = '2026-06-28';
 function normalizeBabyProfile() {
-if (!state.babyProfile) return;
+if (!state.babyProfile || !IS_LEGACY_BITACORA) return;
 if (!state.babyProfile.birthDate || state.babyProfile.birthDate === LEGACY_WRONG_BIRTHDATE) {
 state.babyProfile.birthDate = window.BITACORA_CONFIG.babyBirthDate;
 localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(state.babyProfile));
@@ -1043,7 +1151,7 @@ const b = new Date(birthDateStr + 'T00:00:00');
 if (isNaN(b.getTime())) return '';
 const today = new Date(); today.setHours(0, 0, 0, 0);
 const days = Math.round((today - b) / 86400000);
-if (days < 0) return '';
+if (days < 0) return `nace en ${-days} día${days === -1 ? '' : 's'}`;
 if (days === 0) return 'recién nacido';
 if (days < 14) return `${days} día${days === 1 ? '' : 's'}`;
 if (days < 63) { const w = Math.floor(days / 7); return `${w} semanas`; }
@@ -1130,7 +1238,10 @@ if (state.auth?.currentUser) await signOut(state.auth);
 } catch (e) { console.error(e); }
 state.user = null;
 localStorage.removeItem(STORAGE_KEYS.user);
+const wasActive = localStorage.getItem(ACTIVE_BITACORA_KEY);
+localStorage.removeItem(ACTIVE_BITACORA_KEY);
 closeProfileModal();
+if (wasActive && wasActive !== LEGACY_BITACORA_ID) { location.reload(); return; }
 renderAuthOrMain();
 };
 function showAuthError(msg) {
@@ -1176,7 +1287,7 @@ provider: 'password'
 };
 localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(state.user));
 renderAuthOrMain();
-startFirestoreListener();
+resolveBitacoraAndStart();
 refreshAllUI();
 showToast(`Bienvenido, ${state.user.fullName}`);
 } catch (err) {
@@ -1205,8 +1316,7 @@ await enableIndexedDbPersistence(state.db);
 } catch (err) {
 console.warn("Persistencia:", err.code);
 }
-const parts = (cfg.docPath || "bitacoras/carlos_ignacio_guillen").split("/");
-state.docRef = doc(state.db, parts[0], parts[1]);
+state.docRef = doc(state.db, 'bitacoras', ACTIVE_BITACORA_ID);
 state.cloudReady = true;
 try {
 const redir = await getRedirectResult(state.auth);
@@ -1228,7 +1338,7 @@ provider: firebaseUser.providerData?.[0]?.providerId || 'firebase'
 };
 localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(state.user));
 renderAuthOrMain();
-startFirestoreListener();
+resolveBitacoraAndStart();
 } else {
 state.user = null;
 localStorage.removeItem(STORAGE_KEYS.user);
@@ -1245,13 +1355,306 @@ showAuthError("No se pudo conectar con Firebase.");
 }
 updateSyncBadge();
 }
+// ====================== BITÁCORAS: ELEGIR, CAMBIAR Y CREAR ======================
+let bitacoraResolved = false;
+let resolvingBitacora = null;
+function myEmailLower() { return (state.auth?.currentUser?.email || state.user?.email || '').toLowerCase(); }
+async function listMyBitacoras() {
+const email = myEmailLower();
+if (!email || !state.db) return null;
+const snap = await getDocs(query(collection(state.db, 'bitacoras'), where('memberEmails', 'array-contains', email)));
+return snap.docs.map(d => {
+const data = d.data() || {};
+return { id: d.id, name: data.babyProfile?.name || data.babyName || 'Bebé', birthDate: data.babyProfile?.birthDate || '' };
+}).sort((a, b) => a.name.localeCompare(b.name));
+}
+function startActiveBitacora() {
+bitacoraResolved = true;
+hideBitacoraPicker();
+startFirestoreListener();
+startChatListener();
+}
+async function resolveBitacoraAndStart() {
+if (bitacoraResolved) return;
+if (resolvingBitacora) return resolvingBitacora;
+resolvingBitacora = (async () => {
+let list = null;
+try { list = await listMyBitacoras(); } catch (e) { console.warn('No se pudo listar bitácoras:', e?.code || e); }
+resolvingBitacora = null;
+if (!list) { startActiveBitacora(); return; } // reglas antiguas: seguir con la bitácora guardada
+state.myBitacoras = list;
+const chosen = localStorage.getItem(ACTIVE_BITACORA_KEY);
+const hasActive = list.some(b => b.id === ACTIVE_BITACORA_ID);
+if (hasActive && (chosen || list.length === 1)) { localStorage.setItem(ACTIVE_BITACORA_KEY, ACTIVE_BITACORA_ID); startActiveBitacora(); }
+else if (list.length === 0) showBitacoraPicker(true);
+else if (list.length === 1) switchToBitacora(list[0].id);
+else showBitacoraPicker(false);
+})();
+return resolvingBitacora;
+}
+window.switchToBitacora = function (id) {
+localStorage.setItem(ACTIVE_BITACORA_KEY, id);
+if (id === ACTIVE_BITACORA_ID) { if (!bitacoraResolved) startActiveBitacora(); else hideBitacoraPicker(); return; }
+location.reload();
+};
+function renderPickerList() {
+const list = state.myBitacoras || [];
+const box = document.getElementById('pickerList');
+box.innerHTML = list.map(b => {
+const age = formatBabyAge(b.birthDate);
+const active = bitacoraResolved && b.id === ACTIVE_BITACORA_ID;
+return `<button type="button" onclick="switchToBitacora('${escapeHtml(b.id)}')" class="w-full flex items-center gap-3 rounded-3xl ${active ? 'bg-sprout-600 text-white' : 'soft-card text-sprout-800 dark:text-white'} p-4 text-left cursor-pointer">
+<span class="w-11 h-11 shrink-0 rounded-2xl ${active ? 'bg-white/20' : 'bg-sprout-100 dark:bg-sprout-800'} flex items-center justify-center font-display text-lg font-extrabold">${escapeHtml(b.name.charAt(0).toUpperCase())}</span>
+<span class="min-w-0 flex-1"><span class="block font-display text-base font-extrabold truncate">${escapeHtml(b.name)}</span><span class="block text-xs opacity-80">${age ? escapeHtml(age) : 'Por nacer'}</span></span>
+${active ? '<span class="text-[11px] font-bold">Abierta</span>' : '<svg class="w-5 h-5 opacity-60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>'}
+</button>`;
+}).join('');
+}
+function showBitacoraPicker(createOnly) {
+const list = state.myBitacoras || [];
+const none = createOnly || list.length === 0;
+document.getElementById('pickerTitle').textContent = none ? 'Crea la bitácora de tu bebé' : '¿A qué bitácora quieres entrar?';
+document.getElementById('pickerSubtitle').textContent = none
+? 'Todavía no tienes acceso a ninguna. Si alguien de tu familia ya usa Sproutly, pídele que agregue tu correo en Perfil → Familia con acceso.'
+: 'Estas son las bitácoras a las que te invitaron.';
+document.getElementById('pickerUserLabel').textContent = state.user?.email ? `Sesión: ${state.user.email}` : '';
+document.getElementById('pickerCloseBtn').classList.toggle('hidden', !bitacoraResolved);
+renderPickerList();
+document.getElementById('bitacoraPicker').classList.remove('hidden');
+}
+window.hideBitacoraPicker = function () { document.getElementById('bitacoraPicker').classList.add('hidden'); };
+window.openBitacoraSwitcher = async function () {
+showBitacoraPicker(false);
+try { const list = await listMyBitacoras(); if (list) { state.myBitacoras = list; showBitacoraPicker(false); } } catch (e) { console.warn(e); }
+};
+window.createBitacora = async function () {
+const name = document.getElementById('newBabyName').value.trim();
+const birth = document.getElementById('newBabyBirth').value;
+const err = document.getElementById('createBitacoraError');
+err.classList.add('hidden');
+if (!name) { err.textContent = 'Escribe el nombre del bebé.'; err.classList.remove('hidden'); return; }
+if (!birth) { err.textContent = 'Elige la fecha de nacimiento o la fecha probable de parto.'; err.classList.remove('hidden'); return; }
+const email = myEmailLower();
+if (!email || !state.db) { err.textContent = 'Inicia sesión primero.'; err.classList.remove('hidden'); return; }
+const slug = name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'bebe';
+const id = `${slug}-${Math.random().toString(36).slice(2, 8)}`;
+const btn = document.getElementById('createBitacoraBtn');
+btn.disabled = true; btn.textContent = 'Creando…';
+try {
+await setDoc(doc(state.db, 'bitacoras', id), {
+babyName: name,
+babyId: id,
+babyProfile: { name, birthDate: birth, family: [{ name: state.user?.fullName || email, email }] },
+memberEmails: [email],
+events: [], growth: [], meds: [], health: [], deleted: {},
+createdAt: Date.now(),
+createdBy: email,
+updatedAt: Date.now(),
+schemaVersion: 2
+});
+localStorage.setItem(ACTIVE_BITACORA_KEY, id);
+location.reload();
+} catch (e) {
+console.error(e);
+err.textContent = 'No se pudo crear. Revisa tu conexión e inténtalo de nuevo.';
+err.classList.remove('hidden');
+btn.disabled = false; btn.textContent = 'Crear bitácora';
+}
+};
+
+// ====================== CHAT DE LA FAMILIA ======================
+let unsubscribeChat = null;
+let chatOpen = false;
+let chatFirstLoad = true;
+function chatLastRead() { return parseInt(localStorage.getItem(STORAGE_KEYS.chatRead) || '0', 10); }
+function startChatListener() {
+if (unsubscribeChat || !state.db) return;
+const q = query(collection(state.db, 'bitacoras', ACTIVE_BITACORA_ID, 'messages'), orderBy('createdAt', 'desc'), limit(150));
+unsubscribeChat = onSnapshot(q, (snap) => {
+const before = new Set(state.messages.map(m => m.id));
+state.messages = (snap.docs || []).map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+const me = myEmailLower();
+if (!chatFirstLoad && !chatOpen) {
+const fresh = state.messages.filter(m => !before.has(m.id) && m.authorEmail !== me);
+if (fresh.length) {
+const m = fresh[fresh.length - 1];
+showToast(`💬 ${(m.authorName || m.authorEmail || '').split(' ')[0]}: ${String(m.text || '').slice(0, 60)}`);
+}
+}
+chatFirstLoad = false;
+renderChat();
+}, (e) => { console.warn('Chat:', e?.code || e); unsubscribeChat = null; });
+}
+function renderChat() {
+const me = myEmailLower();
+const lastRead = chatLastRead();
+const unread = state.messages.filter(m => m.authorEmail !== me && (m.createdAt || 0) > lastRead).length;
+const badge = document.getElementById('chatBadge');
+if (badge) { badge.textContent = unread > 9 ? '9+' : String(unread); badge.classList.toggle('hidden', unread === 0 || chatOpen); }
+if (!chatOpen) return;
+const box = document.getElementById('chatMessages');
+const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
+if (!state.messages.length) {
+box.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center px-6"><p class="font-display text-lg font-extrabold text-sprout-800 dark:text-white">Aún no hay mensajes</p><p class="text-sm text-sprout-600/80 dark:text-sprout-300/80 mt-1">Escríbele algo a la familia de ${escapeHtml(getBabyName())}.</p></div>`;
+return;
+}
+let lastDay = '';
+box.innerHTML = state.messages.map(m => {
+const mine = m.authorEmail === me;
+const d = new Date(m.createdAt || Date.now());
+const day = d.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'short' });
+const sep = day !== lastDay ? `<p class="text-center text-[11px] font-bold text-sprout-600/70 dark:text-sprout-300/70 pt-2 capitalize">${escapeHtml(day)}</p>` : '';
+lastDay = day;
+return `${sep}<div class="flex ${mine ? 'justify-end' : 'justify-start'}"><div class="max-w-[80%] rounded-2xl px-3.5 py-2 ${mine ? 'bg-sprout-600 text-white rounded-br-md' : 'bg-white dark:bg-sprout-800 text-sprout-800 dark:text-white rounded-bl-md shadow-sm'}">
+${mine ? '' : `<p class="text-[11px] font-extrabold ${'text-peach-500'}">${escapeHtml((m.authorName || m.authorEmail || '').split(' ')[0])}</p>`}
+<p class="text-sm whitespace-pre-wrap break-words">${escapeHtml(m.text || '')}</p>
+<p class="text-[10px] ${mine ? 'text-white/70' : 'text-sprout-600/70 dark:text-sprout-300/70'} text-right mt-0.5">${formatTimeOnly(d)}</p>
+</div></div>`;
+}).join('');
+if (nearBottom || box.__first !== false) { box.scrollTop = box.scrollHeight; box.__first = false; }
+}
+window.openChat = function () {
+chatOpen = true;
+document.getElementById('chatSubtitle').textContent = getBabyName();
+document.getElementById('chatSheet').classList.remove('hidden');
+const box = document.getElementById('chatMessages'); box.__first = true;
+localStorage.setItem(STORAGE_KEYS.chatRead, String(Date.now()));
+renderChat();
+startChatListener();
+};
+window.closeChat = function () {
+chatOpen = false;
+localStorage.setItem(STORAGE_KEYS.chatRead, String(Date.now()));
+document.getElementById('chatSheet').classList.add('hidden');
+renderChat();
+};
+window.sendChatMessage = async function (e) {
+e.preventDefault();
+const input = document.getElementById('chatInput');
+const text = input.value.trim();
+if (!text) return;
+if (!state.db || !state.auth?.currentUser) { showToast('Inicia sesión para chatear'); return; }
+input.value = '';
+try {
+await addDoc(collection(state.db, 'bitacoras', ACTIVE_BITACORA_ID, 'messages'), {
+text: text.slice(0, 1000),
+authorEmail: myEmailLower(),
+authorName: state.user?.fullName || myEmailLower(),
+createdAt: Date.now()
+});
+localStorage.setItem(STORAGE_KEYS.chatRead, String(Date.now()));
+} catch (err) {
+console.error(err);
+input.value = text;
+showToast(err?.code === 'permission-denied' ? 'El chat aún no está activado en Firebase' : 'No se pudo enviar');
+}
+};
+
+// ====================== DIARIO DE SALUD ======================
+const healthDraft = { temp: 36.8, tempOn: false, symptoms: new Set(), ago: '0' };
+function babyAgeDays() {
+const b = new Date((state.babyProfile?.birthDate || '') + 'T00:00:00');
+return isNaN(b) ? null : Math.floor((Date.now() - b.getTime()) / 86400000);
+}
+window.renderHealthTemp = function () {
+healthDraft.tempOn = document.getElementById('healthTempOn').checked;
+document.getElementById('healthTempRow').classList.toggle('hidden', !healthDraft.tempOn);
+document.getElementById('healthTempValue').textContent = healthDraft.temp.toFixed(1);
+const v = document.getElementById('healthTempValue');
+v.className = 'font-display text-5xl font-extrabold ' + (healthDraft.temp >= 38 ? 'text-rose-600' : 'text-sprout-800 dark:text-white');
+};
+window.stepTemp = function (d) { healthDraft.temp = Math.min(42, Math.max(34, Math.round((healthDraft.temp + d) * 10) / 10)); renderHealthTemp(); };
+window.toggleSymptom = function (btn) {
+const s = btn.dataset.sym;
+if (healthDraft.symptoms.has(s)) healthDraft.symptoms.delete(s); else healthDraft.symptoms.add(s);
+renderHealthChips();
+};
+window.pickHealthAgo = function (btn) { healthDraft.ago = btn.dataset.hago; renderHealthChips(); };
+function renderHealthChips() {
+document.querySelectorAll('.sym-chip').forEach(b => {
+const on = healthDraft.symptoms.has(b.dataset.sym);
+b.className = 'sym-chip px-3 py-2 rounded-xl text-xs font-bold cursor-pointer ' + (on ? 'bg-peach-500 text-white' : 'bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100');
+});
+document.querySelectorAll('.hago-chip').forEach(b => {
+const on = b.dataset.hago === healthDraft.ago;
+b.className = 'hago-chip py-2 rounded-xl text-xs font-bold cursor-pointer ' + (on ? 'bg-sprout-600 text-white' : 'bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100');
+});
+}
+window.openHealthSheet = function () {
+healthDraft.symptoms = new Set(); healthDraft.ago = '0'; healthDraft.tempOn = false; healthDraft.temp = 36.8;
+document.getElementById('healthTempOn').checked = false;
+document.getElementById('healthNote').value = '';
+renderHealthTemp(); renderHealthChips();
+document.getElementById('healthSheet').classList.remove('hidden');
+};
+window.closeHealthSheet = function () { document.getElementById('healthSheet').classList.add('hidden'); };
+window.saveHealthEntry = function () {
+const note = document.getElementById('healthNote').value.trim();
+if (!healthDraft.tempOn && !healthDraft.symptoms.size && !note) { showToast('Agrega temperatura, un síntoma o una nota'); return; }
+const item = {
+id: 'hl-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+timestamp: new Date(Date.now() - parseInt(healthDraft.ago, 10) * 60000).toISOString(),
+temperatureC: healthDraft.tempOn ? healthDraft.temp : null,
+symptoms: [...healthDraft.symptoms],
+note,
+caregiver: getCaregiverName()
+};
+state.health.unshift(item);
+saveState(true, { type: 'health', id: item.id });
+closeHealthSheet();
+refreshAllUI();
+triggerUndo('Registro de salud guardado', () => {
+state.health = state.health.filter(x => x.id !== item.id);
+saveState(true, { type: 'undo_health', id: item.id });
+refreshAllUI();
+});
+};
+window.deleteHealthEntry = function (id) {
+const item = state.health.find(x => x.id === id);
+if (!item) return;
+state.health = state.health.filter(x => x.id !== id);
+saveState(true, { type: 'delete_health', id });
+refreshAllUI();
+triggerUndo('Registro de salud eliminado', () => {
+state.health.unshift(item);
+saveState(true, { type: 'restore_health', id });
+refreshAllUI();
+});
+};
+function healthSorted() { return [...state.health].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)); }
+function renderHealth() {
+const list = document.getElementById('healthList');
+if (!list) return;
+const items = healthSorted();
+list.safeHTML = items.length ? items.slice(0, 15).map(h => {
+const t = h.temperatureC;
+const tempHtml = t != null ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold ${t >= 38 ? 'bg-rose-100 text-rose-700' : t < 36 ? 'bg-sky-100 text-sky-700' : 'bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200'}">${t.toFixed(1)} °C</span>` : '';
+const syms = (h.symptoms || []).map(s => `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-peach-400/20 text-sprout-800 dark:text-sprout-100">${escapeHtml(s)}</span>`).join('');
+return `<div class="rounded-2xl bg-sprout-50 dark:bg-sprout-800/60 p-3">
+<div class="flex items-center justify-between gap-2"><span class="text-xs font-bold text-sprout-700 dark:text-sprout-200">${formatDateTimeShort(new Date(h.timestamp))}${h.caregiver ? ' · ' + escapeHtml(String(h.caregiver).split(' ')[0]) : ''}</span>
+<button type="button" onclick="deleteHealthEntry('${h.id}')" class="text-[11px] font-bold text-rose-600 cursor-pointer">Borrar</button></div>
+<div class="flex flex-wrap gap-1.5 mt-1.5">${tempHtml}${syms}</div>
+${h.note ? `<p class="text-xs text-sprout-800 dark:text-sprout-100 mt-1.5 whitespace-pre-wrap">${escapeHtml(h.note)}</p>` : ''}
+</div>`;
+}).join('') : '<p class="text-xs text-sprout-600/70 dark:text-sprout-300/70">Sin registros. Si amanece enfermo, anota aquí cómo está.</p>';
+// Aviso por temperatura (últimas 24 h)
+const alertBox = document.getElementById('healthAlert');
+const recent = items.find(h => h.temperatureC != null && Date.now() - new Date(h.timestamp).getTime() < 24 * 3600000);
+const days = babyAgeDays();
+let msg = '';
+if (recent && recent.temperatureC >= 38 && days != null && days < 90) msg = `<b>${recent.temperatureC.toFixed(1)} °C en un bebé menor de 3 meses.</b> Llama a tu pediatra ahora o ve a emergencias.`;
+else if (recent && recent.temperatureC >= 38) msg = `<b>Fiebre de ${recent.temperatureC.toFixed(1)} °C.</b> Consulta con tu pediatra, sobre todo si dura más de un día o lo ves decaído.`;
+else if (recent && recent.temperatureC < 36) msg = `<b>Temperatura baja (${recent.temperatureC.toFixed(1)} °C).</b> Abrígalo, vuelve a medir y consulta con tu pediatra si sigue baja.`;
+alertBox.safeHTML = msg ? `<div class="rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 p-3 text-xs text-rose-800 dark:text-rose-200 leading-relaxed">${msg}</div>` : '';
+alertBox.classList.toggle('hidden', !msg);
+}
 // ====================== SINCRONIZACIÓN SIN PÉRDIDAS ======================
 // Fusión de 3 vías por registro: se compara lo local y lo remoto contra la
 // última versión confirmada en la nube ("base"). Nada se sobrescribe a ciegas:
 // - registros nuevos de cualquier dispositivo se conservan siempre;
 // - una edición local gana solo si ese registro cambió aquí;
 // - un registro desaparece solo si alguien lo borró explícitamente (lápida).
-const SYNC_COLLECTIONS = ['events', 'growth', 'meds'];
+const SYNC_COLLECTIONS = ['events', 'growth', 'meds', 'health'];
 function hashItem(obj) {
 const s = JSON.stringify(obj);
 let h1 = 0x811c9dc5;
@@ -1303,9 +1706,11 @@ merged.sort((a, b) => new Date(b.timestamp || b.date || 0) - new Date(a.timestam
 out[c] = merged;
 });
 out.deleted = deleted;
+const localProfile = Object.fromEntries(Object.entries(state.babyProfile || {}).filter(([, v]) => v !== '' && v != null));
+const remoteProfile = Object.fromEntries(Object.entries(remote.babyProfile || {}).filter(([, v]) => v !== '' && v != null));
 out.babyProfile = (state.profileDirty || !remote.babyProfile)
-? { ...(remote.babyProfile || {}), ...state.babyProfile }
-: { ...state.babyProfile, ...remote.babyProfile };
+? { ...remoteProfile, ...localProfile }
+: { ...localProfile, ...remoteProfile };
 const famMap = new Map();
 [...(remote.babyProfile?.family || []), ...(state.babyProfile?.family || [])].forEach(m => { if (m && m.email) famMap.set(m.email.toLowerCase(), m); });
 out.babyProfile.family = [...famMap.values()];
@@ -1334,12 +1739,12 @@ if (snap.metadata?.hasPendingWrites) return;
 const remote = snap.exists() ? snap.data() : {};
 const m = computeMerge(remote);
 applyMerged(m);
-const remoteView = { events: remote.events || [], growth: remote.growth || [], meds: remote.meds || [], deleted: remote.deleted || {} };
+const remoteView = { events: remote.events || [], growth: remote.growth || [], meds: remote.meds || [], health: remote.health || [], deleted: remote.deleted || {} };
 const myEmail = (state.auth?.currentUser?.email || '').toLowerCase();
 const famEmails = (m.babyProfile?.family || []).map(f => (f.email || '').toLowerCase()).filter(Boolean);
 const remoteMembers = Array.isArray(remote.memberEmails) ? remote.memberEmails : [];
 const membersOutdated = snap.exists() && [myEmail, ...famEmails].some(e => e && !remoteMembers.includes(e));
-const needsPush = !snap.exists() ? (m.events.length + m.growth.length + m.meds.length > 0) : (!sameCollections(m, remoteView) || state.profileDirty || membersOutdated);
+const needsPush = !snap.exists() ? (m.events.length + m.growth.length + m.meds.length + m.health.length > 0) : (!sameCollections(m, remoteView) || state.profileDirty || membersOutdated);
 if (needsPush) {
 pushStateToCloud();
 } else {
@@ -1349,7 +1754,10 @@ if (state.queue.length) { state.queue = []; localStorage.setItem(STORAGE_KEYS.qu
 updateSyncBadge();
 }, (error) => {
 if (error.code === 'permission-denied') {
-showAuthError("Tu cuenta no tiene permiso para esta bitácora. Revisa las reglas de Firestore.");
+unsubscribeSnapshot = null;
+bitacoraResolved = false;
+localStorage.removeItem(ACTIVE_BITACORA_KEY);
+showBitacoraPicker(true);
 }
 updateSyncBadge();
 });
@@ -1368,11 +1776,12 @@ const m = computeMerge(remote);
 written = m;
 tx.set(state.docRef, {
 babyName: getBabyName(),
-babyId: window.BITACORA_CONFIG.babyId || null,
+babyId: ACTIVE_BITACORA_ID,
 babyProfile: m.babyProfile,
 events: m.events,
 growth: m.growth,
 meds: m.meds,
+health: m.health,
 deleted: m.deleted,
 memberEmails: [...new Set([...(Array.isArray(remote.memberEmails) ? remote.memberEmails : []), ...(m.babyProfile.family || []).map(f => (f.email || '').toLowerCase()), (state.auth?.currentUser?.email || '').toLowerCase()].filter(Boolean))],
 updatedAt: Date.now(),
@@ -1403,6 +1812,7 @@ function persistLocalOnly() {
 localStorage.setItem(STORAGE_KEYS.events, JSON.stringify(state.events));
 localStorage.setItem(STORAGE_KEYS.growth, JSON.stringify(state.growth));
 localStorage.setItem(STORAGE_KEYS.meds, JSON.stringify(state.meds));
+localStorage.setItem(STORAGE_KEYS.health, JSON.stringify(state.health));
 localStorage.setItem(STORAGE_KEYS.updatedAt, String(state.updatedAt));
 }
 function saveState(enqueueChange = true, actionMeta = null) {
@@ -1423,6 +1833,7 @@ state.user = JSON.parse(localStorage.getItem(STORAGE_KEYS.user) || 'null');
 state.events = JSON.parse(localStorage.getItem(STORAGE_KEYS.events) || '[]');
 state.growth = JSON.parse(localStorage.getItem(STORAGE_KEYS.growth) || '[]');
 state.meds = JSON.parse(localStorage.getItem(STORAGE_KEYS.meds) || '[]');
+state.health = JSON.parse(localStorage.getItem(STORAGE_KEYS.health) || '[]');
 state.queue = JSON.parse(localStorage.getItem(STORAGE_KEYS.queue) || '[]');
 state.updatedAt = parseInt(localStorage.getItem(STORAGE_KEYS.updatedAt) || '0', 10);
 const savedProfile = JSON.parse(localStorage.getItem(STORAGE_KEYS.profile) || 'null');
@@ -1448,7 +1859,7 @@ return [...map.values()];
 }
 function importLegacyV3Data() {
 try {
-if (localStorage.getItem(LEGACY_IMPORT_FLAG) === 'true') return;
+if (!IS_LEGACY_BITACORA || localStorage.getItem(LEGACY_IMPORT_FLAG) === 'true') return;
 const read = k => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch { return []; } };
 const oldEvents = read('bitacora_ci_events_v3');
 const oldGrowth = read('bitacora_ci_growth_v3');
@@ -1537,7 +1948,7 @@ const u = res.user;
 state.user = { fullName: u.displayName || u.email, email: u.email, provider: 'google' };
 localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(state.user));
 renderAuthOrMain();
-startFirestoreListener();
+resolveBitacoraAndStart();
 refreshAllUI();
 showToast(`Conectado como ${state.user.fullName}`);
 } catch (popupErr) {
@@ -2378,8 +2789,6 @@ const fam = getFamily();
 if (fam.some(m => m.email.toLowerCase() === email)) return false;
 state.babyProfile.family = [...fam, { name: state.user.fullName || email, email }];
 localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(state.babyProfile));
-state.profileDirty = true;
-localStorage.setItem(STORAGE_KEYS.profileDirty, 'true');
 return true;
 }
 function renderProfileFamily() {
@@ -2687,8 +3096,24 @@ return [
 `Tomas: ${feeds.length} (${totalOz.toFixed(1)} oz)`,
 `Sueño: ${sleeps.length} registros (${formatDurationMins(totalSleepMins)})`,
 `Pañales: ${diapers.length} (${diapers.filter(d => d.diaperType === 'Pipí').length} pipí, ${diapers.filter(d => d.diaperType === 'Popó').length} popó, ${diapers.filter(d => d.diaperType === 'Ambos').length} ambos)`,
-`Crecimiento: ${latestGrowth ? latestGrowth.weightKg.toFixed(2) + ' kg · ' + latestGrowth.heightCm.toFixed(1) + ' cm' : 'Sin registros'}`
+`Crecimiento: ${latestGrowth ? latestGrowth.weightKg.toFixed(2) + ' kg · ' + latestGrowth.heightCm.toFixed(1) + ' cm' : 'Sin registros'}`,
+...healthReportLines(cutoff)
 ].join('\n');
+}
+function healthReportLines(cutoff) {
+const items = (state.health || []).filter(h => new Date(h.timestamp).getTime() >= cutoff).sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+if (!items.length) return ['', 'Salud: sin síntomas registrados'];
+const temps = items.filter(h => h.temperatureC != null).map(h => h.temperatureC);
+const lines = ['', 'SALUD'];
+if (temps.length) lines.push(`Temperatura máxima: ${Math.max(...temps).toFixed(1)} °C (${temps.length} medición${temps.length === 1 ? '' : 'es'})`);
+items.forEach(h => {
+const parts = [];
+if (h.temperatureC != null) parts.push(`${h.temperatureC.toFixed(1)} °C`);
+if (h.symptoms?.length) parts.push(h.symptoms.join(', '));
+if (h.note) parts.push(h.note);
+lines.push(`• ${formatDateTimeShort(new Date(h.timestamp))}: ${parts.join(' — ')}`);
+});
+return lines;
 }
 function renderReportPreview() {
 const box = document.getElementById('reportPreviewBox');
@@ -2759,6 +3184,7 @@ updateNextFeedPreview();
 renderTimeline();
 renderGrowthTab();
 renderMeds();
+renderHealth();
 renderReportPreview();
 updateAlertPermissionLabel();
 }
