@@ -267,6 +267,7 @@ Tono
 </div>
 </div>
 </section>
+<section id="whoCard" class="hidden soft-card rounded-3xl p-5"></section>
 
 <div class="rounded-3xl bg-sprout-600 text-white p-5 sm:p-6 soft-pill flex flex-col lg:flex-row lg:items-center justify-between gap-4">
 <div class="space-y-1.5 max-w-2xl">
@@ -892,6 +893,23 @@ Descargar PDF
 <p class="text-[11px] text-center text-sprout-600/70 dark:text-sprout-300/70 mt-2">Sproutly no reemplaza la opinión de tu pediatra.</p>
 </div>
 </div>
+<!-- Sproutly Plus -->
+<div id="upgradeSheet" class="hidden fixed inset-0 z-[70]">
+<div class="absolute inset-0 bg-sprout-950/50 backdrop-blur-[2px]" onclick="closeUpgrade()"></div>
+<div class="absolute inset-x-0 bottom-0 max-w-md mx-auto rounded-t-3xl bg-white dark:bg-sprout-900 px-5 pt-3 shadow-2xl" style="padding-bottom: max(1.25rem, env(safe-area-inset-bottom));">
+<div class="w-10 h-1.5 rounded-full bg-sprout-200 dark:bg-sprout-700 mx-auto mb-4"></div>
+<span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-peach-500 text-white">Próximamente</span>
+<h3 class="font-display text-2xl font-extrabold text-sprout-800 dark:text-white mt-2">Sproutly Plus</h3>
+<p id="upgradeReason" class="text-sm font-semibold text-sprout-700 dark:text-sprout-200 mt-1"></p>
+<div class="grid grid-cols-2 gap-2.5 mt-4 text-center">
+<div class="rounded-2xl bg-sprout-50 dark:bg-sprout-800 p-3"><p class="text-[11px] font-bold text-sprout-600 dark:text-sprout-300">Gratis</p><p class="text-sm font-extrabold text-sprout-800 dark:text-white mt-1">1 bebé</p><p class="text-sm font-extrabold text-sprout-800 dark:text-white">4 personas</p></div>
+<div class="rounded-2xl bg-sprout-600 text-white p-3"><p class="text-[11px] font-bold opacity-90">Plus</p><p class="text-sm font-extrabold mt-1">Hasta 5 bebés</p><p class="text-sm font-extrabold">Hasta 12 personas</p></div>
+</div>
+<p class="text-xs text-sprout-600/90 dark:text-sprout-300/90 mt-3 leading-relaxed">Ideal para abuelos, niñeras o familias con más de un bebé. Estamos preparando el plan; si te interesa, te avisamos apenas esté listo.</p>
+<button type="button" onclick="registerPlusInterest()" class="w-full mt-4 py-3.5 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-base font-extrabold cursor-pointer">Me interesa</button>
+<button type="button" onclick="closeUpgrade()" class="w-full mt-2 py-2 text-xs font-bold text-sprout-600 dark:text-sprout-300 cursor-pointer">Ahora no</button>
+</div>
+</div>
 <!-- Modal Edición / Continuar Toma -->
 <div id="editEventModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-sprout-950/60 backdrop-blur-sm">
 <div class="w-full max-w-md rounded-3xl soft-card p-6 space-y-4">
@@ -964,6 +982,7 @@ Guardar Cambios
 <p class="text-[11px] font-bold uppercase tracking-wider text-sprout-700 dark:text-sprout-200">Familia con acceso</p>
 <p class="text-[11px] text-sprout-600/90 dark:text-sprout-300/90 leading-snug">Solo estos correos pueden ver y editar la bitácora. Para sumar a alguien, agrega su correo y pídele que inicie sesión con ese mismo correo.</p>
 <div id="profileFamilyList" class="space-y-1.5"></div>
+<p id="profilePlanLine" class="text-[11px] font-semibold text-sprout-700 dark:text-sprout-200"></p>
 <div class="flex gap-2">
 <input id="profileNewEmail" type="email" inputmode="email" placeholder="correo@ejemplo.com" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white dark:bg-sprout-950 text-sm" />
 <button type="button" onclick="addFamilyEmail('profileNewEmail')" class="px-3 rounded-xl bg-sprout-600 text-white text-xs font-bold cursor-pointer">Agregar</button>
@@ -1365,7 +1384,7 @@ if (!email || !state.db) return null;
 const snap = await getDocs(query(collection(state.db, 'bitacoras'), where('memberEmails', 'array-contains', email)));
 return snap.docs.map(d => {
 const data = d.data() || {};
-return { id: d.id, name: data.babyProfile?.name || data.babyName || 'Bebé', birthDate: data.babyProfile?.birthDate || '' };
+return { id: d.id, name: data.babyProfile?.name || data.babyName || 'Bebé', birthDate: data.babyProfile?.birthDate || '', owner: data.ownerEmail || data.createdBy || (data.memberEmails || [])[0] || '', plan: data.plan || 'free' };
 }).sort((a, b) => a.name.localeCompare(b.name));
 }
 function startActiveBitacora() {
@@ -1436,6 +1455,8 @@ if (!name) { err.textContent = 'Escribe el nombre del bebé.'; err.classList.rem
 if (!birth) { err.textContent = 'Elige la fecha de nacimiento o la fecha probable de parto.'; err.classList.remove('hidden'); return; }
 const email = myEmailLower();
 if (!email || !state.db) { err.textContent = 'Inicia sesión primero.'; err.classList.remove('hidden'); return; }
+try { const fresh = await listMyBitacoras(); if (fresh) state.myBitacoras = fresh; } catch (e) {}
+if (ownedBitacoras().length >= PLAN_LIMITS[accountPlan()].babies) { openUpgrade('babies'); return; }
 const slug = name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 24) || 'bebe';
 const id = `${slug}-${Math.random().toString(36).slice(2, 8)}`;
 const btn = document.getElementById('createBitacoraBtn');
@@ -1449,6 +1470,8 @@ memberEmails: [email],
 events: [], growth: [], meds: [], health: [], deleted: {},
 createdAt: Date.now(),
 createdBy: email,
+ownerEmail: email,
+plan: 'free',
 updatedAt: Date.now(),
 schemaVersion: 2
 });
@@ -1642,12 +1665,111 @@ const alertBox = document.getElementById('healthAlert');
 const recent = items.find(h => h.temperatureC != null && Date.now() - new Date(h.timestamp).getTime() < 24 * 3600000);
 const days = babyAgeDays();
 let msg = '';
-if (recent && recent.temperatureC >= 38 && days != null && days < 90) msg = `<b>${recent.temperatureC.toFixed(1)} °C en un bebé menor de 3 meses.</b> Llama a tu pediatra ahora o ve a emergencias.`;
+if (recent && days != null && days <= 42 && (recent.temperatureC >= 37.5 || recent.temperatureC < 35.5)) msg = `<b>${recent.temperatureC.toFixed(1)} °C es un signo de alarma en un recién nacido según la OMS.</b> Busca atención médica de inmediato.`;
+else if (recent && recent.temperatureC >= 38 && days != null && days < 90) msg = `<b>${recent.temperatureC.toFixed(1)} °C en un bebé menor de 3 meses.</b> Llama a tu pediatra ahora o ve a emergencias.`;
 else if (recent && recent.temperatureC >= 38) msg = `<b>Fiebre de ${recent.temperatureC.toFixed(1)} °C.</b> Consulta con tu pediatra, sobre todo si dura más de un día o lo ves decaído.`;
 else if (recent && recent.temperatureC < 36) msg = `<b>Temperatura baja (${recent.temperatureC.toFixed(1)} °C).</b> Abrígalo, vuelve a medir y consulta con tu pediatra si sigue baja.`;
 alertBox.safeHTML = msg ? `<div class="rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 p-3 text-xs text-rose-800 dark:text-rose-200 leading-relaxed">${msg}</div>` : '';
 alertBox.classList.toggle('hidden', !msg);
 }
+// ====================== RECOMENDACIONES POR EDAD (OMS) ======================
+// Contenido basado en guías oficiales de la OMS:
+// - Alimentación del lactante y del niño pequeño (OMS/UNICEF)
+// - Recomendaciones de atención posnatal: signos de alarma del recién nacido (OMS 2022)
+// - Actividad física, sedentarismo y sueño en menores de 5 años (OMS 2019)
+// - Estudio de Desarrollo Motor de la OMS (ventanas normales de logro, 2006)
+const WHO_SOURCES = {
+feeding: 'OMS · Alimentación del lactante y del niño pequeño',
+postnatal: 'OMS · Atención posnatal del recién nacido',
+activity: 'OMS · Actividad física y sueño en menores de 5 años',
+motor: 'OMS · Estudio de desarrollo motor'
+};
+const DANGER_SIGNS = 'Busca atención médica de inmediato si notas: que dejó de alimentarse bien, convulsiones, respiración rápida (60 o más por minuto), hundimiento fuerte del pecho al respirar, que no se mueve por sí solo, fiebre de 37,5 °C o más, temperatura menor de 35,5 °C, piel amarilla en las primeras 24 horas o palmas y plantas amarillas a cualquier edad.';
+function whoStage(days) {
+if (days == null) return null;
+if (days < 0) return {
+key: 'prenatal', label: 'Antes de nacer',
+tips: [
+{ t: 'Lactancia desde la primera hora', d: 'La OMS y UNICEF recomiendan iniciar la lactancia materna en la primera hora de vida.', s: 'feeding' },
+{ t: 'Conoce los signos de alarma', d: DANGER_SIGNS, s: 'postnatal', alert: true },
+{ t: 'Controles después del parto', d: 'Planifica con tu pediatra los controles de las primeras semanas: son clave para revisar alimentación, peso y signos de alarma.', s: 'postnatal' }
+]
+};
+const m = days / 30.44;
+const tips = [];
+// Alimentación
+if (m < 6) tips.push({ t: 'Lactancia materna exclusiva', d: 'La OMS recomienda solo leche materna durante los primeros 6 meses, a demanda, de día y de noche, sin agua ni otros alimentos. Si usan fórmula, sigan la indicación de su pediatra.', s: 'feeding' });
+else if (m < 24) tips.push({ t: 'Alimentación complementaria', d: 'Desde los 6 meses, la OMS recomienda introducir alimentos sólidos seguros y nutritivos, y seguir con la lactancia hasta los 2 años o más.', s: 'feeding' });
+else tips.push({ t: 'Alimentación variada', d: 'Ofrece comidas nutritivas y variadas. La OMS recomienda que la lactancia pueda continuar hasta los 2 años o más si así lo desean.', s: 'feeding' });
+// Signos de alarma (recién nacido)
+if (days <= 42) tips.unshift({ t: 'Signos de alarma del recién nacido', d: DANGER_SIGNS, s: 'postnatal', alert: true });
+// Actividad, pantallas y sueño
+if (m < 12) {
+tips.push({ t: 'Juego en el piso y tiempo boca abajo', d: 'La OMS recomienda que esté activo varias veces al día, sobre todo con juego en el piso. Si aún no se desplaza, al menos 30 minutos boca abajo repartidos en el día, mientras está despierto y vigilado.', s: 'activity' });
+tips.push({ t: 'Pantallas y tiempo sujeto', d: 'Sin pantallas antes del año. No más de 1 hora seguida sujeto en coche, silla alta o portabebé.', s: 'activity' });
+tips.push({ t: 'Sueño', d: m < 4 ? 'Entre 0 y 3 meses, la OMS recomienda de 14 a 17 horas de sueño de buena calidad al día, incluidas las siestas.' : 'Entre 4 y 11 meses, la OMS recomienda de 12 a 16 horas de sueño de buena calidad al día, incluidas las siestas.', s: 'activity' });
+} else if (m < 36) {
+tips.push({ t: 'Mucho movimiento', d: 'A partir de 1 año, la OMS recomienda al menos 180 minutos de actividad física al día, de cualquier intensidad, repartidos en el día.', s: 'activity' });
+tips.push({ t: 'Pantallas', d: m < 24 ? 'Al año, la OMS no recomienda pantallas.' : 'A los 2 años, máximo 1 hora de pantallas al día; mejor menos.', s: 'activity' });
+tips.push({ t: 'Sueño', d: 'Entre 1 y 2 años, la OMS recomienda de 11 a 14 horas de sueño al día, incluidas las siestas, con horarios regulares.', s: 'activity' });
+}
+// Desarrollo motor: ventanas normales (percentil 1 a 99)
+const windows = [
+['sentarse sin apoyo', 3.8, 9.2], ['pararse con ayuda', 4.8, 11.4], ['gatear', 5.2, 13.5],
+['caminar con ayuda', 5.9, 13.7], ['pararse solo', 6.9, 16.9], ['caminar solo', 8.2, 17.6]
+];
+const open = windows.filter(([, a, b]) => m >= a - 0.5 && m <= b);
+if (open.length) tips.push({ t: 'Desarrollo motor', d: `Según la OMS es normal que en esta etapa empiece o logre: ${open.map(([n, a, b]) => `${n} (entre ${String(a).replace('.', ',')} y ${String(b).replace('.', ',')} meses)`).join('; ')}. Cada bebé tiene su ritmo; algunos nunca gatean y es normal.`, s: 'motor' });
+// Controles
+tips.push({ t: 'Controles y vacunas', d: 'Lleva a tu bebé a sus controles de niño sano y vacunas según el calendario de tu país.', s: 'postnatal' });
+const label = days < 28 ? 'Recién nacido' : m < 6 ? `${Math.floor(m)} ${Math.floor(m) === 1 ? 'mes' : 'meses'}` : m < 12 ? `${Math.floor(m)} meses` : m < 24 ? '1 año' : `${Math.floor(m / 12)} años`;
+return { key: 'm' + Math.floor(m), label, tips };
+}
+let whoExpanded = false;
+window.toggleWhoTips = function () { whoExpanded = !whoExpanded; renderWhoCard(); };
+function renderWhoCard() {
+const card = document.getElementById('whoCard');
+if (!card) return;
+const stage = whoStage(babyAgeDays());
+if (!stage) { card.classList.add('hidden'); return; }
+card.classList.remove('hidden');
+const tips = whoExpanded ? stage.tips : stage.tips.slice(0, 2);
+card.safeHTML = `<div class="flex items-center justify-between gap-2">
+<span class="text-[11px] font-extrabold uppercase tracking-wider text-sprout-600 dark:text-sprout-300">Para esta etapa · ${escapeHtml(stage.label)}</span>
+<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200">Guías OMS</span>
+</div>
+<div class="space-y-2.5 mt-3">${tips.map(x => `<div class="rounded-2xl ${x.alert ? 'bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800' : 'bg-sprout-50 dark:bg-sprout-800/60'} p-3">
+<p class="text-sm font-extrabold ${x.alert ? 'text-rose-800 dark:text-rose-200' : 'text-sprout-800 dark:text-white'}">${escapeHtml(x.t)}</p>
+<p class="text-xs leading-relaxed mt-0.5 ${x.alert ? 'text-rose-800 dark:text-rose-200' : 'text-sprout-700 dark:text-sprout-200'}">${escapeHtml(x.d)}</p>
+<p class="text-[10px] font-semibold mt-1 ${x.alert ? 'text-rose-700/70' : 'text-sprout-600/70 dark:text-sprout-300/70'}">${escapeHtml(WHO_SOURCES[x.s])}</p>
+</div>`).join('')}</div>
+${stage.tips.length > 2 ? `<button type="button" onclick="toggleWhoTips()" class="w-full mt-3 py-2 rounded-xl text-xs font-bold text-sprout-700 dark:text-sprout-200 bg-sprout-100 dark:bg-sprout-800 cursor-pointer">${whoExpanded ? 'Ver menos' : `Ver las ${stage.tips.length} recomendaciones`}</button>` : ''}
+<p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-3 leading-snug">Información general de la Organización Mundial de la Salud. No reemplaza a tu pediatra: consúltale siempre ante cualquier duda.</p>`;
+}
+
+// ====================== PLANES: GRATIS Y PLUS ======================
+const PLAN_LIMITS = { free: { babies: 1, members: 4, label: 'Gratis' }, plus: { babies: 5, members: 12, label: 'Plus' } };
+function currentPlan() { return PLAN_LIMITS[state.remotePlan] ? state.remotePlan : 'free'; }
+function ownedBitacoras() {
+const me = myEmailLower();
+return (state.myBitacoras || []).filter(b => (b.owner || '').toLowerCase() === me);
+}
+function accountPlan() { return ownedBitacoras().some(b => b.plan === 'plus') || currentPlan() === 'plus' ? 'plus' : 'free'; }
+window.openUpgrade = function (reason) {
+const msg = {
+members: `El plan Gratis permite hasta ${PLAN_LIMITS.free.members} personas por bitácora.`,
+babies: `El plan Gratis permite crear ${PLAN_LIMITS.free.babies} bitácora (un bebé).`
+}[reason] || '';
+document.getElementById('upgradeReason').textContent = msg;
+document.getElementById('upgradeSheet').classList.remove('hidden');
+};
+window.closeUpgrade = function () { document.getElementById('upgradeSheet').classList.add('hidden'); };
+window.registerPlusInterest = function () {
+state.plusInterest = { email: myEmailLower(), at: Date.now() };
+saveState(true, { type: 'plus_interest' });
+closeUpgrade();
+showToast('¡Gracias! Te avisaremos cuando Sproutly Plus esté disponible');
+};
 // ====================== SINCRONIZACIÓN SIN PÉRDIDAS ======================
 // Fusión de 3 vías por registro: se compara lo local y lo remoto contra la
 // última versión confirmada en la nube ("base"). Nada se sobrescribe a ciegas:
@@ -1737,6 +1859,7 @@ if (unsubscribeSnapshot || !state.docRef) return;
 unsubscribeSnapshot = onSnapshot(state.docRef, (snap) => {
 if (snap.metadata?.hasPendingWrites) return;
 const remote = snap.exists() ? snap.data() : {};
+state.remotePlan = remote.plan || 'free';
 const m = computeMerge(remote);
 applyMerged(m);
 const remoteView = { events: remote.events || [], growth: remote.growth || [], meds: remote.meds || [], health: remote.health || [], deleted: remote.deleted || {} };
@@ -1782,6 +1905,7 @@ events: m.events,
 growth: m.growth,
 meds: m.meds,
 health: m.health,
+...(state.plusInterest ? { plusInterest: state.plusInterest } : {}),
 deleted: m.deleted,
 memberEmails: [...new Set([...(Array.isArray(remote.memberEmails) ? remote.memberEmails : []), ...(m.babyProfile.family || []).map(f => (f.email || '').toLowerCase()), (state.auth?.currentUser?.email || '').toLowerCase()].filter(Boolean))],
 updatedAt: Date.now(),
@@ -2794,6 +2918,9 @@ return true;
 function renderProfileFamily() {
 const box = document.getElementById('profileFamilyList');
 if (!box) return;
+const planKey = currentPlan();
+const pl = document.getElementById('profilePlanLine');
+if (pl) pl.innerHTML = `Plan ${PLAN_LIMITS[planKey].label}: ${getFamily().length} de ${PLAN_LIMITS[planKey].members} personas${planKey === 'free' ? ' · <button type="button" onclick="openUpgrade()" class="underline font-bold cursor-pointer">Conoce Plus</button>' : ''}`;
 const me = (state.user?.email || '').toLowerCase();
 const fam = getFamily();
 box.innerHTML = fam.length ? fam.map(m => `<div class="flex items-center justify-between gap-2 rounded-xl bg-white/70 dark:bg-sprout-950/60 px-3 py-2"><span class="min-w-0"><span class="block text-xs font-bold text-sprout-800 dark:text-white truncate">${escapeHtml(m.name || m.email)}${m.email.toLowerCase() === me ? ' (tú)' : ''}</span><span class="block text-[11px] text-sprout-600/80 dark:text-sprout-300/80 truncate">${escapeHtml(m.email)}</span></span></div>`).join('') : '<p class="text-xs text-sprout-600/80">Inicia sesión para aparecer aquí.</p>';
@@ -2817,6 +2944,7 @@ const input = document.getElementById(inputId);
 const email = input.value.trim().toLowerCase();
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Escribe un correo válido'); return; }
 const fam = getFamily();
+if (!fam.some(m => m.email.toLowerCase() === email) && fam.length >= PLAN_LIMITS[currentPlan()].members) { openUpgrade('members'); return; }
 if (!fam.some(m => m.email.toLowerCase() === email)) {
 state.babyProfile.family = [...fam, { name: email.split('@')[0], email }];
 localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(state.babyProfile));
@@ -3185,6 +3313,7 @@ renderTimeline();
 renderGrowthTab();
 renderMeds();
 renderHealth();
+renderWhoCard();
 renderReportPreview();
 updateAlertPermissionLabel();
 }
