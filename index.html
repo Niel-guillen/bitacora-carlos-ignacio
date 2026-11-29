@@ -1808,6 +1808,45 @@ const bothCount = diapersToday.filter(d => d.diaperType === 'Ambos').length;
 document.getElementById('kpiDiapersToday').textContent = diapersToday.length;
 document.getElementById('kpiDiapersBreakdown').textContent = `${peeCount} pipí · ${poopCount} popó · ${bothCount} ambos`;
 }
+// Solo toca el DOM si el contenido cambió (evita parpadeos en el refresco de cada segundo)
+Object.defineProperty(HTMLElement.prototype, 'safeHTML', {
+set(html) { if (this.__lastHtml !== html) { this.innerHTML = html; this.__lastHtml = html; } },
+configurable: true
+});
+// Gráficas: se animan una sola vez, cuando aparecen en pantalla; después solo se
+// actualizan (sin animación) si los datos cambian de verdad.
+const chartObserver = ('IntersectionObserver' in window) ? new IntersectionObserver((entries) => {
+entries.forEach(en => {
+if (en.isIntersecting && en.target.__pendingChart) {
+const { key, config } = en.target.__pendingChart;
+en.target.__pendingChart = null;
+chartObserver.unobserve(en.target);
+state[key] = new Chart(en.target, config);
+}
+});
+}, { threshold: 0.25 }) : null;
+function upsertChart(key, canvas, config) {
+const sig = JSON.stringify([config.type, config.data, document.documentElement.classList.contains('dark')]);
+const existing = state[key];
+if (existing && existing.canvas === canvas) {
+if (canvas.__chartSig === sig) return;
+canvas.__chartSig = sig;
+existing.data = config.data;
+existing.options = config.options;
+existing.update('none');
+return;
+}
+if (canvas.__pendingChart) { canvas.__chartSig = sig; canvas.__pendingChart = { key, config }; return; }
+if (existing) existing.destroy();
+state[key] = null;
+canvas.__chartSig = sig;
+if (chartObserver) {
+canvas.__pendingChart = { key, config };
+chartObserver.observe(canvas);
+} else {
+state[key] = new Chart(canvas, config);
+}
+}
 function renderInsightsTab() {
 const name = getBabyName();
 const now = Date.now();
@@ -1887,24 +1926,24 @@ recentEvents.forEach(e => { const n = e.caregiver || 'Cuidador'; cgCounts[n] = (
 const cgEntries = Object.entries(cgCounts).sort((a, b) => b[1] - a[1]);
 if (cgEntries.length) {
 const totalEv = recentEvents.length;
-cgBox.innerHTML = cgEntries.map(([n, c]) => {
+cgBox.safeHTML = cgEntries.map(([n, c]) => {
 const pct = Math.round((c / totalEv) * 100);
 return `<div><div class="flex justify-between mb-0.5"><span class="font-bold">${escapeHtml(n)}</span><span class="text-sprout-600/80 dark:text-sprout-300/80">${c} (${pct}%)</span></div><div class="w-full h-1.5 rounded-full bg-sprout-100 dark:bg-sprout-800 overflow-hidden"><div class="h-full bg-sprout-600 dark:bg-sprout-400 rounded-full" style="width:${pct}%"></div></div></div>`;
 }).join('');
 } else {
-cgBox.innerHTML = `<p class="text-sprout-600/70">Sin actividad en 7 días.</p>`;
+cgBox.safeHTML = `<p class="text-sprout-600/70">Sin actividad en 7 días.</p>`;
 }
 const recentList = document.getElementById('insRecentActivityList');
 const topRecent = [...state.events].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)).slice(0, 6);
 if (topRecent.length) {
-recentList.innerHTML = topRecent.map(ev => {
+recentList.safeHTML = topRecent.map(ev => {
 const dt = new Date(ev.timestamp);
 const tag = ev.kind === 'feed' ? `${ev.ounces} oz · ${ev.feedType}` : ev.kind === 'sleep' ? `Sueño · ${formatDurationMins(ev.durationMinutes || 0)}` : `Pañal · ${ev.diaperType}`;
 const badge = ev.kind === 'feed' ? 'OZ' : ev.kind === 'sleep' ? 'SL' : 'PÑ';
 return `<div class="rounded-2xl bg-sprout-50/90 dark:bg-sprout-900/60 p-3 flex items-center gap-3"><div class="w-9 h-9 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center font-extrabold text-xs shrink-0">${badge}</div><div class="min-w-0"><p class="text-xs font-bold text-sprout-800 dark:text-white truncate">${tag}</p><p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 truncate">${formatDateTimeShort(dt)} · ${escapeHtml(ev.caregiver || 'Cuidador')}</p></div></div>`;
 }).join('');
 } else {
-recentList.innerHTML = `<p class="text-xs text-sprout-600/70">Aún no hay movimientos.</p>`;
+recentList.safeHTML = `<p class="text-xs text-sprout-600/70">Aún no hay movimientos.</p>`;
 }
 renderInsightsCharts(totalOz7d, milkCounts);
 }
@@ -1923,8 +1962,7 @@ values.push(Number(state.events.filter(e => e.kind === 'feed' && new Date(e.time
 }
 const volCanvas = document.getElementById('insightsVolumeChart');
 if (volCanvas) {
-if (state.insightsVolumeChart) state.insightsVolumeChart.destroy();
-state.insightsVolumeChart = new Chart(volCanvas, {
+upsertChart('insightsVolumeChart', volCanvas, {
 type: 'bar',
 data: { labels, datasets: [{ label: 'Onzas', data: values, backgroundColor: isDark ? '#74C69D' : '#2D6A4F', borderRadius: 10 }] },
 options: {
@@ -1938,10 +1976,9 @@ y: { beginAtZero: true, ticks: { color: textColor, font: { family: 'DM Sans', si
 }
 const milkCanvas = document.getElementById('insightsMilkChart');
 if (milkCanvas) {
-if (state.insightsMilkChart) state.insightsMilkChart.destroy();
 const mValues = [milkCounts['Leche Materna'] || 0, milkCounts['Fórmula'] || 0, milkCounts['Ambas'] || 0];
 const hasAny = mValues.some(v => v > 0);
-state.insightsMilkChart = new Chart(milkCanvas, {
+upsertChart('insightsMilkChart', milkCanvas, {
 type: 'doughnut',
 data: {
 labels: ['Leche Materna', 'Fórmula', 'Ambas'],
@@ -2230,8 +2267,7 @@ const sorted = [...state.growth].sort((a, b) => new Date(a.date) - new Date(b.da
 const isDark = document.documentElement.classList.contains('dark');
 const textColor = isDark ? '#E9F6EE' : '#1B4332';
 const gridColor = isDark ? 'rgba(166, 240, 207, 0.12)' : 'rgba(45, 106, 79, 0.1)';
-if (state.growthChart) state.growthChart.destroy();
-state.growthChart = new Chart(canvas, {
+upsertChart('growthChart', canvas, {
 type: 'line',
 data: {
 labels: sorted.map(s => s.date),
@@ -2290,11 +2326,11 @@ function renderMeds() {
 const container = document.getElementById('medsList');
 if (!container) return;
 if (!state.meds.length) {
-container.innerHTML = `<div class="text-center py-8 text-xs text-sprout-600/70">No hay tratamientos registrados.</div>`;
+container.safeHTML = `<div class="text-center py-8 text-xs text-sprout-600/70">No hay tratamientos registrados.</div>`;
 return;
 }
 const now = Date.now();
-container.innerHTML = state.meds.map(med => {
+container.safeHTML = state.meds.map(med => {
 const lastDate = new Date(med.lastDoseAt);
 const nextDate = new Date(lastDate.getTime() + (med.frequencyHours || 8) * 3600 * 1000);
 const isOverdue = nextDate.getTime() < now;
