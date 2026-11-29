@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sproutly — Carlos Ignacio</title>
+<title>Sproutly</title>
+<meta name="theme-color" content="#2D6A4F" />
+<meta name="apple-mobile-web-app-title" content="Sproutly" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -21,16 +23,16 @@ sans: ['DM Sans', 'sans-serif'],
 },
 colors: {
 sprout: {
-50: '#F9FEFB',
-100: '#E8FBF2',
-200: '#CCF6E2',
-300: '#A6F0CF',
-400: '#6EE7B7',
-500: '#55B58F',
-600: '#387D62',
-700: '#245844',
-800: '#1C4535',
-950: '#061911',
+50: '#FAF9F5',
+100: '#E9F6EE',
+200: '#B7E4C7',
+300: '#95D5B2',
+400: '#74C69D',
+500: '#40916C',
+600: '#2D6A4F',
+700: '#245A43',
+800: '#1B4332',
+950: '#0B1F17',
 },
 peach: {
 400: '#F4A261',
@@ -44,8 +46,8 @@ peach: {
 <style>
 body {
 font-family: 'DM Sans', sans-serif;
-background-color: #FFFFFF;
-color: #1C4535;
+background-color: #FAF9F5;
+color: #1B4332;
 }
 h1, h2, h3, .font-display {
 font-family: 'Outfit', sans-serif;
@@ -53,7 +55,7 @@ font-family: 'Outfit', sans-serif;
 .soft-card {
 background-color: #FFFFFF;
 border: none !important;
-box-shadow: 0 10px 28px -8px rgba(28, 69, 53, 0.08), 0 4px 12px -4px rgba(56, 125, 98, 0.05);
+box-shadow: 0 10px 28px -8px rgba(27, 67, 50, 0.08), 0 4px 12px -4px rgba(45, 106, 79, 0.05);
 transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 .dark .soft-card {
@@ -62,7 +64,7 @@ box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.45);
 }
 .soft-pill {
 border: none !important;
-box-shadow: 0 4px 14px -4px rgba(28, 69, 53, 0.08);
+box-shadow: 0 4px 14px -4px rgba(27, 67, 50, 0.08);
 }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -90,11 +92,11 @@ docPath: "bitacoras/carlos_ignacio_guillen"
 <!-- Logo SVG Original Sproutly Template -->
 <template id="sproutlyLogoTemplate">
 <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M58 64C44 45 22 42 14 54C22 68 41 72 58 64Z" fill="#55B58F"/>
+<path d="M58 64C44 45 22 42 14 54C22 68 41 72 58 64Z" fill="#2D6A4F"/>
 <path d="M62 60C76 42 98 38 106 50C98 64 79 68 62 60Z" fill="#F4A261"/>
 <path d="M77 45C80 41 85 40 89 42" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M60 62V92" stroke="#387D62" stroke-width="5.5" stroke-linecap="round"/>
-<circle cx="60" cy="103" r="4.5" fill="#245844"/>
+<path d="M60 62V92" stroke="#2D6A4F" stroke-width="5.5" stroke-linecap="round"/>
+<circle cx="60" cy="103" r="4.5" fill="#2D6A4F"/>
 </svg>
 </template>
 <!-- Pantalla de Acceso -->
@@ -945,6 +947,7 @@ slot.appendChild(tpl.content.cloneNode(true));
 function getBabyName() {
 return (state.babyProfile?.name || 'Carlos Ignacio').trim();
 }
+window.getBabyName = getBabyName;
 function getCompletedMonths(birthDateStr) {
 if (!birthDateStr) return 0;
 const b = new Date(birthDateStr + 'T12:00:00');
@@ -966,21 +969,21 @@ return months >= 1 && now.getDate() === b.getDate();
 function applyBabyPersonalization() {
 const name = getBabyName();
 const months = getCompletedMonths(state.babyProfile?.birthDate);
-document.title = ⁠Sproutly — ${name}⁠;
+document.title = `Sproutly — ${name}`;
 document.getElementById('headerBabyName').textContent = name;
-document.getElementById('headerBabyAge').textContent = months > 0 ? ⁠· ${months} ${months === 1 ? 'mes' : 'meses'}⁠ : '';
+document.getElementById('headerBabyAge').textContent = months > 0 ? `· ${months} ${months === 1 ? 'mes' : 'meses'}` : '';
 document.getElementById('authBabyTitle').textContent = name;
 document.getElementById('authBabyInline').textContent = name;
-document.getElementById('kpiOzTitle').textContent = ⁠Tomas de ${name}⁠;
-document.getElementById('kpiSleepTitle').textContent = ⁠Sueño de ${name}⁠;
-document.getElementById('kpiDiaperTitle').textContent = ⁠Pañales de ${name}⁠;
-document.getElementById('sleepWidgetLabel').textContent = ⁠Sueño de ${name}⁠;
-document.getElementById('recentActivityHeading').textContent = ⁠Últimos Movimientos de ${name}⁠;
+document.getElementById('kpiOzTitle').textContent = `Tomas de ${name}`;
+document.getElementById('kpiSleepTitle').textContent = `Sueño de ${name}`;
+document.getElementById('kpiDiaperTitle').textContent = `Pañales de ${name}`;
+document.getElementById('sleepWidgetLabel').textContent = `Sueño de ${name}`;
+document.getElementById('recentActivityHeading').textContent = `Últimos Movimientos de ${name}`;
 const shownMonths = state.simulateMilestone ? Math.max(1, months || 5) : months;
-const msg = ⁠¡Feliz ${shownMonths}° mes de vida para ${name}! Qué alegría acompañar cada día de su crecimiento.⁠;
-document.getElementById('milestoneTitle').textContent = ⁠¡Feliz ${shownMonths}° mes para ${name}!⁠;
+const msg = `¡Feliz ${shownMonths}° mes de vida para ${name}! Qué alegría acompañar cada día de su crecimiento.`;
+document.getElementById('milestoneTitle').textContent = `¡Feliz ${shownMonths}° mes para ${name}!`;
 document.getElementById('milestoneSubtitle').textContent = msg;
-document.getElementById('modalMilestoneHeading').textContent = ⁠¡Feliz ${shownMonths}° mes para ${name}!⁠;
+document.getElementById('modalMilestoneHeading').textContent = `¡Feliz ${shownMonths}° mes para ${name}!`;
 document.getElementById('modalMilestoneBody').textContent = msg;
 const todayKey = new Date().toISOString().slice(0, 10);
 const banner = document.getElementById('milestoneBanner');
@@ -1028,7 +1031,7 @@ saveState(true, { type: 'profile_update' });
 applyBabyPersonalization();
 refreshAllUI();
 closeProfileModal();
-showToast(⁠Perfil actualizado: ${getBabyName()}⁠);
+showToast(`Perfil actualizado: ${getBabyName()}`);
 };
 window.logoutCurrentUser = async function () {
 try {
@@ -1084,9 +1087,9 @@ localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(state.user));
 renderAuthOrMain();
 startFirestoreListener();
 refreshAllUI();
-showToast(⁠Bienvenido, ${state.user.fullName}⁠);
+showToast(`Bienvenido, ${state.user.fullName}`);
 } catch (err) {
-showAuthError(⁠No se pudo completar el acceso (${err.code || err.message}). Verifica que Correo/Contraseña esté habilitado en Firebase.⁠);
+showAuthError(`No se pudo completar el acceso (${err.code || err.message}). Verifica que Correo/Contraseña esté habilitado en Firebase.`);
 }
 };
 async function initFirebaseIfEnabled() {
@@ -1155,6 +1158,18 @@ let unsubscribeSnapshot = null;
 function startFirestoreListener() {
 if (unsubscribeSnapshot || !state.docRef) return;
 unsubscribeSnapshot = onSnapshot(state.docRef, (snap) => {
+if (state.pendingLegacyMerge) {
+const remote = snap.exists() ? snap.data() : {};
+state.events = mergeById(remote.events, state.events);
+state.growth = mergeById(remote.growth, state.growth);
+state.meds = mergeById(remote.meds, state.meds);
+if (remote.babyProfile?.name) state.babyProfile = { ...remote.babyProfile, ...state.babyProfile };
+state.pendingLegacyMerge = false;
+saveState(true, { type: 'legacy_merge' });
+refreshAllUI();
+updateSyncBadge();
+return;
+}
 if (snap.exists()) {
 const remote = snap.data();
 const remoteUpdated = remote.updatedAt || 0;
@@ -1183,6 +1198,7 @@ updateSyncBadge();
 });
 }
 async function pushStateToCloud() {
+if (state.pendingLegacyMerge) return false;
 if (!state.cloudReady || !state.docRef || !navigator.onLine || !state.auth?.currentUser) return false;
 try {
 await setDoc(state.docRef, {
@@ -1237,6 +1253,41 @@ state.simulateMilestone = localStorage.getItem(STORAGE_KEYS.simMilestone) === 't
 } catch (e) {
 console.error('Error leyendo datos:', e);
 }
+importLegacyV3Data();
+}
+// Recupera los registros de la versión anterior (solo locales, claves *_v3).
+// No borra las claves viejas: quedan como respaldo en el teléfono.
+const LEGACY_IMPORT_FLAG = 'sproutly_legacy_v3_imported';
+function mergeById(a, b) {
+const map = new Map();
+[...(a || []), ...(b || [])].forEach(item => {
+if (item && item.id && !map.has(item.id)) map.set(item.id, item);
+});
+return [...map.values()];
+}
+function importLegacyV3Data() {
+try {
+if (localStorage.getItem(LEGACY_IMPORT_FLAG) === 'true') return;
+const read = k => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch { return []; } };
+const oldEvents = read('bitacora_ci_events_v3');
+const oldGrowth = read('bitacora_ci_growth_v3');
+const oldMeds = read('bitacora_ci_meds_v3');
+const total = oldEvents.length + oldGrowth.length + oldMeds.length;
+if (total === 0) return;
+state.events = mergeById(state.events, oldEvents);
+state.growth = mergeById(state.growth, oldGrowth);
+state.meds = mergeById(state.meds, oldMeds);
+state.pendingLegacyMerge = true;
+state.legacyImportedCount = total;
+state.updatedAt = Date.now();
+persistLocalOnly();
+state.queue.push({ type: 'legacy_import', count: total, queuedAt: new Date().toISOString() });
+localStorage.setItem(STORAGE_KEYS.queue, JSON.stringify(state.queue));
+localStorage.setItem(LEGACY_IMPORT_FLAG, 'true');
+setTimeout(() => showToast(`Recuperados ${total} registros anteriores`), 1200);
+} catch (e) {
+console.error('Error importando datos anteriores:', e);
+}
 }
 function initTheme() {
 if (localStorage.getItem(STORAGE_KEYS.dark) === 'true') {
@@ -1254,7 +1305,7 @@ const authScreen = document.getElementById('authScreen');
 const label = document.getElementById('activeUserLabel');
 if (state.user && state.user.email) {
 authScreen.classList.add('hidden');
-label.textContent = ⁠${state.user.fullName} · ${state.user.email}⁠;
+label.textContent = `${state.user.fullName} · ${state.user.email}`;
 } else {
 authScreen.classList.remove('hidden');
 label.textContent = 'Sin sesión iniciada';
@@ -1279,7 +1330,7 @@ localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(state.user));
 renderAuthOrMain();
 startFirestoreListener();
 refreshAllUI();
-showToast(⁠Conectado como ${state.user.fullName}⁠);
+showToast(`Conectado como ${state.user.fullName}`);
 } catch (popupErr) {
 if (popupErr.code === 'auth/popup-blocked' || popupErr.code === 'auth/cancelled-popup-request' || /iPhone|iPad|Android/i.test(navigator.userAgent)) {
 await signInWithRedirect(state.auth, provider);
@@ -1288,7 +1339,7 @@ return;
 throw popupErr;
 }
 } catch (err) {
-showAuthError(⁠No se pudo iniciar sesión con Google (${err.code || err.message}).⁠);
+showAuthError(`No se pudo iniciar sesión con Google (${err.code || err.message}).`);
 } finally {
 if (btn) btn.disabled = false;
 }
@@ -1305,10 +1356,10 @@ badge.classList.remove('hidden');
 const pending = state.queue.length;
 if (!navigator.onLine) {
 dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
-text.textContent = ⁠Sin conexión · ${pending}⁠;
+text.textContent = `Sin conexión · ${pending}`;
 } else if (state.cloudReady && state.auth?.currentUser) {
 dot.className = 'w-1.5 h-1.5 rounded-full bg-sprout-500';
-text.textContent = pending > 0 ? ⁠Subiendo (${pending})...⁠ : 'En vivo';
+text.textContent = pending > 0 ? `Subiendo (${pending})...` : 'En vivo';
 } else {
 dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
 text.textContent = 'Inicia sesión';
@@ -1327,7 +1378,7 @@ if (icon) setTimeout(() => icon.classList.remove('animate-spin'), 350);
 };
 window.switchTab = function (tabName) {
 document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-document.getElementById(⁠tab-${tabName}⁠).classList.remove('hidden');
+document.getElementById(`tab-${tabName}`).classList.remove('hidden');
 document.querySelectorAll('.tab-btn').forEach(btn => {
 if (btn.dataset.tab === tabName) {
 btn.classList.add('active-tab', 'bg-sprout-600', 'text-white', 'font-bold', 'soft-pill');
@@ -1352,7 +1403,7 @@ const start = new Date(Date.now() - minutesAgo * 60000);
 state.sleepStartIso = start.toISOString();
 localStorage.setItem(STORAGE_KEYS.sleepTimer, state.sleepStartIso);
 updateSleepTimerUI();
-showToast(minutesAgo > 0 ? ⁠Sueño iniciado hace ${minutesAgo} min⁠ : 'Cronómetro de sueño iniciado');
+showToast(minutesAgo > 0 ? `Sueño iniciado hace ${minutesAgo} min` : 'Cronómetro de sueño iniciado');
 };
 window.stopSleepTimer = function () {
 if (!state.sleepStartIso) return;
@@ -1373,7 +1424,7 @@ localStorage.removeItem(STORAGE_KEYS.sleepTimer);
 state.events.unshift(item);
 saveState(true, { type: 'sleep', id: item.id });
 updateSleepTimerUI();
-triggerUndo(⁠Sueño guardado (${formatDurationMins(mins)})⁠, () => {
+triggerUndo(`Sueño guardado (${formatDurationMins(mins)})`, () => {
 state.events = state.events.filter(x => x.id !== item.id);
 saveState(true, { type: 'undo_sleep', id: item.id });
 refreshAllUI();
@@ -1404,7 +1455,7 @@ const stopBtn = document.getElementById('sleepStopBtn');
 const badge = document.getElementById('sleepLiveBadge');
 if (!state.sleepStartIso) {
 disp.textContent = '00:00:00';
-sub.textContent = ⁠Sin siesta activa para ${getBabyName()}.⁠;
+sub.textContent = `Sin siesta activa para ${getBabyName()}.`;
 startBtn.classList.remove('hidden');
 b10.classList.remove('hidden');
 b20.classList.remove('hidden');
@@ -1416,8 +1467,8 @@ const elapsedSec = Math.max(0, Math.floor((Date.now() - new Date(state.sleepStar
 const hh = String(Math.floor(elapsedSec / 3600)).padStart(2, '0');
 const mm = String(Math.floor((elapsedSec % 3600) / 60)).padStart(2, '0');
 const ss = String(elapsedSec % 60).padStart(2, '0');
-disp.textContent = ⁠${hh}:${mm}:${ss}⁠;
-sub.textContent = ⁠Durmiendo desde las ${formatTimeOnly(new Date(state.sleepStartIso))}⁠;
+disp.textContent = `${hh}:${mm}:${ss}`;
+sub.textContent = `Durmiendo desde las ${formatTimeOnly(new Date(state.sleepStartIso))}`;
 startBtn.classList.add('hidden');
 b10.classList.add('hidden');
 b20.classList.add('hidden');
@@ -1442,7 +1493,7 @@ document.getElementById('medLastDose').value = toLocalInputValue(new Date());
 window.appendQuickNote = function (inputId, phrase) {
 const el = document.getElementById(inputId);
 if (!el.value.trim()) el.value = phrase;
-else if (!el.value.includes(phrase)) el.value = ⁠${el.value.trim()} · ${phrase}⁠;
+else if (!el.value.includes(phrase)) el.value = `${el.value.trim()} · ${phrase}`;
 };
 window.updateNextFeedPreview = function () {
 const dtVal = document.getElementById('feedDatetime').value;
@@ -1471,7 +1522,7 @@ caregiver: getCaregiverName()
 };
 state.events.unshift(item);
 saveState(true, { type: 'feed', id: item.id });
-triggerUndo(⁠Toma guardada (${item.ounces} oz · ${item.feedType})⁠, () => {
+triggerUndo(`Toma guardada (${item.ounces} oz · ${item.feedType})`, () => {
 state.events = state.events.filter(x => x.id !== item.id);
 saveState(true, { type: 'undo_feed', id: item.id });
 refreshAllUI();
@@ -1498,7 +1549,7 @@ if (ev.kind === 'feed') {
 feedBox.classList.remove('hidden');
 document.getElementById('editEventFeedType').value = ev.feedType || 'Leche Materna';
 if (continueMode) {
-document.getElementById('editModalTitle').textContent = ⁠Continuar toma de ${getBabyName()} (actual: ${ev.ounces} oz)⁠;
+document.getElementById('editModalTitle').textContent = `Continuar toma de ${getBabyName()} (actual: ${ev.ounces} oz)`;
 document.getElementById('editOuncesLabel').textContent = 'Onzas extra a sumar';
 document.getElementById('editEventOunces').value = '1.0';
 document.getElementById('editSubmitBtn').textContent = 'Sumar a esta toma';
@@ -1537,7 +1588,7 @@ const numVal = parseFloat(document.getElementById('editEventOunces').value) || 0
 ev.feedType = document.getElementById('editEventFeedType').value;
 if (continueMode) {
 ev.ounces = Number(((parseFloat(ev.ounces) || 0) + numVal).toFixed(1));
-ev.note = noteVal || ⁠${ev.note ? ev.note + ' · ' : ''}Continuó comiendo (+${numVal} oz)⁠;
+ev.note = noteVal || `${ev.note ? ev.note + ' · ' : ''}Continuó comiendo (+${numVal} oz)`;
 } else {
 ev.ounces = numVal;
 ev.timestamp = dtIso;
@@ -1556,7 +1607,7 @@ ev.caregiver = getCaregiverName();
 saveState(true, { type: 'edit_event', id: ev.id });
 closeEditEventModal();
 refreshAllUI();
-showToast(continueMode ? ⁠Toma actualizada a ${ev.ounces} oz⁠ : 'Registro actualizado');
+showToast(continueMode ? `Toma actualizada a ${ev.ounces} oz` : 'Registro actualizado');
 };
 function getLastFeed() {
 return state.events.filter(e => e.kind === 'feed').sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))[0] || null;
@@ -1567,7 +1618,7 @@ const text = document.getElementById('repeatLastText');
 const last = getLastFeed();
 if (!last) { banner.classList.add('hidden'); return; }
 banner.classList.remove('hidden');
-text.textContent = ⁠Última de ${getBabyName()}: ${last.ounces} oz · ${last.feedType} (${formatTimeOnly(new Date(last.timestamp))})⁠;
+text.textContent = `Última de ${getBabyName()}: ${last.ounces} oz · ${last.feedType} (${formatTimeOnly(new Date(last.timestamp))})`;
 }
 window.repeatLastFeedNow = function () {
 const last = getLastFeed();
@@ -1586,7 +1637,7 @@ caregiver: getCaregiverName()
 state.events.unshift(item);
 saveState(true, { type: 'feed', id: item.id });
 refreshAllUI();
-showToast(⁠Repetida toma de ${item.ounces} oz⁠);
+showToast(`Repetida toma de ${item.ounces} oz`);
 };
 window.preloadLastFeedForm = function () {
 const last = getLastFeed();
@@ -1608,7 +1659,7 @@ caregiver: getCaregiverName()
 };
 state.events.unshift(item);
 saveState(true, { type: 'diaper', id: item.id });
-triggerUndo(⁠Pañal: ${diaperType}⁠, () => {
+triggerUndo(`Pañal: ${diaperType}`, () => {
 state.events = state.events.filter(x => x.id !== item.id);
 saveState(true, { type: 'undo_diaper', id: item.id });
 refreshAllUI();
@@ -1639,13 +1690,13 @@ const ozToday = feedsToday.reduce((acc, f) => acc + (parseFloat(f.ounces) || 0),
 const oz24h = feeds24h.reduce((acc, f) => acc + (parseFloat(f.ounces) || 0), 0);
 document.getElementById('kpiOzToday').textContent = ozToday.toFixed(1);
 document.getElementById('kpiOz24h').textContent = oz24h.toFixed(1);
-document.getElementById('kpiFeedCount').textContent = ⁠${feedsToday.length} toma${feedsToday.length === 1 ? '' : 's'} hoy⁠;
+document.getElementById('kpiFeedCount').textContent = `${feedsToday.length} toma${feedsToday.length === 1 ? '' : 's'} hoy`;
 const sleepsToday = state.events.filter(e => e.kind === 'sleep' && new Date(e.timestamp).getTime() >= startOfToday);
 const sleepMinsToday = sleepsToday.reduce((s, x) => s + (parseInt(x.durationMinutes, 10) || 0), 0);
 document.getElementById('kpiSleepToday').textContent = formatDurationMins(sleepMinsToday);
 document.getElementById('kpiSleepStatus').textContent = state.sleepStartIso
-? ⁠Durmiendo desde ${formatTimeOnly(new Date(state.sleepStartIso))}⁠
-: ⁠${sleepsToday.length} siesta${sleepsToday.length === 1 ? '' : 's'} hoy⁠;
+? `Durmiendo desde ${formatTimeOnly(new Date(state.sleepStartIso))}`
+: `${sleepsToday.length} siesta${sleepsToday.length === 1 ? '' : 's'} hoy`;
 const soundBtn = document.getElementById('btnSoundNextFeed');
 const calBtn = document.getElementById('btnCalendarNextFeed');
 const nextBadge = document.getElementById('nextFeedBadge');
@@ -1661,11 +1712,11 @@ const minsToNext = Math.round((nextDate.getTime() - now.getTime()) / 60000);
 if (minsToNext < 0) {
 nextBadge.textContent = 'A la hora';
 nextBadge.className = 'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-peach-500 text-white';
-document.getElementById('kpiNextFeedStatus').textContent = ⁠Hace ${Math.abs(minsToNext)} min⁠;
+document.getElementById('kpiNextFeedStatus').textContent = `Hace ${Math.abs(minsToNext)} min`;
 } else {
 nextBadge.textContent = 'Aviso';
 nextBadge.className = 'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-sprout-200 dark:bg-sprout-700 text-sprout-800 dark:text-sprout-100';
-document.getElementById('kpiNextFeedStatus').textContent = ⁠En ${minsToNext} min (cada ${interval}h)⁠;
+document.getElementById('kpiNextFeedStatus').textContent = `En ${minsToNext} min (cada ${interval}h)`;
 }
 } else {
 document.getElementById('kpiNextFeedTime').textContent = '--:--';
@@ -1678,7 +1729,7 @@ const peeCount = diapersToday.filter(d => d.diaperType === 'Pipí').length;
 const poopCount = diapersToday.filter(d => d.diaperType === 'Popó').length;
 const bothCount = diapersToday.filter(d => d.diaperType === 'Ambos').length;
 document.getElementById('kpiDiapersToday').textContent = diapersToday.length;
-document.getElementById('kpiDiapersBreakdown').textContent = ⁠${peeCount} pipí · ${poopCount} popó · ${bothCount} ambos⁠;
+document.getElementById('kpiDiapersBreakdown').textContent = `${peeCount} pipí · ${poopCount} popó · ${bothCount} ambos`;
 }
 function renderInsightsTab() {
 const name = getBabyName();
@@ -1695,8 +1746,8 @@ const totalOz7d = feeds7d.reduce((acc, f) => acc + (parseFloat(f.ounces) || 0), 
 const activeDays = Math.max(1, Math.min(7, new Set(feeds7d.map(f => new Date(f.timestamp).toDateString())).size || 1));
 const avgDailyOz = totalOz7d / activeDays;
 const avgPerFeed = feeds7d.length ? (totalOz7d / feeds7d.length) : 0;
-document.getElementById('insAvgDailyOz').textContent = ⁠${avgDailyOz.toFixed(1)} oz/día⁠;
-document.getElementById('insAvgPerFeed').textContent = feeds7d.length ? ⁠Promedio por toma: ${avgPerFeed.toFixed(1)} oz⁠ : 'Sin tomas en 7d';
+document.getElementById('insAvgDailyOz').textContent = `${avgDailyOz.toFixed(1)} oz/día`;
+document.getElementById('insAvgPerFeed').textContent = feeds7d.length ? `Promedio por toma: ${avgPerFeed.toFixed(1)} oz` : 'Sin tomas en 7d';
 let avgIntervalStr = 'Intervalo real: --';
 if (allFeeds.length >= 2) {
 const sample = allFeeds.slice(0, 8);
@@ -1706,31 +1757,31 @@ const diffH = (new Date(sample[i].timestamp) - new Date(sample[i + 1].timestamp)
 if (diffH > 0.2 && diffH < 12) diffs.push(diffH);
 }
 if (diffs.length) {
-avgIntervalStr = ⁠Intervalo real: cada ${(diffs.reduce((a, b) => a + b, 0) / diffs.length).toFixed(1)}h⁠;
+avgIntervalStr = `Intervalo real: cada ${(diffs.reduce((a, b) => a + b, 0) / diffs.length).toFixed(1)}h`;
 }
 }
 document.getElementById('insRealInterval').textContent = avgIntervalStr;
 const milkCounts = { 'Leche Materna': 0, 'Fórmula': 0, 'Ambas': 0 };
 feeds7d.forEach(f => { milkCounts[f.feedType] = (milkCounts[f.feedType] || 0) + (parseFloat(f.ounces) || 0); });
 const dominantMilk = Object.entries(milkCounts).sort((a, b) => b[1] - a[1])[0];
-document.getElementById('insMilkDominant').textContent = (dominantMilk && dominantMilk[1] > 0) ? ⁠Predomina: ${dominantMilk[0]}⁠ : 'Sin datos';
-document.getElementById('insDiapers24h').textContent = ⁠${diapers24h.length} pañal${diapers24h.length === 1 ? '' : 'es'}⁠;
+document.getElementById('insMilkDominant').textContent = (dominantMilk && dominantMilk[1] > 0) ? `Predomina: ${dominantMilk[0]}` : 'Sin datos';
+document.getElementById('insDiapers24h').textContent = `${diapers24h.length} pañal${diapers24h.length === 1 ? '' : 'es'}`;
 const wet24h = diapers24h.filter(d => d.diaperType === 'Pipí' || d.diaperType === 'Ambos').length;
-document.getElementById('insDiaperStatus').textContent = diapers24h.length > 0 ? ⁠${wet24h} húmedos en 24h⁠ : 'Sin registros en 24h';
+document.getElementById('insDiaperStatus').textContent = diapers24h.length > 0 ? `${wet24h} húmedos en 24h` : 'Sin registros en 24h';
 const lastPoop = allDiapers.find(d => d.diaperType === 'Popó' || d.diaperType === 'Ambos');
 const lastPee = allDiapers.find(d => d.diaperType === 'Pipí' || d.diaperType === 'Ambos');
-document.getElementById('insLastPoop').textContent = lastPoop ? ⁠Último popó: ${formatTimeAgo(new Date(lastPoop.timestamp))}⁠ : 'Último popó: --';
-document.getElementById('insLastPee').textContent = lastPee ? ⁠Pipí: ${formatTimeAgo(new Date(lastPee.timestamp))}⁠ : 'Pipí: --';
+document.getElementById('insLastPoop').textContent = lastPoop ? `Último popó: ${formatTimeAgo(new Date(lastPoop.timestamp))}` : 'Último popó: --';
+document.getElementById('insLastPee').textContent = lastPee ? `Pipí: ${formatTimeAgo(new Date(lastPee.timestamp))}` : 'Pipí: --';
 const sortedGrowth = [...state.growth].sort((a, b) => new Date(a.date) - new Date(b.date));
 if (sortedGrowth.length > 0) {
 const latestG = sortedGrowth[sortedGrowth.length - 1];
-document.getElementById('insLatestWeightHeight').textContent = ⁠${latestG.weightKg.toFixed(2)} kg · ${latestG.heightCm.toFixed(1)} cm⁠;
-document.getElementById('insLastGrowthDate').textContent = ⁠Control: ${latestG.date}⁠;
+document.getElementById('insLatestWeightHeight').textContent = `${latestG.weightKg.toFixed(2)} kg · ${latestG.heightCm.toFixed(1)} cm`;
+document.getElementById('insLastGrowthDate').textContent = `Control: ${latestG.date}`;
 if (sortedGrowth.length >= 2) {
 const firstG = sortedGrowth[0];
 const days = Math.max(1, (new Date(latestG.date) - new Date(firstG.date)) / dayMs);
 const gPerDay = (((latestG.weightKg - firstG.weightKg) * 1000) / days).toFixed(1);
-document.getElementById('insGrowthVelocity').textContent = ⁠Ganancia: ${gPerDay >= 0 ? '+' : ''}${gPerDay} g/día⁠;
+document.getElementById('insGrowthVelocity').textContent = `Ganancia: ${gPerDay >= 0 ? '+' : ''}${gPerDay} g/día`;
 } else {
 document.getElementById('insGrowthVelocity').textContent = 'Primer control';
 }
@@ -1739,19 +1790,19 @@ document.getElementById('insLatestWeightHeight').textContent = '-- kg · -- cm';
 document.getElementById('insGrowthVelocity').textContent = 'Sin controles';
 document.getElementById('insLastGrowthDate').textContent = 'Último control: --';
 }
-document.getElementById('insActiveMedsCount').textContent = ⁠${state.meds.length} activo${state.meds.length === 1 ? '' : 's'}⁠;
+document.getElementById('insActiveMedsCount').textContent = `${state.meds.length} activo${state.meds.length === 1 ? '' : 's'}`;
 if (state.meds.length > 0) {
 const upcoming = state.meds.map(m => ({ ...m, next: new Date(new Date(m.lastDoseAt).getTime() + (m.frequencyHours || 8) * 3600 * 1000) })).sort((a, b) => a.next - b.next)[0];
-document.getElementById('insNextMedTitle').textContent = ⁠${upcoming.name} (${upcoming.dose})⁠;
+document.getElementById('insNextMedTitle').textContent = `${upcoming.name} (${upcoming.dose})`;
 const diffMin = Math.round((upcoming.next.getTime() - now) / 60000);
-document.getElementById('insNextMedTime').textContent = diffMin < 0 ? ⁠Vencida hace ${Math.abs(diffMin)} min⁠ : ⁠Próxima a las ${formatTimeOnly(upcoming.next)}⁠;
+document.getElementById('insNextMedTime').textContent = diffMin < 0 ? `Vencida hace ${Math.abs(diffMin)} min` : `Próxima a las ${formatTimeOnly(upcoming.next)}`;
 } else {
 document.getElementById('insNextMedTitle').textContent = 'Sin pendientes';
 document.getElementById('insNextMedTime').textContent = 'Sin tratamientos activos';
 }
 const oz24h = feeds24h.reduce((s, f) => s + (parseFloat(f.ounces) || 0), 0);
-document.getElementById('insightHeadline').textContent = ⁠${name} lleva ${oz24h.toFixed(1)} oz y ${diapers24h.length} pañales en 24h.⁠;
-document.getElementById('insightSubheadline').textContent = ⁠Promedio de ${avgDailyOz.toFixed(1)} oz/día (${avgPerFeed.toFixed(1)} oz por toma).⁠;
+document.getElementById('insightHeadline').textContent = `${name} lleva ${oz24h.toFixed(1)} oz y ${diapers24h.length} pañales en 24h.`;
+document.getElementById('insightSubheadline').textContent = `Promedio de ${avgDailyOz.toFixed(1)} oz/día (${avgPerFeed.toFixed(1)} oz por toma).`;
 const cgBox = document.getElementById('insCaregiverBreakdown');
 const recentEvents = state.events.filter(e => new Date(e.timestamp).getTime() >= last7d);
 const cgCounts = {};
@@ -1761,30 +1812,30 @@ if (cgEntries.length) {
 const totalEv = recentEvents.length;
 cgBox.innerHTML = cgEntries.map(([n, c]) => {
 const pct = Math.round((c / totalEv) * 100);
-return ⁠<div><div class="flex justify-between mb-0.5"><span class="font-bold">${escapeHtml(n)}</span><span class="text-sprout-600/80 dark:text-sprout-300/80">${c} (${pct}%)</span></div><div class="w-full h-1.5 rounded-full bg-sprout-100 dark:bg-sprout-800 overflow-hidden"><div class="h-full bg-sprout-600 dark:bg-sprout-400 rounded-full" style="width:${pct}%"></div></div></div>⁠;
+return `<div><div class="flex justify-between mb-0.5"><span class="font-bold">${escapeHtml(n)}</span><span class="text-sprout-600/80 dark:text-sprout-300/80">${c} (${pct}%)</span></div><div class="w-full h-1.5 rounded-full bg-sprout-100 dark:bg-sprout-800 overflow-hidden"><div class="h-full bg-sprout-600 dark:bg-sprout-400 rounded-full" style="width:${pct}%"></div></div></div>`;
 }).join('');
 } else {
-cgBox.innerHTML = ⁠<p class="text-sprout-600/70">Sin actividad en 7 días.</p>⁠;
+cgBox.innerHTML = `<p class="text-sprout-600/70">Sin actividad en 7 días.</p>`;
 }
 const recentList = document.getElementById('insRecentActivityList');
 const topRecent = [...state.events].sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp)).slice(0, 6);
 if (topRecent.length) {
 recentList.innerHTML = topRecent.map(ev => {
 const dt = new Date(ev.timestamp);
-const tag = ev.kind === 'feed' ? ⁠${ev.ounces} oz · ${ev.feedType}⁠ : ev.kind === 'sleep' ? ⁠Sueño · ${formatDurationMins(ev.durationMinutes || 0)}⁠ : ⁠Pañal · ${ev.diaperType}⁠;
+const tag = ev.kind === 'feed' ? `${ev.ounces} oz · ${ev.feedType}` : ev.kind === 'sleep' ? `Sueño · ${formatDurationMins(ev.durationMinutes || 0)}` : `Pañal · ${ev.diaperType}`;
 const badge = ev.kind === 'feed' ? 'OZ' : ev.kind === 'sleep' ? 'SL' : 'PÑ';
-return ⁠<div class="rounded-2xl bg-sprout-50/90 dark:bg-sprout-900/60 p-3 flex items-center gap-3"><div class="w-9 h-9 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center font-extrabold text-xs shrink-0">${badge}</div><div class="min-w-0"><p class="text-xs font-bold text-sprout-800 dark:text-white truncate">${tag}</p><p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 truncate">${formatDateTimeShort(dt)} · ${escapeHtml(ev.caregiver || 'Cuidador')}</p></div></div>⁠;
+return `<div class="rounded-2xl bg-sprout-50/90 dark:bg-sprout-900/60 p-3 flex items-center gap-3"><div class="w-9 h-9 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center font-extrabold text-xs shrink-0">${badge}</div><div class="min-w-0"><p class="text-xs font-bold text-sprout-800 dark:text-white truncate">${tag}</p><p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 truncate">${formatDateTimeShort(dt)} · ${escapeHtml(ev.caregiver || 'Cuidador')}</p></div></div>`;
 }).join('');
 } else {
-recentList.innerHTML = ⁠<p class="text-xs text-sprout-600/70">Aún no hay movimientos.</p>⁠;
+recentList.innerHTML = `<p class="text-xs text-sprout-600/70">Aún no hay movimientos.</p>`;
 }
 renderInsightsCharts(totalOz7d, milkCounts);
 }
 function renderInsightsCharts(totalOz7d, milkCounts) {
 const isDark = document.documentElement.classList.contains('dark');
-const textColor = isDark ? '#E8FBF2' : '#1C4535';
-const gridColor = isDark ? 'rgba(166, 240, 207, 0.12)' : 'rgba(56, 125, 98, 0.1)';
-document.getElementById('ins7dTotalBadge').textContent = ⁠${totalOz7d.toFixed(1)} oz total⁠;
+const textColor = isDark ? '#E9F6EE' : '#1B4332';
+const gridColor = isDark ? 'rgba(166, 240, 207, 0.12)' : 'rgba(45, 106, 79, 0.1)';
+document.getElementById('ins7dTotalBadge').textContent = `${totalOz7d.toFixed(1)} oz total`;
 const labels = [], values = [];
 for (let i = 6; i >= 0; i--) {
 const d = new Date();
@@ -1798,7 +1849,7 @@ if (volCanvas) {
 if (state.insightsVolumeChart) state.insightsVolumeChart.destroy();
 state.insightsVolumeChart = new Chart(volCanvas, {
 type: 'bar',
-data: { labels, datasets: [{ label: 'Onzas', data: values, backgroundColor: isDark ? '#6EE7B7' : '#387D62', borderRadius: 10 }] },
+data: { labels, datasets: [{ label: 'Onzas', data: values, backgroundColor: isDark ? '#74C69D' : '#2D6A4F', borderRadius: 10 }] },
 options: {
 responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
 scales: {
@@ -1817,7 +1868,7 @@ state.insightsMilkChart = new Chart(milkCanvas, {
 type: 'doughnut',
 data: {
 labels: ['Leche Materna', 'Fórmula', 'Ambas'],
-datasets: [{ data: hasAny ? mValues : [1, 0, 0], backgroundColor: hasAny ? ['#387D62', '#6EE7B7', '#F4A261'] : ['#CCF6E2', '#E8FBF2', '#F9FEFB'], borderWidth: 0 }]
+datasets: [{ data: hasAny ? mValues : [1, 0, 0], backgroundColor: hasAny ? ['#2D6A4F', '#74C69D', '#F4A261'] : ['#B7E4C7', '#E9F6EE', '#FAF9F5'], borderWidth: 0 }]
 },
 options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { position: 'right', labels: { color: textColor, font: { family: 'DM Sans', size: 11 }, boxWidth: 12 } } } }
 });
@@ -1848,22 +1899,22 @@ const filtered = state.events
 .filter(e => (kindFilter === 'ALL' || e.kind === kindFilter))
 .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 if (!filtered.length) {
-container.innerHTML = ⁠<div class="text-center py-10 text-xs text-sprout-600/70">No hay registros aún.</div>⁠;
+container.innerHTML = `<div class="text-center py-10 text-xs text-sprout-600/70">No hay registros aún.</div>`;
 return;
 }
 container.innerHTML = filtered.map(ev => {
 const dt = new Date(ev.timestamp);
-let badge = 'PÑ', title = ⁠Pañal · ${ev.diaperType}⁠, subtitle = 'Cambio de pañal';
+let badge = 'PÑ', title = `Pañal · ${ev.diaperType}`, subtitle = 'Cambio de pañal';
 if (ev.kind === 'feed') {
 badge = 'OZ';
-title = ⁠${ev.ounces} oz · ${ev.feedType}⁠;
-subtitle = ⁠Próxima: ${formatTimeOnly(new Date(dt.getTime() + (ev.intervalHours || 3) * 3600 * 1000))}${ev.note ? ' · ' + escapeHtml(ev.note) : ''}⁠;
+title = `${ev.ounces} oz · ${ev.feedType}`;
+subtitle = `Próxima: ${formatTimeOnly(new Date(dt.getTime() + (ev.intervalHours || 3) * 3600 * 1000))}${ev.note ? ' · ' + escapeHtml(ev.note) : ''}`;
 } else if (ev.kind === 'sleep') {
 badge = 'SL';
-title = ⁠Sueño · ${formatDurationMins(ev.durationMinutes || 0)}⁠;
+title = `Sueño · ${formatDurationMins(ev.durationMinutes || 0)}`;
 subtitle = ev.note ? escapeHtml(ev.note) : 'Descanso registrado';
 }
-return ⁠<div class="rounded-2xl bg-sprout-50/90 dark:bg-sprout-900/60 p-3.5 flex items-start justify-between gap-2"> <div class="flex items-start gap-3 min-w-0"> <div class="w-9 h-9 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center font-extrabold text-xs shrink-0">${badge}</div> <div class="min-w-0"> <div class="flex flex-wrap items-center gap-2"> <span class="text-sm font-bold text-sprout-800 dark:text-white">${title}</span> <span class="text-[11px] font-semibold text-sprout-600/80 dark:text-sprout-300/80">${formatDateTimeShort(dt)}</span> </div> <p class="text-xs text-sprout-700 dark:text-sprout-200 mt-0.5 truncate">${subtitle}</p> <p class="text-[11px] text-sprout-600/75 dark:text-sprout-300/75 mt-1">Por: ${escapeHtml(ev.caregiver || 'Cuidador')}</p> </div> </div> <div class="flex items-center gap-1 shrink-0"> ${ev.kind === 'feed' ?⁠<button type="button" onclick="openEditEventModal('${ev.id}', true)" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-sprout-200/80 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">+ Continuar</button>⁠: ''} <button type="button" onclick="openEditEventModal('${ev.id}', false)" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-white dark:bg-sprout-950 text-sprout-700 dark:text-sprout-200 cursor-pointer">Editar</button> <button type="button" onclick="deleteEvent('${ev.id}')" class="text-xs text-sprout-600/60 hover:text-rose-500 px-1.5 py-1 cursor-pointer">✕</button> </div> </div>⁠;
+return `<div class="rounded-2xl bg-sprout-50/90 dark:bg-sprout-900/60 p-3.5 flex items-start justify-between gap-2"> <div class="flex items-start gap-3 min-w-0"> <div class="w-9 h-9 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center font-extrabold text-xs shrink-0">${badge}</div> <div class="min-w-0"> <div class="flex flex-wrap items-center gap-2"> <span class="text-sm font-bold text-sprout-800 dark:text-white">${title}</span> <span class="text-[11px] font-semibold text-sprout-600/80 dark:text-sprout-300/80">${formatDateTimeShort(dt)}</span> </div> <p class="text-xs text-sprout-700 dark:text-sprout-200 mt-0.5 truncate">${subtitle}</p> <p class="text-[11px] text-sprout-600/75 dark:text-sprout-300/75 mt-1">Por: ${escapeHtml(ev.caregiver || 'Cuidador')}</p> </div> </div> <div class="flex items-center gap-1 shrink-0"> ${ev.kind === 'feed' ?`<button type="button" onclick="openEditEventModal('${ev.id}', true)" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-sprout-200/80 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">+ Continuar</button>`: ''} <button type="button" onclick="openEditEventModal('${ev.id}', false)" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-white dark:bg-sprout-950 text-sprout-700 dark:text-sprout-200 cursor-pointer">Editar</button> <button type="button" onclick="deleteEvent('${ev.id}')" class="text-xs text-sprout-600/60 hover:text-rose-500 px-1.5 py-1 cursor-pointer">✕</button> </div> </div>`;
 }).join('');
 };
 // AudioContext persistente y Notificaciones Automáticas
@@ -1907,7 +1958,7 @@ return;
 const perm = await Notification.requestPermission();
 updateAlertPermissionLabel(perm);
 if (perm === 'granted') {
-testAlertSoundAndNotify(⁠Alertas activadas para ${getBabyName()}⁠);
+testAlertSoundAndNotify(`Alertas activadas para ${getBabyName()}`);
 } else {
 showToast('Permiso denegado. Usa "+ Cal" para recibir alarma en tu calendario.');
 }
@@ -1942,19 +1993,19 @@ if (feeds.length > 0) {
 const lastFeed = feeds[0];
 const interval = parseFloat(lastFeed.intervalHours || 3);
 const dueMs = new Date(lastFeed.timestamp).getTime() + interval * 3600 * 1000;
-const alertKey = ⁠feed_${lastFeed.id}_${Math.round(dueMs / 60000)}⁠;
+const alertKey = `feed_${lastFeed.id}_${Math.round(dueMs / 60000)}`;
 if (now >= dueMs && now - dueMs < 15 * 60000 && !notifiedAlertIds.has(alertKey)) {
 markAlertNotified(alertKey);
-testAlertSoundAndNotify(⁠¡Hora de la toma de ${name}! (${lastFeed.ounces} oz · ${lastFeed.feedType})⁠);
+testAlertSoundAndNotify(`¡Hora de la toma de ${name}! (${lastFeed.ounces} oz · ${lastFeed.feedType})`);
 }
 }
 // 2. Revisar medicamentos
 state.meds.forEach(med => {
 const dueMs = new Date(med.lastDoseAt).getTime() + (med.frequencyHours || 8) * 3600 * 1000;
-const alertKey = ⁠med_${med.id}_${Math.round(dueMs / 60000)}⁠;
+const alertKey = `med_${med.id}_${Math.round(dueMs / 60000)}`;
 if (now >= dueMs && now - dueMs < 15 * 60000 && !notifiedAlertIds.has(alertKey)) {
 markAlertNotified(alertKey);
-testAlertSoundAndNotify(⁠¡Dosis de ${med.name} (${med.dose}) para ${name}!⁠);
+testAlertSoundAndNotify(`¡Dosis de ${med.name} (${med.dose}) para ${name}!`);
 }
 });
 }
@@ -1962,7 +2013,7 @@ testAlertSoundAndNotify(⁠¡Dosis de ${med.name} (${med.dose}) para ${name}!⁠
 function openCalendarEvent(title, startDate, durationMins = 15, description = '') {
 const endDate = new Date(startDate.getTime() + durationMins * 60000);
 const fmt = (d) => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-const gcalUrl = ⁠https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${fmt(startDate)}/${fmt(endDate)}&details=${encodeURIComponent(description)}⁠;
+const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${fmt(startDate)}/${fmt(endDate)}&details=${encodeURIComponent(description)}`;
 window.open(gcalUrl, '_blank', 'noopener,noreferrer');
 }
 function downloadIcsEvent(title, startDate, durationMins = 15, description = '') {
@@ -1973,16 +2024,16 @@ const ics = [
 'VERSION:2.0',
 'PRODID:-//Sproutly//Crianza//ES',
 'BEGIN:VEVENT',
-⁠UID:sproutly-${Date.now()}@bitacora⁠,
-⁠DTSTAMP:${fmt(new Date())}⁠,
-⁠DTSTART:${fmt(startDate)}⁠,
-⁠DTEND:${fmt(endDate)}⁠,
-⁠SUMMARY:${title}⁠,
-⁠DESCRIPTION:${description}⁠,
+`UID:sproutly-${Date.now()}@bitacora`,
+`DTSTAMP:${fmt(new Date())}`,
+`DTSTART:${fmt(startDate)}`,
+`DTEND:${fmt(endDate)}`,
+`SUMMARY:${title}`,
+`DESCRIPTION:${description}`,
 'BEGIN:VALARM',
 'TRIGGER:-PT0M',
 'ACTION:DISPLAY',
-⁠DESCRIPTION:${title}⁠,
+`DESCRIPTION:${title}`,
 'END:VALARM',
 'END:VEVENT',
 'END:VCALENDAR'
@@ -1991,7 +2042,7 @@ const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
 const url = URL.createObjectURL(blob);
 const a = document.createElement('a');
 a.href = url;
-a.download = ⁠alerta-sproutly-${startDate.getHours()}h${String(startDate.getMinutes()).padStart(2, '0')}.ics⁠;
+a.download = `alerta-sproutly-${startDate.getHours()}h${String(startDate.getMinutes()).padStart(2, '0')}.ics`;
 document.body.appendChild(a);
 a.click();
 a.remove();
@@ -2005,10 +2056,10 @@ const ounces = document.getElementById('feedOunces').value || '';
 if (!dtVal) return;
 const nextDate = new Date(new Date(dtVal).getTime() + interval * 3600 * 1000);
 openCalendarEvent(
-⁠Toma de ${getBabyName()}${ounces ? ' (' + ounces + ' oz)' : ''}⁠,
+`Toma de ${getBabyName()}${ounces ? ' (' + ounces + ' oz)' : ''}`,
 nextDate,
 15,
-⁠Recordatorio automático de Sproutly para ${getBabyName()}.⁠
+`Recordatorio automático de Sproutly para ${getBabyName()}.`
 );
 };
 window.downloadIcsForFormFeed = function () {
@@ -2018,10 +2069,10 @@ const ounces = document.getElementById('feedOunces').value || '';
 if (!dtVal) return;
 const nextDate = new Date(new Date(dtVal).getTime() + interval * 3600 * 1000);
 downloadIcsEvent(
-⁠Toma de ${getBabyName()}${ounces ? ' (' + ounces + ' oz)' : ''}⁠,
+`Toma de ${getBabyName()}${ounces ? ' (' + ounces + ' oz)' : ''}`,
 nextDate,
 15,
-⁠Recordatorio de Sproutly para ${getBabyName()}.⁠
+`Recordatorio de Sproutly para ${getBabyName()}.`
 );
 };
 window.scheduleNextFeedCalendar = function () {
@@ -2033,10 +2084,10 @@ return;
 const interval = parseFloat(last.intervalHours || 3);
 const nextDate = new Date(new Date(last.timestamp).getTime() + interval * 3600 * 1000);
 openCalendarEvent(
-⁠Toma de ${getBabyName()} (${last.ounces} oz · ${last.feedType})⁠,
+`Toma de ${getBabyName()} (${last.ounces} oz · ${last.feedType})`,
 nextDate,
 15,
-⁠Recordatorio de Sproutly para ${getBabyName()}.⁠
+`Recordatorio de Sproutly para ${getBabyName()}.`
 );
 };
 window.scheduleMedCalendar = function (medId) {
@@ -2044,10 +2095,10 @@ const med = state.meds.find(m => m.id === medId);
 if (!med) return;
 const nextDate = new Date(new Date(med.lastDoseAt).getTime() + (med.frequencyHours || 8) * 3600 * 1000);
 openCalendarEvent(
-⁠${med.name} (${med.dose}) — ${getBabyName()}⁠,
+`${med.name} (${med.dose}) — ${getBabyName()}`,
 nextDate,
 15,
-med.note || ⁠Dosis cada ${med.frequencyHours} horas en Sproutly.⁠
+med.note || `Dosis cada ${med.frequencyHours} horas en Sproutly.`
 );
 };
 window.handleAddGrowth = function (e) {
@@ -2076,8 +2127,8 @@ const days = Math.max(1, (new Date(last.date) - new Date(first.date)) / 86400000
 const wDiff = last.weightKg - first.weightKg;
 const gDay = ((wDiff * 1000) / days).toFixed(1);
 const hDiff = (last.heightCm - first.heightCm).toFixed(1);
-trendEl.textContent = ⁠Ganancia promedio: ${gDay >= 0 ? '+' : ''}${gDay} g/día⁠;
-deltaEl.textContent = ⁠En ${Math.round(days)} días: ${wDiff >= 0 ? '+' : ''}${wDiff.toFixed(2)} kg y ${hDiff >= 0 ? '+' : ''}${hDiff} cm.⁠;
+trendEl.textContent = `Ganancia promedio: ${gDay >= 0 ? '+' : ''}${gDay} g/día`;
+deltaEl.textContent = `En ${Math.round(days)} días: ${wDiff >= 0 ? '+' : ''}${wDiff.toFixed(2)} kg y ${hDiff >= 0 ? '+' : ''}${hDiff} cm.`;
 } else {
 trendEl.textContent = 'Agrega al menos 2 controles.';
 deltaEl.textContent = '';
@@ -2089,9 +2140,9 @@ let diffText = '—';
 if (prev) {
 const dW = (row.weightKg - prev.weightKg).toFixed(2);
 const dH = (row.heightCm - prev.heightCm).toFixed(1);
-diffText = ⁠${dW >= 0 ? '+' : ''}${dW} kg / ${dH >= 0 ? '+' : ''}${dH} cm⁠;
+diffText = `${dW >= 0 ? '+' : ''}${dW} kg / ${dH >= 0 ? '+' : ''}${dH} cm`;
 }
-return ⁠<tr><td class="py-2.5 pr-3 font-semibold">${row.date}</td><td class="py-2.5 px-3 font-bold">${row.weightKg.toFixed(2)} kg</td><td class="py-2.5 px-3">${row.heightCm.toFixed(1)} cm</td><td class="py-2.5 px-3 text-xs font-bold text-sprout-600 dark:text-sprout-300">${diffText}</td><td class="py-2.5 pl-3 text-xs text-sprout-600/80 dark:text-sprout-300/80">${escapeHtml(row.note || '—')}</td></tr>⁠;
+return `<tr><td class="py-2.5 pr-3 font-semibold">${row.date}</td><td class="py-2.5 px-3 font-bold">${row.weightKg.toFixed(2)} kg</td><td class="py-2.5 px-3">${row.heightCm.toFixed(1)} cm</td><td class="py-2.5 px-3 text-xs font-bold text-sprout-600 dark:text-sprout-300">${diffText}</td><td class="py-2.5 pl-3 text-xs text-sprout-600/80 dark:text-sprout-300/80">${escapeHtml(row.note || '—')}</td></tr>`;
 }).join('');
 renderGrowthChart();
 }
@@ -2100,15 +2151,15 @@ const canvas = document.getElementById('growthChart');
 if (!canvas) return;
 const sorted = [...state.growth].sort((a, b) => new Date(a.date) - new Date(b.date));
 const isDark = document.documentElement.classList.contains('dark');
-const textColor = isDark ? '#E8FBF2' : '#1C4535';
-const gridColor = isDark ? 'rgba(166, 240, 207, 0.12)' : 'rgba(56, 125, 98, 0.1)';
+const textColor = isDark ? '#E9F6EE' : '#1B4332';
+const gridColor = isDark ? 'rgba(166, 240, 207, 0.12)' : 'rgba(45, 106, 79, 0.1)';
 if (state.growthChart) state.growthChart.destroy();
 state.growthChart = new Chart(canvas, {
 type: 'line',
 data: {
 labels: sorted.map(s => s.date),
 datasets: [
-{ label: 'Peso (kg)', data: sorted.map(s => s.weightKg), borderColor: isDark ? '#6EE7B7' : '#387D62', backgroundColor: 'rgba(110, 231, 183, 0.18)', tension: 0.3, fill: true, yAxisID: 'y' },
+{ label: 'Peso (kg)', data: sorted.map(s => s.weightKg), borderColor: isDark ? '#74C69D' : '#2D6A4F', backgroundColor: 'rgba(110, 231, 183, 0.18)', tension: 0.3, fill: true, yAxisID: 'y' },
 { label: 'Talla (cm)', data: sorted.map(s => s.heightCm), borderColor: '#F4A261', borderDash: [5, 5], tension: 0.3, yAxisID: 'y1' }
 ]
 },
@@ -2151,7 +2202,7 @@ med.lastDoseAt = new Date().toISOString();
 med.caregiver = getCaregiverName();
 saveState(true, { type: 'med_dose', id: medId });
 refreshAllUI();
-showToast(⁠Dosis marcada: ${med.name}⁠);
+showToast(`Dosis marcada: ${med.name}`);
 };
 window.deleteMed = function (medId) {
 state.meds = state.meds.filter(m => m.id !== medId);
@@ -2162,7 +2213,7 @@ function renderMeds() {
 const container = document.getElementById('medsList');
 if (!container) return;
 if (!state.meds.length) {
-container.innerHTML = ⁠<div class="text-center py-8 text-xs text-sprout-600/70">No hay tratamientos registrados.</div>⁠;
+container.innerHTML = `<div class="text-center py-8 text-xs text-sprout-600/70">No hay tratamientos registrados.</div>`;
 return;
 }
 const now = Date.now();
@@ -2170,7 +2221,7 @@ container.innerHTML = state.meds.map(med => {
 const lastDate = new Date(med.lastDoseAt);
 const nextDate = new Date(lastDate.getTime() + (med.frequencyHours || 8) * 3600 * 1000);
 const isOverdue = nextDate.getTime() < now;
-return ⁠<div class="rounded-2xl ${isOverdue ? 'bg-peach-400/15' : 'bg-sprout-50/90 dark:bg-sprout-900/60'} p-4"> <div class="flex items-start justify-between gap-2"> <div> <div class="flex items-center gap-2 flex-wrap"> <h3 class="text-sm font-bold">${escapeHtml(med.name)}</h3> <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isOverdue ? 'bg-peach-500 text-white' : 'bg-sprout-200 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100'}">${isOverdue ? 'Toca ahora' : 'Próxima: ' + formatTimeOnly(nextDate)}</span> </div> <p class="text-xs text-sprout-700 dark:text-sprout-200 mt-1">Dosis: <strong>${escapeHtml(med.dose)}</strong> · Cada <strong>${med.frequencyHours}h</strong></p> </div> <button type="button" onclick="deleteMed('${med.id}')" class="text-xs text-sprout-600/60 hover:text-rose-500 px-2 py-1 cursor-pointer">✕</button> </div> <div class="mt-3 flex flex-wrap gap-2"> <button type="button" onclick="markMedTakenNow('${med.id}')" class="px-3 py-1.5 rounded-xl bg-sprout-600 hover:bg-sprout-700 text-white text-xs font-bold cursor-pointer">Dosis tomada ahora</button> <button type="button" onclick="scheduleMedCalendar('${med.id}')" class="px-3 py-1.5 rounded-xl bg-white dark:bg-sprout-950 text-sprout-800 dark:text-sprout-100 text-xs font-bold cursor-pointer">+ Calendar</button> <button type="button" onclick="testAlertSoundAndNotify('${escapeHtml(med.name)} (${escapeHtml(med.dose)}) para ${getBabyName()}')" class="px-3 py-1.5 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-xs font-bold cursor-pointer">Probar tono</button> </div> </div>⁠;
+return `<div class="rounded-2xl ${isOverdue ? 'bg-peach-400/15' : 'bg-sprout-50/90 dark:bg-sprout-900/60'} p-4"> <div class="flex items-start justify-between gap-2"> <div> <div class="flex items-center gap-2 flex-wrap"> <h3 class="text-sm font-bold">${escapeHtml(med.name)}</h3> <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isOverdue ? 'bg-peach-500 text-white' : 'bg-sprout-200 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100'}">${isOverdue ? 'Toca ahora' : 'Próxima: ' + formatTimeOnly(nextDate)}</span> </div> <p class="text-xs text-sprout-700 dark:text-sprout-200 mt-1">Dosis: <strong>${escapeHtml(med.dose)}</strong> · Cada <strong>${med.frequencyHours}h</strong></p> </div> <button type="button" onclick="deleteMed('${med.id}')" class="text-xs text-sprout-600/60 hover:text-rose-500 px-2 py-1 cursor-pointer">✕</button> </div> <div class="mt-3 flex flex-wrap gap-2"> <button type="button" onclick="markMedTakenNow('${med.id}')" class="px-3 py-1.5 rounded-xl bg-sprout-600 hover:bg-sprout-700 text-white text-xs font-bold cursor-pointer">Dosis tomada ahora</button> <button type="button" onclick="scheduleMedCalendar('${med.id}')" class="px-3 py-1.5 rounded-xl bg-white dark:bg-sprout-950 text-sprout-800 dark:text-sprout-100 text-xs font-bold cursor-pointer">+ Calendar</button> <button type="button" onclick="testAlertSoundAndNotify('${escapeHtml(med.name)} (${escapeHtml(med.dose)}) para ${getBabyName()}')" class="px-3 py-1.5 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-xs font-bold cursor-pointer">Probar tono</button> </div> </div>`;
 }).join('');
 }
 window.setReportRange = function (range) {
@@ -2200,11 +2251,11 @@ const totalOz = feeds.reduce((s, f) => s + (parseFloat(f.ounces) || 0), 0);
 const totalSleepMins = sleeps.reduce((s, x) => s + (parseInt(x.durationMinutes, 10) || 0), 0);
 const latestGrowth = [...state.growth].sort((a, b) => new Date(b.date) - new Date(a.date))[0];
 return [
-⁠SPROUTLY · ${name.toUpperCase()}⁠,
-⁠Tomas: ${feeds.length} (${totalOz.toFixed(1)} oz)⁠,
-⁠Sueño: ${sleeps.length} registros (${formatDurationMins(totalSleepMins)})⁠,
-⁠Pañales: ${diapers.length} (${diapers.filter(d => d.diaperType === 'Pipí').length} pipí, ${diapers.filter(d => d.diaperType === 'Popó').length} popó, ${diapers.filter(d => d.diaperType === 'Ambos').length} ambos)⁠,
-⁠Crecimiento: ${latestGrowth ? latestGrowth.weightKg.toFixed(2) + ' kg · ' + latestGrowth.heightCm.toFixed(1) + ' cm' : 'Sin registros'}⁠
+`SPROUTLY · ${name.toUpperCase()}`,
+`Tomas: ${feeds.length} (${totalOz.toFixed(1)} oz)`,
+`Sueño: ${sleeps.length} registros (${formatDurationMins(totalSleepMins)})`,
+`Pañales: ${diapers.length} (${diapers.filter(d => d.diaperType === 'Pipí').length} pipí, ${diapers.filter(d => d.diaperType === 'Popó').length} popó, ${diapers.filter(d => d.diaperType === 'Ambos').length} ambos)`,
+`Crecimiento: ${latestGrowth ? latestGrowth.weightKg.toFixed(2) + ' kg · ' + latestGrowth.heightCm.toFixed(1) + ' cm' : 'Sin registros'}`
 ].join('\n');
 }
 function renderReportPreview() {
@@ -2219,11 +2270,11 @@ const { jsPDF } = window.jspdf;
 const doc = new jsPDF();
 doc.setFont('helvetica', 'bold');
 doc.setFontSize(14);
-doc.text(⁠Sproutly - ${getBabyName()}⁠, 14, 20);
+doc.text(`Sproutly - ${getBabyName()}`, 14, 20);
 doc.setFont('helvetica', 'normal');
 doc.setFontSize(11);
 doc.text(doc.splitTextToSize(buildSummaryText(), 180), 14, 32);
-doc.save(⁠sproutly-${getBabyName().toLowerCase().replace(/\s+/g, '-')}.pdf⁠);
+doc.save(`sproutly-${getBabyName().toLowerCase().replace(/\s+/g, '-')}.pdf`);
 showToast('PDF descargado');
 };
 function triggerUndo(message, undoFn) {
@@ -2251,19 +2302,19 @@ function formatDurationMins(mins) {
 const m = Math.max(0, parseInt(mins, 10) || 0);
 const h = Math.floor(m / 60);
 const rem = m % 60;
-return h > 0 ? ⁠${h}h ${rem}m⁠ : ⁠${rem}m⁠;
+return h > 0 ? `${h}h ${rem}m` : `${rem}m`;
 }
 function formatTimeOnly(date) { return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
 function formatDateTimeShort(date) { return date.toLocaleString([], { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }); }
 function formatTimeAgo(date) {
 const mins = Math.max(0, Math.floor((Date.now() - date.getTime()) / 60000));
-if (mins < 60) return ⁠hace ${mins}m⁠;
+if (mins < 60) return `hace ${mins}m`;
 const h = Math.floor(mins / 60);
-if (h < 24) return ⁠hace ${h}h⁠;
-return ⁠hace ${Math.floor(h / 24)}d⁠;
+if (h < 24) return `hace ${h}h`;
+return `hace ${Math.floor(h / 24)}d`;
 }
 function escapeHtml(str) {
-return String(str).replace(/[&<>"']/g, s => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[s]));
+return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
 }
 function refreshAllUI() {
 applyBabyPersonalization();
