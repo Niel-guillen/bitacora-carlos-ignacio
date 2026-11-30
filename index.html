@@ -1095,6 +1095,25 @@ Descargar PDF
 <div id="notifList" class="space-y-2 mt-3"></div>
 </div>
 </div>
+<!-- Cambiar duración de tratamiento -->
+<div id="durSheet" class="hidden fixed inset-0 z-50">
+<div class="absolute inset-0 bg-sprout-950/50 backdrop-blur-[2px]" onclick="closeDurSheet()"></div>
+<div class="absolute inset-x-0 bottom-0 max-w-md mx-auto rounded-t-3xl bg-white dark:bg-sprout-900 px-5 pt-3 shadow-2xl" style="padding-bottom: max(1.25rem, env(safe-area-inset-bottom));">
+<div class="w-10 h-1.5 rounded-full bg-sprout-200 dark:bg-sprout-700 mx-auto mb-4"></div>
+<h3 class="font-display text-lg font-extrabold text-sprout-800 dark:text-white">Cambiar duración</h3>
+<p id="durSheetSub" class="text-xs text-sprout-600/80 dark:text-sprout-300/80 mt-0.5"></p>
+<div class="flex items-center justify-center gap-4 py-4">
+<button type="button" onclick="stepDur(-1)" class="w-14 h-14 rounded-2xl bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-white text-3xl font-bold cursor-pointer">−</button>
+<div class="text-center min-w-[7rem]"><span id="durValue" class="font-display text-6xl font-extrabold text-sprout-800 dark:text-white">7</span><span class="block text-xs font-bold text-sprout-600 dark:text-sprout-300 -mt-1">días en total</span></div>
+<button type="button" onclick="stepDur(1)" class="w-14 h-14 rounded-2xl bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-white text-3xl font-bold cursor-pointer">+</button>
+</div>
+<p id="durPreview" class="text-center text-sm font-bold text-sprout-700 dark:text-sprout-200"></p>
+<label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mt-4 mb-1">Motivo (opcional)</label>
+<input id="durReason" type="text" maxlength="120" placeholder="Ej. El pediatra lo extendió por tos persistente" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white" />
+<button type="button" onclick="saveDuration()" class="w-full mt-5 py-3.5 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-base font-extrabold cursor-pointer">Guardar duración</button>
+<button type="button" onclick="saveDuration(true)" id="durContinuousBtn" class="w-full mt-2 py-2 text-xs font-bold text-sprout-600 dark:text-sprout-300 cursor-pointer">Dejarlo continuo (sin fecha de fin)</button>
+</div>
+</div>
 <!-- Modal Edición / Continuar Toma -->
 <div id="editEventModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-sprout-950/60 backdrop-blur-sm">
 <div class="w-full max-w-md rounded-3xl soft-card p-6 space-y-4">
@@ -3993,6 +4012,48 @@ if (med.finishedAt) return true;
 return !!(med.endsAt && medNextDose(med).getTime() > new Date(med.endsAt).getTime() && Date.now() > new Date(med.endsAt).getTime() - 60000);
 }
 function activeMeds() { return (state.meds || []).filter(m => !isMedFinished(m)); }
+// Alargar o acortar un tratamiento según la respuesta del bebé
+let durEdit = null;
+function durStart(med) { return med.startedAt ? new Date(med.startedAt) : new Date(); }
+function renderDurSheet() {
+const med = state.meds.find(m => m.id === durEdit.id);
+document.getElementById('durValue').textContent = durEdit.days;
+const end = new Date(durStart(med).getTime() + durEdit.days * 86400000);
+const before = med.durationDays ? `Antes: ${med.durationDays} días (hasta el ${new Date(med.endsAt).toLocaleDateString([], { day: 'numeric', month: 'short' })})` : 'Antes: continuo';
+const diff = med.durationDays ? durEdit.days - med.durationDays : null;
+document.getElementById('durPreview').textContent = `Termina el ${end.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })}${diff ? ` · ${diff > 0 ? '+' : ''}${diff} día${Math.abs(diff) === 1 ? '' : 's'}` : ''}`;
+document.getElementById('durSheetSub').textContent = `${med.name} · ${before}${med.startedAt ? '' : ' · contará desde hoy'}`;
+document.getElementById('durContinuousBtn').classList.toggle('hidden', !med.durationDays);
+}
+window.openDurSheet = function (medId) {
+const med = state.meds.find(m => m.id === medId);
+if (!med) return;
+const elapsed = med.startedAt ? Math.max(1, Math.ceil((Date.now() - new Date(med.startedAt).getTime()) / 86400000)) : 1;
+durEdit = { id: medId, days: med.durationDays || 7, min: 1, elapsed };
+document.getElementById('durReason').value = '';
+renderDurSheet();
+document.getElementById('durSheet').classList.remove('hidden');
+};
+window.closeDurSheet = function () { document.getElementById('durSheet').classList.add('hidden'); };
+window.stepDur = function (d) { durEdit.days = Math.max(1, Math.min(365, durEdit.days + d)); renderDurSheet(); };
+window.saveDuration = function (continuous) {
+const med = state.meds.find(m => m.id === durEdit.id);
+if (!med) return;
+const from = med.durationDays || null;
+const to = continuous ? null : durEdit.days;
+if (to && med.startedAt && to < durEdit.elapsed && !confirm(`Con ${to} días el tratamiento ya habría terminado y pasará a Finalizados. ¿Continuar?`)) return;
+if (continuous) { med.durationDays = null; med.endsAt = null; }
+else {
+if (!med.startedAt) med.startedAt = new Date().toISOString();
+med.durationDays = to;
+med.endsAt = new Date(new Date(med.startedAt).getTime() + to * 86400000).toISOString();
+}
+med.durationChanges = [...(med.durationChanges || []), { from, to, reason: document.getElementById('durReason').value.trim(), by: getCaregiverName(), at: new Date().toISOString() }];
+saveState(true, { type: 'med_duration', id: med.id });
+closeDurSheet();
+refreshAllUI();
+showToast(continuous ? `${med.name}: ahora es continuo` : `${med.name}: ${to} días en total`);
+};
 window.finishMed = function (medId) {
 const med = state.meds.find(m => m.id === medId);
 if (!med || !confirm(`¿Marcar "${med.name}" como finalizado?`)) return;
@@ -4040,6 +4101,8 @@ const day = Math.min(med.durationDays, Math.max(1, Math.floor((now - new Date(me
 const pct = Math.round(day / med.durationDays * 100);
 progress = `<div class="mt-2.5"><div class="flex justify-between text-[11px] font-bold text-sprout-700 dark:text-sprout-200"><span>Día ${day} de ${med.durationDays}</span><span>Termina el ${dshort(med.endsAt)}</span></div><div class="mt-1 h-1.5 rounded-full bg-white dark:bg-sprout-950 overflow-hidden"><div class="h-full bg-sprout-600 rounded-full" style="width:${pct}%"></div></div></div>`;
 } else progress = '<p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1.5">Tratamiento continuo · finalízalo cuando el pediatra lo indique</p>';
+const lastChange = (med.durationChanges || []).slice(-1)[0];
+if (lastChange) progress += `<p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1">Duración cambiada: ${lastChange.from ? lastChange.from + ' → ' : ''}${lastChange.to ? lastChange.to + ' días' : 'continuo'}${lastChange.reason ? ' · ' + escapeHtml(lastChange.reason) : ''}${lastChange.by ? ' · ' + escapeHtml(String(lastChange.by).split(' ')[0]) : ''}</p>`;
 return `<div class="rounded-2xl ${isOverdue ? 'bg-peach-100 dark:bg-sprout-900' : 'bg-mint-200 dark:bg-sprout-900/60'} p-4">
 <div class="flex items-start justify-between gap-2"><div class="min-w-0">
 <div class="flex items-center gap-2 flex-wrap"><h3 class="text-sm font-bold text-sprout-800 dark:text-white">${escapeHtml(med.name)}</h3>
@@ -4051,6 +4114,7 @@ ${progress}
 <div class="mt-3 flex flex-wrap gap-2">
 <button type="button" onclick="markMedTakenNow('${med.id}')" class="px-3 py-1.5 rounded-xl bg-sprout-600 hover:bg-sprout-700 text-white text-xs font-bold cursor-pointer">Dosis tomada ahora</button>
 <button type="button" onclick="scheduleMedCalendar('${med.id}')" class="px-3 py-1.5 rounded-xl bg-white dark:bg-sprout-950 text-sprout-800 dark:text-sprout-100 text-xs font-bold cursor-pointer">+ Calendario</button>
+<button type="button" onclick="openDurSheet('${med.id}')" class="px-3 py-1.5 rounded-xl bg-white/70 dark:bg-sprout-950 text-sprout-800 dark:text-sprout-100 text-xs font-bold cursor-pointer">${med.durationDays ? 'Cambiar duración' : 'Poner duración'}</button>
 <button type="button" onclick="finishMed('${med.id}')" class="px-3 py-1.5 rounded-xl bg-white/70 dark:bg-sprout-950 text-sprout-800 dark:text-sprout-100 text-xs font-bold cursor-pointer">Finalizar</button>
 </div></div>`;
 }).join('') || '<div class="text-center py-4 text-xs text-sprout-600/70">No hay tratamientos activos.</div>';
@@ -4102,7 +4166,7 @@ const act = activeMeds();
 const fin = (state.meds || []).filter(m => isMedFinished(m) && new Date(m.finishedAt || m.endsAt || 0).getTime() >= cutoff);
 if (!act.length && !fin.length) return [];
 const lines = ['', 'TRATAMIENTOS'];
-act.forEach(m => lines.push(`• ${m.name}: ${m.dose} cada ${m.frequencyHours} h${m.durationDays ? ` (${m.durationDays} días, hasta el ${new Date(m.endsAt).toLocaleDateString()})` : ' (continuo)'}`));
+act.forEach(m => { lines.push(`• ${m.name}: ${m.dose} cada ${m.frequencyHours} h${m.durationDays ? ` (${m.durationDays} días, hasta el ${new Date(m.endsAt).toLocaleDateString()})` : ' (continuo)'}`); (m.durationChanges || []).forEach(c => lines.push(`  - Duración cambiada el ${new Date(c.at).toLocaleDateString()}: ${c.from ? c.from + ' → ' : ''}${c.to ? c.to + ' días' : 'continuo'}${c.reason ? ' (' + c.reason + ')' : ''}`)); });
 fin.forEach(m => lines.push(`• ${m.name}: finalizado el ${new Date(m.finishedAt || m.endsAt).toLocaleDateString()}`));
 return lines;
 }
@@ -4201,7 +4265,7 @@ updateAlertPermissionLabel();
 // GitHub Pages guarda la página en caché unos minutos y la app instalada puede
 // quedarse con una versión vieja. Se compara con version.json (sin caché) al abrir,
 // al volver a la app y cada 5 minutos; si hay versión nueva, se recarga sola.
-const APP_VERSION = '20261130180322';
+const APP_VERSION = '20261130180811';
 async function checkForUpdate() {
 try {
 const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
