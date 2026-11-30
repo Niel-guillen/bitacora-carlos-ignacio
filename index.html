@@ -1097,6 +1097,7 @@ dark: 'bitacora_ci_dark_v4',
 updatedAt: 'bitacora_ci_updated_v4' + NS,
 profile: 'sproutly_baby_profile_v1' + NS,
 sleepTimer: 'sproutly_sleep_timer_v1' + NS,
+sleepTimerMeta: 'sproutly_sleep_timer_meta_v1' + NS,
 simMilestone: 'sproutly_sim_milestone_v1' + NS,
 notifiedAlerts: 'sproutly_notified_alerts_v1' + NS,
 syncBase: 'sproutly_sync_base_v1' + NS,
@@ -1889,6 +1890,8 @@ out.babyProfile = (state.profileDirty || !remote.babyProfile)
 const famMap = new Map();
 [...(remote.babyProfile?.family || []), ...(state.babyProfile?.family || [])].forEach(m => { if (m && m.email) famMap.set(m.email.toLowerCase(), m); });
 out.babyProfile.family = [...famMap.values()];
+const rt = remote.sleepTimer || null, lt = state.sleepTimer || null;
+out.sleepTimer = (lt && (!rt || (lt.updatedAt || 0) > (rt.updatedAt || 0))) ? lt : rt;
 return out;
 }
 function sameCollections(a, b) {
@@ -1902,6 +1905,7 @@ localStorage.setItem(STORAGE_KEYS.deleted, JSON.stringify(state.deleted));
 state.babyProfile = m.babyProfile;
 localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(state.babyProfile));
 ensureSelfInFamily();
+if (m.sleepTimer && (!state.sleepTimer || (m.sleepTimer.updatedAt || 0) >= (state.sleepTimer.updatedAt || 0))) applyRemoteSleepTimer(m.sleepTimer);
 persistLocalOnly();
 applyBabyPersonalization();
 refreshAllUI();
@@ -1919,8 +1923,9 @@ const remoteView = { events: remote.events || [], growth: remote.growth || [], m
 const myEmail = (state.auth?.currentUser?.email || '').toLowerCase();
 const famEmails = (m.babyProfile?.family || []).map(f => (f.email || '').toLowerCase()).filter(Boolean);
 const remoteMembers = Array.isArray(remote.memberEmails) ? remote.memberEmails : [];
+const timerOutdated = (state.sleepTimer?.updatedAt || 0) > (remote.sleepTimer?.updatedAt || 0);
 const membersOutdated = snap.exists() && [myEmail, ...famEmails].some(e => e && !remoteMembers.includes(e));
-const needsPush = !snap.exists() ? (m.events.length + m.growth.length + m.meds.length + m.health.length > 0) : (!sameCollections(m, remoteView) || state.profileDirty || membersOutdated);
+const needsPush = !snap.exists() ? (m.events.length + m.growth.length + m.meds.length + m.health.length > 0) : (!sameCollections(m, remoteView) || state.profileDirty || membersOutdated || timerOutdated);
 if (needsPush) {
 pushStateToCloud();
 } else {
@@ -1958,6 +1963,7 @@ events: m.events,
 growth: m.growth,
 meds: m.meds,
 health: m.health,
+...(m.sleepTimer ? { sleepTimer: m.sleepTimer } : {}),
 ...(state.plusInterest ? { plusInterest: state.plusInterest } : {}),
 deleted: m.deleted,
 memberEmails: [...new Set([...(Array.isArray(remote.memberEmails) ? remote.memberEmails : []), ...(m.babyProfile.family || []).map(f => (f.email || '').toLowerCase()), (state.auth?.currentUser?.email || '').toLowerCase()].filter(Boolean))],
@@ -2016,6 +2022,14 @@ state.updatedAt = parseInt(localStorage.getItem(STORAGE_KEYS.updatedAt) || '0', 
 const savedProfile = JSON.parse(localStorage.getItem(STORAGE_KEYS.profile) || 'null');
 if (savedProfile) state.babyProfile = { ...state.babyProfile, ...savedProfile };
 state.sleepStartIso = localStorage.getItem(STORAGE_KEYS.sleepTimer) || null;
+try { state.sleepTimer = JSON.parse(localStorage.getItem(STORAGE_KEYS.sleepTimerMeta) || 'null'); } catch { state.sleepTimer = null; }
+if (!state.sleepTimer && state.sleepStartIso) {
+// Cronómetro que se inició antes de que existiera la sincronización: compartirlo ahora
+state.sleepTimer = { startIso: state.sleepStartIso, by: '', updatedAt: Date.now() };
+localStorage.setItem(STORAGE_KEYS.sleepTimerMeta, JSON.stringify(state.sleepTimer));
+state.queue.push({ type: 'sleep_timer_share', queuedAt: new Date().toISOString() });
+localStorage.setItem(STORAGE_KEYS.queue, JSON.stringify(state.queue));
+}
 state.simulateMilestone = false;
 localStorage.removeItem(STORAGE_KEYS.simMilestone);
 } catch (e) {
@@ -2297,7 +2311,8 @@ if (state.sleepStartIso) {
 const s = Math.floor((now - new Date(state.sleepStartIso).getTime()) / 1000);
 const hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60);
 st.textContent = `Durmiendo · ${hh ? hh + ' h ' : ''}${mm} min`;
-sa.textContent = 'Toca cuando despierte';
+const by = (state.sleepTimer?.by || '').split(' ')[0];
+sa.textContent = by ? `Lo inició ${by} · toca al despertar` : 'Toca cuando despierte';
 } else {
 const lastSleep = state.events.filter(e => e.kind === 'sleep').sort((a, b) => new Date(b.endTimestamp || b.timestamp) - new Date(a.endTimestamp || a.timestamp))[0];
 st.textContent = 'Despierto';
@@ -2307,10 +2322,24 @@ const ld = state.events.filter(e => e.kind === 'diaper').sort((a, b) => new Date
 document.getElementById('heroDiaperText').textContent = ld ? `${ld.diaperType} · ${agoText(now - new Date(ld.timestamp).getTime())}` : 'Sin registros';
 }
 // Cronómetro de Sueño
+// El cronómetro de sueño se comparte con toda la familia: gana el cambio más reciente
+function setSleepTimer(startIso) {
+state.sleepStartIso = startIso;
+state.sleepTimer = { startIso, by: getCaregiverName(), updatedAt: Date.now() };
+if (startIso) localStorage.setItem(STORAGE_KEYS.sleepTimer, startIso); else localStorage.removeItem(STORAGE_KEYS.sleepTimer);
+localStorage.setItem(STORAGE_KEYS.sleepTimerMeta, JSON.stringify(state.sleepTimer));
+}
+function applyRemoteSleepTimer(t) {
+if (!t) return;
+state.sleepTimer = t;
+state.sleepStartIso = t.startIso || null;
+if (t.startIso) localStorage.setItem(STORAGE_KEYS.sleepTimer, t.startIso); else localStorage.removeItem(STORAGE_KEYS.sleepTimer);
+localStorage.setItem(STORAGE_KEYS.sleepTimerMeta, JSON.stringify(t));
+}
 window.startSleepTimer = function (minutesAgo = 0) {
 const start = new Date(Date.now() - minutesAgo * 60000);
-state.sleepStartIso = start.toISOString();
-localStorage.setItem(STORAGE_KEYS.sleepTimer, state.sleepStartIso);
+setSleepTimer(start.toISOString());
+saveState(true, { type: 'sleep_timer_start' });
 updateSleepTimerUI();
 showToast(minutesAgo > 0 ? `Sueño iniciado hace ${minutesAgo} min` : 'Cronómetro de sueño iniciado');
 };
@@ -2328,8 +2357,7 @@ durationMinutes: mins,
 note: '',
 caregiver: getCaregiverName()
 };
-state.sleepStartIso = null;
-localStorage.removeItem(STORAGE_KEYS.sleepTimer);
+setSleepTimer(null);
 state.events.unshift(item);
 saveState(true, { type: 'sleep', id: item.id });
 updateSleepTimerUI();
