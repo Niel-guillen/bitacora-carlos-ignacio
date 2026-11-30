@@ -236,7 +236,7 @@ Ocultar
 </div>
 <div class="grid grid-cols-2 gap-2.5 mt-4">
 <button type="button" onclick="toggleSleepQuick()" class="rounded-2xl bg-sprout-600 dark:bg-sprout-950/60 p-3 text-left text-white cursor-pointer">
-<span class="block text-[11px] font-bold text-mint-400">🌙 Sueño</span>
+<span class="flex items-center gap-1 text-[11px] font-bold text-mint-400"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>Sueño</span>
 <span id="heroSleepText" class="block text-sm font-extrabold text-white mt-0.5">Despierto</span>
 <span id="heroSleepAction" class="block text-[11px] font-semibold text-white/75 mt-0.5">Toca si se durmió</span>
 </button>
@@ -332,49 +332,49 @@ Despertar y guardar
 </div>
 </div>
 <!-- 4 Tarjetas Resumen -->
-<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-<div class="soft-card rounded-3xl p-5 flex flex-col justify-between space-y-3">
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+<div class="rounded-3xl p-5 flex flex-col justify-between space-y-4 soft-pill bg-mint-300 dark:bg-mint-800">
 <div>
-<span class="text-[11px] font-bold uppercase tracking-wider text-sprout-600 dark:text-sprout-300">Nutrición · 7 Días</span>
-<p id="insAvgDailyOz" class="text-2xl font-extrabold text-sprout-800 dark:text-white mt-2">0.0 oz/día</p>
-<p id="insAvgPerFeed" class="text-xs text-sprout-700 dark:text-sprout-200 mt-1">Promedio por toma: -- oz</p>
+<div class="flex items-center gap-2.5"><span class="w-9 h-9 rounded-xl bg-white/70 text-mint-700 flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v3l-2 3v10a2 2 0 002 2h4a2 2 0 002-2V9l-2-3V3"/></svg></span><span class="text-[11px] font-extrabold uppercase tracking-wider text-mint-800 dark:text-mint-400">Nutrición · 7 Días</span></div>
+<p id="insAvgDailyOz" class="text-2xl font-extrabold text-mint-900 dark:text-white mt-3">0.0 oz/día</p>
+<p id="insAvgPerFeed" class="text-xs font-medium text-mint-800/80 dark:text-mint-300/80 mt-1">Promedio por toma: -- oz</p>
 </div>
-<div class="pt-2 flex items-center justify-between text-[11px] text-sprout-600/80 dark:text-sprout-300/80">
+<div class="flex items-center justify-between gap-2 text-[11px] text-mint-800/80 dark:text-mint-300/80">
 <span id="insRealInterval">Intervalo real: --</span>
-<span id="insMilkDominant" class="font-bold text-sprout-700 dark:text-sprout-200">--</span>
+<span id="insMilkDominant" class="font-bold px-2.5 py-1 rounded-full bg-white/60 dark:bg-sprout-950/40 text-mint-900 dark:text-white">--</span>
 </div>
 </div>
-<div class="soft-card rounded-3xl p-5 flex flex-col justify-between space-y-3">
+<div class="rounded-3xl p-5 flex flex-col justify-between space-y-4 soft-pill bg-sprout-600 dark:bg-sprout-700">
 <div>
-<span class="text-[11px] font-bold uppercase tracking-wider text-sprout-600 dark:text-sprout-300">Hidratación · 24h</span>
-<p id="insDiapers24h" class="text-2xl font-extrabold text-sprout-800 dark:text-white mt-2">0 pañales</p>
-<p id="insDiaperStatus" class="text-xs text-sprout-700 dark:text-sprout-200 mt-1">Calculando ritmo...</p>
+<div class="flex items-center gap-2.5"><span class="w-9 h-9 rounded-xl bg-white/15 text-mint-400 flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5c3.5 4.2 6 7.4 6 10.5a6 6 0 01-12 0c0-3.1 2.5-6.3 6-10.5z"/></svg></span><span class="text-[11px] font-extrabold uppercase tracking-wider text-mint-400">Hidratación · 24h</span></div>
+<p id="insDiapers24h" class="text-2xl font-extrabold text-white mt-3">0 pañales</p>
+<p id="insDiaperStatus" class="text-xs font-medium text-white/80 mt-1">Calculando ritmo...</p>
 </div>
-<div class="pt-2 flex items-center justify-between text-[11px] text-sprout-600/80 dark:text-sprout-300/80">
+<div class="flex items-center justify-between gap-2 text-[11px] text-white/80">
 <span id="insLastPoop">Último popó: --</span>
-<span id="insLastPee" class="font-bold text-sprout-700 dark:text-sprout-200">Pipí: --</span>
+<span id="insLastPee" class="font-bold px-2.5 py-1 rounded-full bg-white/15 text-white">Pipí: --</span>
 </div>
 </div>
-<div class="soft-card rounded-3xl p-5 flex flex-col justify-between space-y-3">
+<div class="rounded-3xl p-5 flex flex-col justify-between space-y-4 soft-pill bg-peach-100 dark:bg-sprout-800">
 <div>
-<span class="text-[11px] font-bold uppercase tracking-wider text-sprout-600 dark:text-sprout-300">Crecimiento Actual</span>
-<p id="insLatestWeightHeight" class="text-2xl font-extrabold text-sprout-800 dark:text-white mt-2">-- kg · -- cm</p>
-<p id="insGrowthVelocity" class="text-xs text-sprout-700 dark:text-sprout-200 mt-1">Ganancia: -- g/día</p>
+<div class="flex items-center gap-2.5"><span class="w-9 h-9 rounded-xl bg-white/80 text-peach-500 flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></span><span class="text-[11px] font-extrabold uppercase tracking-wider text-peach-500">Crecimiento Actual</span></div>
+<p id="insLatestWeightHeight" class="text-2xl font-extrabold text-sprout-800 dark:text-white mt-3">-- kg · -- cm</p>
+<p id="insGrowthVelocity" class="text-xs font-medium text-sprout-700/80 dark:text-sprout-300/80 mt-1">Ganancia: -- g/día</p>
 </div>
-<div class="pt-2 flex items-center justify-between text-[11px] text-sprout-600/80 dark:text-sprout-300/80">
+<div class="flex items-center justify-between gap-2 text-[11px] text-sprout-700/80 dark:text-sprout-300/80">
 <span id="insLastGrowthDate">Último control: --</span>
-<button type="button" onclick="switchTab('growth')" class="font-bold text-sprout-700 dark:text-sprout-200 hover:underline cursor-pointer">Ver curva →</button>
+<button type="button" onclick="switchTab('growth')" class="font-bold px-2.5 py-1 rounded-full bg-white/70 dark:bg-sprout-950/40 text-sprout-800 dark:text-white hover:underline cursor-pointer">Ver curva →</button>
 </div>
 </div>
-<div class="soft-card rounded-3xl p-5 flex flex-col justify-between space-y-3">
+<div class="rounded-3xl p-5 flex flex-col justify-between space-y-4 soft-pill bg-sprout-200 dark:bg-sprout-900">
 <div>
-<span class="text-[11px] font-bold uppercase tracking-wider text-sprout-600 dark:text-sprout-300">Alertas y Salud</span>
-<p id="insNextMedTitle" class="text-lg font-extrabold text-sprout-800 dark:text-white mt-2 truncate">Sin pendientes</p>
-<p id="insNextMedTime" class="text-xs text-sprout-700 dark:text-sprout-200 mt-1">Todo al día</p>
+<div class="flex items-center gap-2.5"><span class="w-9 h-9 rounded-xl bg-mint-600 text-white flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></span><span class="text-[11px] font-extrabold uppercase tracking-wider text-mint-700 dark:text-mint-400">Alertas y Salud</span></div>
+<p id="insNextMedTitle" class="text-lg font-extrabold text-sprout-800 dark:text-white mt-3 truncate">Sin pendientes</p>
+<p id="insNextMedTime" class="text-xs font-medium text-mint-800/80 dark:text-mint-300/80 mt-1">Todo al día</p>
 </div>
-<div class="pt-2 flex items-center justify-between text-[11px] text-sprout-600/80 dark:text-sprout-300/80">
+<div class="flex items-center justify-between gap-2 text-[11px] text-mint-800/80 dark:text-mint-300/80">
 <span id="insActiveMedsCount">0 activos</span>
-<button type="button" onclick="switchTab('meds')" class="font-bold text-sprout-700 dark:text-sprout-200 hover:underline cursor-pointer">Configurar →</button>
+<button type="button" onclick="switchTab('meds')" class="font-bold px-2.5 py-1 rounded-full bg-white/70 dark:bg-sprout-950/40 text-sprout-800 dark:text-white hover:underline cursor-pointer">Configurar →</button>
 </div>
 </div>
 </div>
@@ -383,25 +383,25 @@ Despertar y guardar
 <div class="lg:col-span-7 soft-card rounded-3xl p-5 sm:p-6">
 <div class="flex items-center justify-between mb-4">
 <div>
-<h3 class="text-base font-bold text-sprout-800 dark:text-white">Consumo Diario (Últimos 7 Días)</h3>
-<p class="text-xs text-sprout-600/80 dark:text-sprout-300/80">Volumen en onzas por día</p>
+<h3 class="flex items-center gap-2 text-base font-bold text-sprout-800 dark:text-white"><span class="w-8 h-8 rounded-xl bg-mint-300 text-mint-800 flex items-center justify-center shrink-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v3l-2 3v10a2 2 0 002 2h4a2 2 0 002-2V9l-2-3V3"/></svg></span>Consumo diario</h3>
+<p class="text-xs text-sprout-600/80 dark:text-sprout-300/80">Onzas por día · últimos 7 días</p>
 </div>
-<span id="ins7dTotalBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200">0.0 oz total</span>
+<span id="ins7dTotalBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-mint-300 dark:bg-mint-800 text-mint-900 dark:text-mint-200">0.0 oz total</span>
 </div>
 <div class="h-60">
 <canvas id="insightsVolumeChart"></canvas>
 </div>
 </div>
-<div class="lg:col-span-5 soft-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-5">
+<div class="lg:col-span-5 rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-5 soft-pill bg-mint-200 dark:bg-sprout-900">
 <div>
-<h3 class="text-base font-bold text-sprout-800 dark:text-white">Distribución por Tipo de Leche</h3>
+<h3 class="flex items-center gap-2 text-base font-bold text-sprout-800 dark:text-white"><span class="w-8 h-8 rounded-xl bg-white text-mint-700 flex items-center justify-center shrink-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg></span>Tipo de leche</h3>
 <p class="text-xs text-sprout-600/80 dark:text-sprout-300/80 mb-3">Últimos 7 días</p>
 <div class="h-40 flex items-center justify-center">
 <canvas id="insightsMilkChart"></canvas>
 </div>
 </div>
-<div class="pt-3">
-<p class="text-xs font-bold uppercase tracking-wider text-sprout-600/80 dark:text-sprout-300/80 mb-2">Actividad por Cuidador</p>
+<div class="rounded-2xl bg-white/80 dark:bg-sprout-950/50 p-3.5">
+<p class="text-xs font-bold uppercase tracking-wider text-mint-700 dark:text-mint-400 mb-2.5 flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Quién registró</p>
 <div id="insCaregiverBreakdown" class="space-y-1.5 text-xs"></div>
 </div>
 </div>
@@ -410,11 +410,10 @@ Despertar y guardar
 <div class="soft-card rounded-3xl p-5 sm:p-6">
 <div class="flex items-center justify-between mb-4">
 <div>
-<h3 id="recentActivityHeading" class="text-base font-bold text-sprout-800 dark:text-white">Últimos Movimientos de Carlos Ignacio</h3>
-<p class="text-xs text-sprout-600/80 dark:text-sprout-300/80">Toca "Tomas, Sueño y Pañales" para editar o continuar cualquier registro</p>
+<div class="flex items-center gap-2"><span class="w-8 h-8 rounded-xl bg-sprout-600 text-white flex items-center justify-center shrink-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span><h3 id="recentActivityHeading" class="text-base font-bold text-sprout-800 dark:text-white">Últimos movimientos</h3></div>
 </div>
-<button type="button" onclick="switchTab('feeding')" class="text-xs font-bold text-sprout-600 dark:text-sprout-300 hover:underline cursor-pointer">
-Ver historial →
+<button type="button" onclick="switchTab('feeding')" class="shrink-0 text-xs font-bold px-3 py-1.5 rounded-full bg-sprout-600 text-white cursor-pointer">
+Ver todo →
 </button>
 </div>
 <div id="insRecentActivityList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
@@ -628,7 +627,7 @@ Guardar Medición
 <div class="rounded-3xl p-5 space-y-3 soft-pill bg-gradient-to-br from-peach-100 to-mint-200 dark:from-sprout-800 dark:to-sprout-900">
 <div class="flex items-start justify-between gap-3">
 <div>
-<h2 class="text-base font-bold text-sprout-800 dark:text-white">🩺 Diario de salud</h2>
+<h2 class="flex items-center gap-2 text-base font-bold text-sprout-800 dark:text-white"><span class="w-8 h-8 rounded-xl bg-white/80 text-peach-500 flex items-center justify-center shrink-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3v6a4 4 0 008 0V3M10 13v3a5 5 0 0010 0v-2M20 12a2 2 0 100-4 2 2 0 000 4z"/></svg></span>Diario de salud</h2>
 <p class="text-xs text-sprout-600/80 dark:text-sprout-300/80">Síntomas, temperatura y notas. Van incluidos en el reporte para el pediatra.</p>
 </div>
 <button type="button" onclick="openHealthSheet()" class="shrink-0 px-3.5 py-2 rounded-xl bg-sprout-600 text-white text-xs font-bold cursor-pointer">+ Registrar</button>
@@ -639,7 +638,7 @@ Guardar Medición
 <!-- Panel de Notificaciones, Sonido y Calendario -->
 <div class="rounded-3xl p-5 sm:p-6 soft-pill bg-mint-200 dark:bg-sprout-900 flex flex-col md:flex-row md:items-center justify-between gap-4">
 <div class="space-y-1">
-<h2 class="text-base font-bold text-sprout-800 dark:text-white">🔔 Alertas, Sonido y Calendario del Teléfono</h2>
+<h2 class="flex items-center gap-2 text-base font-bold text-sprout-800 dark:text-white"><span class="w-8 h-8 rounded-xl bg-white/80 text-mint-700 flex items-center justify-center shrink-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg></span>Alertas, sonido y calendario</h2>
 <p id="alertPermStatus" class="text-xs text-sprout-700 dark:text-sprout-200">
 Activa las notificaciones, prueba el tono o agenda en el calendario para recibir alarma nativa en tu teléfono aunque cierres Safari/Chrome.
 </p>
@@ -1201,9 +1200,9 @@ return null;
 }
 function celebrationTipHtml(c) {
 return `<div class="rounded-2xl bg-white/80 dark:bg-sprout-950/60 p-3 mt-1">
-<p class="text-xs font-extrabold text-sprout-800 dark:text-white">💡 ${escapeHtml(c.tip.t)}</p>
+<p class="flex items-center gap-1.5 text-xs font-extrabold text-sprout-800 dark:text-white"><span class="text-peach-500"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></span>${escapeHtml(c.tip.t)}</p>
 <p class="text-xs text-sprout-700 dark:text-sprout-200 mt-0.5 leading-snug">${escapeHtml(c.tip.d)}</p>
-<a href="${WHO_LINKS.feeding}" target="_blank" rel="noopener" class="inline-block text-[11px] font-bold text-sprout-600 dark:text-sprout-300 underline mt-1">Leer más en la OMS ↗</a>
+<a href="${WHO_LINKS.feeding}" target="_blank" rel="noopener" class="inline-block text-[11px] font-bold text-sprout-600 dark:text-sprout-300 underline mt-1">Leer más en la OMS <svg class="inline w-3 h-3 ml-0.5 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg></a>
 <p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1">Consulta con tu pediatra antes de cambiar su alimentación o darle vitaminas.</p>
 </div>`;
 }
@@ -1254,7 +1253,7 @@ document.getElementById('kpiOzTitle').textContent = 'Tomas hoy';
 document.getElementById('kpiSleepTitle').textContent = 'Sueño hoy';
 document.getElementById('kpiDiaperTitle').textContent = 'Pañales hoy';
 document.getElementById('sleepWidgetLabel').textContent = `Sueño de ${name}`;
-document.getElementById('recentActivityHeading').textContent = `Últimos Movimientos de ${name}`;
+document.getElementById('recentActivityHeading').textContent = 'Últimos movimientos';
 const cel = todaysCelebration();
 if (cel) {
 const msg = 'Qué alegría acompañar cada día de su crecimiento.';
@@ -1569,7 +1568,7 @@ if (!chatFirstLoad && !chatOpen) {
 const fresh = state.messages.filter(m => !before.has(m.id) && m.authorEmail !== me);
 if (fresh.length) {
 const m = fresh[fresh.length - 1];
-showToast(`💬 ${(m.authorName || m.authorEmail || '').split(' ')[0]}: ${String(m.text || '').slice(0, 60)}`);
+showToast(`${(m.authorName || m.authorEmail || '').split(' ')[0]}: ${String(m.text || '').slice(0, 60)}`);
 }
 }
 chatFirstLoad = false;
@@ -1789,13 +1788,13 @@ if (!stage) { card.classList.add('hidden'); return; }
 card.classList.remove('hidden');
 const tips = whoExpanded ? stage.tips : stage.tips.slice(0, 3);
 card.safeHTML = `<div class="flex items-center justify-between gap-2">
-<span class="text-[11px] font-extrabold uppercase tracking-wider text-mint-700 dark:text-mint-400">🌱 Para esta etapa · ${escapeHtml(stage.label)}</span>
+<span class="text-[11px] font-extrabold uppercase tracking-wider text-mint-700 dark:text-mint-400 flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20v-8m0 0c0-4 3-7 8-7 0 5-3 7-8 7zm0 0C12 8.5 9.5 6 5 6c0 4 2.5 6 7 6z"/></svg>Para esta etapa · ${escapeHtml(stage.label)}</span>
 <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mint-600 text-white">OMS</span>
 </div>
 <div class="space-y-2 mt-3">${tips.map(x => `<div class="rounded-2xl p-3 bg-white dark:bg-sprout-950/60 border-l-4 ${x.alert ? 'border-rose-400' : 'border-mint-500'}">
 <p class="text-sm font-extrabold ${x.alert ? 'text-rose-700 dark:text-rose-300' : 'text-sprout-800 dark:text-white'}">${escapeHtml(x.t)}</p>
 <p class="text-xs leading-snug mt-0.5 ${x.alert ? 'text-rose-700 dark:text-rose-200' : 'text-sprout-700 dark:text-sprout-200'}">${escapeHtml(x.d)}</p>
-<a href="${WHO_LINKS[x.s]}" target="_blank" rel="noopener" class="inline-block text-[11px] font-bold text-sprout-600 dark:text-sprout-300 underline mt-1">Leer más en la OMS ↗</a>
+<a href="${WHO_LINKS[x.s]}" target="_blank" rel="noopener" class="inline-block text-[11px] font-bold text-sprout-600 dark:text-sprout-300 underline mt-1">Leer más en la OMS <svg class="inline w-3 h-3 ml-0.5 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg></a>
 </div>`).join('')}</div>
 ${stage.tips.length > 3 ? `<button type="button" onclick="toggleWhoTips()" class="w-full mt-2 py-2 rounded-xl text-xs font-bold text-white bg-mint-700 dark:bg-sprout-700 cursor-pointer">${whoExpanded ? 'Ver menos' : 'Ver más'}</button>` : ''}
 <p class="text-[11px] text-mint-800/80 dark:text-mint-300/80 mt-2">No reemplaza a tu pediatra: consúltale siempre ante cualquier duda.</p>`;
@@ -2761,7 +2760,8 @@ if (cgEntries.length) {
 const totalEv = recentEvents.length;
 cgBox.safeHTML = cgEntries.map(([n, c]) => {
 const pct = Math.round((c / totalEv) * 100);
-return `<div><div class="flex justify-between mb-0.5"><span class="font-bold">${escapeHtml(n)}</span><span class="text-sprout-600/80 dark:text-sprout-300/80">${c} (${pct}%)</span></div><div class="w-full h-1.5 rounded-full bg-sprout-100 dark:bg-sprout-800 overflow-hidden"><div class="h-full bg-sprout-600 dark:bg-sprout-400 rounded-full" style="width:${pct}%"></div></div></div>`;
+const colors = [['bg-sprout-600', 'bg-sprout-600'], ['bg-peach-400', 'bg-peach-400'], ['bg-mint-600', 'bg-mint-600'], ['bg-mint-800', 'bg-mint-800']][cgEntries.findIndex(e => e[0] === n) % 4];
+return `<div class="flex items-center gap-2.5"><span class="w-8 h-8 rounded-full ${colors[0]} text-white text-xs font-extrabold flex items-center justify-center shrink-0">${escapeHtml(n.charAt(0).toUpperCase())}</span><div class="flex-1 min-w-0"><div class="flex justify-between mb-1"><span class="font-bold truncate">${escapeHtml(n.split(' ')[0])}</span><span class="text-sprout-600/80 dark:text-sprout-300/80">${c} · ${pct}%</span></div><div class="w-full h-2 rounded-full bg-sprout-100 dark:bg-sprout-800 overflow-hidden"><div class="h-full ${colors[1]} rounded-full" style="width:${pct}%"></div></div></div></div>`;
 }).join('');
 } else {
 cgBox.safeHTML = `<p class="text-sprout-600/70">Sin actividad en 7 días.</p>`;
@@ -2772,8 +2772,10 @@ if (topRecent.length) {
 recentList.safeHTML = topRecent.map(ev => {
 const dt = new Date(ev.timestamp);
 const tag = ev.kind === 'feed' ? `${ev.ounces} oz · ${ev.feedType}` : ev.kind === 'sleep' ? `Sueño · ${formatDurationMins(ev.durationMinutes || 0)}` : `Pañal · ${ev.diaperType}`;
-const badge = ev.kind === 'feed' ? 'OZ' : ev.kind === 'sleep' ? 'SL' : 'PÑ';
-return `<div class="rounded-2xl bg-sprout-50/90 dark:bg-sprout-900/60 p-3 flex items-center gap-3"><div class="w-9 h-9 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center font-extrabold text-xs shrink-0">${badge}</div><div class="min-w-0"><p class="text-xs font-bold text-sprout-800 dark:text-white truncate">${tag}</p><p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 truncate">${formatDateTimeShort(dt)} · ${escapeHtml(ev.caregiver || 'Cuidador')}</p></div></div>`;
+const sty = ev.kind === 'feed' ? { row: 'bg-mint-200 dark:bg-mint-800/60', chip: 'bg-mint-500 text-mint-900', d: 'M9 3h6m-5 0v3l-2 3v10a2 2 0 002 2h4a2 2 0 002-2V9l-2-3V3' }
+: ev.kind === 'sleep' ? { row: 'bg-sprout-100 dark:bg-sprout-800/60', chip: 'bg-sprout-600 text-white', d: 'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z' }
+: { row: 'bg-peach-100 dark:bg-sprout-900/60', chip: 'bg-peach-400 text-white', d: 'M4 7h16l-1.5 6.5A5 5 0 0113.6 17h-3.2a5 5 0 01-4.9-3.5L4 7z' };
+return `<div class="rounded-2xl ${sty.row} p-3 flex items-center gap-3"><div class="w-10 h-10 rounded-xl ${sty.chip} flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${sty.d}"/></svg></div><div class="min-w-0"><p class="text-sm font-bold text-sprout-800 dark:text-white truncate">${tag}</p><p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 truncate">${formatDateTimeShort(dt)} · ${escapeHtml(ev.caregiver || 'Cuidador')}</p></div></div>`;
 }).join('');
 } else {
 recentList.safeHTML = `<p class="text-xs text-sprout-600/70">Aún no hay movimientos.</p>`;
