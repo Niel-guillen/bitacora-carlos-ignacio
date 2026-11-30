@@ -35,6 +35,11 @@ service cloud.firestore {
         allow update, delete: if false;
       }
 
+      // Tareas y listas (cualquiera de la familia puede crearlas y marcarlas)
+      match /tasks/{taskId} {
+        allow read, create, update, delete: if signedIn() && isMemberOf(bitacoraId);
+      }
+
       // Documentos (ficha) y su contenido en pedazos
       match /files/{fileId} {
         allow read, create, update, delete: if signedIn() && isMemberOf(bitacoraId);

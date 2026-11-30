@@ -186,8 +186,9 @@ Crear cuenta
 <span id="chatBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-peach-500 text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
 </button>
 <svg id="syncIcon" class="hidden" viewBox="0 0 24 24"></svg>
-<button type="button" onclick="toggleDarkMode()" title="Modo nocturno" class="w-9 h-9 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center cursor-pointer">
-<svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+<button type="button" onclick="openNotifications()" title="Notificaciones" class="relative w-9 h-9 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center cursor-pointer">
+<svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+<span id="notifBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-peach-500 text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
 </button>
 <button type="button" onclick="openProfileModal()" title="Perfil y familia" class="w-9 h-9 rounded-xl bg-sprout-600 text-white flex items-center justify-center cursor-pointer">
 <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
@@ -913,8 +914,17 @@ Descargar PDF
 <div class="text-center min-w-0"><p class="font-display font-extrabold text-sprout-800 dark:text-white leading-none">Chat de la familia</p><p id="chatSubtitle" class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1 truncate"></p></div>
 <span class="w-14"></span>
 </div>
+<div class="max-w-3xl w-full mx-auto px-4 pt-3">
+<div class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-mint-200 dark:bg-sprout-900">
+<button type="button" id="chatTabMsgs" onclick="setChatTab('msgs')" class="py-2 rounded-xl text-xs font-bold cursor-pointer">Mensajes</button>
+<button type="button" id="chatTabTasks" onclick="setChatTab('tasks')" class="py-2 rounded-xl text-xs font-bold cursor-pointer">Tareas y listas <span id="tasksOpenCount"></span></button>
+</div>
+</div>
 <div id="chatMessages" class="flex-1 overflow-y-auto max-w-3xl w-full mx-auto px-4 py-4 space-y-2"></div>
+<div id="chatTasks" class="hidden flex-1 overflow-y-auto max-w-3xl w-full mx-auto px-4 py-4 space-y-3"></div>
 <form onsubmit="sendChatMessage(event)" class="max-w-3xl w-full mx-auto px-3 pt-2 flex items-end gap-2" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));">
+<button type="button" onclick="openTaskSheet('task')" title="Nueva tarea" class="w-12 h-12 shrink-0 rounded-2xl bg-mint-300 dark:bg-mint-800 text-sprout-800 dark:text-white flex items-center justify-center cursor-pointer"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg></button>
+<button type="button" onclick="openTaskSheet('checklist')" title="Nueva lista" class="w-12 h-12 shrink-0 rounded-2xl bg-peach-100 dark:bg-sprout-800 text-peach-500 flex items-center justify-center cursor-pointer"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/></svg></button>
 <textarea id="chatInput" rows="1" maxlength="1000" placeholder="Escribe un mensaje…" class="flex-1 resize-none max-h-32 px-4 py-3 rounded-2xl bg-white dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white shadow-sm border-0 focus:ring-2 focus:ring-sprout-400"></textarea>
 <button type="submit" class="w-12 h-12 shrink-0 rounded-2xl bg-sprout-600 text-white flex items-center justify-center cursor-pointer" title="Enviar">
 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -1031,6 +1041,41 @@ Descargar PDF
 <button type="button" onclick="deleteCurrentDoc()" class="px-4 py-3 rounded-2xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 text-sm font-bold cursor-pointer">Borrar</button>
 </div>
 </div>
+<!-- Nueva tarea / lista -->
+<div id="taskSheet" class="hidden fixed inset-0 z-[60]">
+<div class="absolute inset-0 bg-sprout-950/50 backdrop-blur-[2px]" onclick="closeTaskSheet()"></div>
+<div class="absolute inset-x-0 bottom-0 max-w-md mx-auto rounded-t-3xl bg-white dark:bg-sprout-900 px-5 pt-3 shadow-2xl max-h-[92vh] overflow-y-auto" style="padding-bottom: max(1.25rem, env(safe-area-inset-bottom));">
+<div class="w-10 h-1.5 rounded-full bg-sprout-200 dark:bg-sprout-700 mx-auto mb-4"></div>
+<h3 id="taskSheetTitle" class="font-display text-lg font-extrabold text-sprout-800 dark:text-white">Nueva tarea</h3>
+<label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mt-4 mb-1" id="taskTitleLabel">¿Qué hay que hacer?</label>
+<textarea id="taskTitle" rows="2" maxlength="300" placeholder="Ej. Esterilizar los biberones" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white"></textarea>
+<div id="checklistBox" class="hidden">
+<label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mt-3 mb-1">Elementos</label>
+<div id="checklistItems" class="space-y-2"></div>
+<button type="button" onclick="addChecklistRow()" class="mt-2 text-xs font-bold text-sprout-600 dark:text-sprout-300 cursor-pointer">+ Agregar elemento</button>
+</div>
+<div class="grid grid-cols-2 gap-2 mt-3">
+<div><label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mb-1">Para</label>
+<select id="taskAssignee" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white"></select></div>
+<div><label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mb-1">Para cuándo (opcional)</label>
+<input id="taskDue" type="datetime-local" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white" /></div>
+</div>
+<button type="button" onclick="saveTask()" class="w-full mt-5 py-3.5 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-base font-extrabold cursor-pointer">Enviar al chat</button>
+<p id="taskError" class="hidden text-xs font-semibold text-rose-600 mt-2"></p>
+</div>
+</div>
+<!-- Notificaciones -->
+<div id="notifSheet" class="hidden fixed inset-0 z-[60]">
+<div class="absolute inset-0 bg-sprout-950/50 backdrop-blur-[2px]" onclick="closeNotifications()"></div>
+<div class="absolute inset-x-0 bottom-0 max-w-md mx-auto rounded-t-3xl bg-sprout-50 dark:bg-sprout-900 px-5 pt-3 shadow-2xl max-h-[85vh] overflow-y-auto" style="padding-bottom: max(1.25rem, env(safe-area-inset-bottom));">
+<div class="w-10 h-1.5 rounded-full bg-sprout-200 dark:bg-sprout-700 mx-auto mb-4"></div>
+<div class="flex items-center justify-between">
+<h3 class="font-display text-lg font-extrabold text-sprout-800 dark:text-white">Notificaciones</h3>
+<button type="button" onclick="markNotificationsRead()" class="text-xs font-bold text-sprout-600 dark:text-sprout-300 cursor-pointer">Marcar como leídas</button>
+</div>
+<div id="notifList" class="space-y-2 mt-3"></div>
+</div>
+</div>
 <!-- Modal Edición / Continuar Toma -->
 <div id="editEventModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-sprout-950/60 backdrop-blur-sm">
 <div class="w-full max-w-md rounded-3xl soft-card p-6 space-y-4">
@@ -1117,6 +1162,7 @@ Guardar Perfil
 <button type="button" onclick="openMilestoneModal(); closeProfileModal();" class="text-xs font-bold text-peach-500 hover:underline cursor-pointer">
 Simular / ver mesversario →
 </button>
+<button type="button" onclick="toggleDarkMode()" class="text-xs font-bold text-sprout-600 hover:underline cursor-pointer">Modo día/noche</button>
 <button type="button" onclick="syncPendingQueue(true)" class="text-xs font-bold text-sprout-600 hover:underline cursor-pointer">Sincronizar ahora</button>
 <button type="button" onclick="logoutCurrentUser()" class="text-xs font-bold text-rose-600 hover:underline cursor-pointer">
 Cerrar sesión
@@ -1211,7 +1257,8 @@ deleted: 'sproutly_deleted_v1' + NS,
 profileDirty: 'sproutly_profile_dirty_v1' + NS,
 health: 'sproutly_health_v1' + NS,
 folders: 'sproutly_folders_v1' + NS,
-chatRead: 'sproutly_chat_read_v1' + NS
+chatRead: 'sproutly_chat_read_v1' + NS,
+notifSeen: 'sproutly_notif_seen_v1' + NS
 };
 let authRegisterMode = false;
 let notifiedAlertIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEYS.notifiedAlerts) || '[]'));
@@ -1230,6 +1277,7 @@ health: [],
 messages: [],
 folders: [],
 files: [],
+tasks: [],
 myBitacoras: [],
 sleepStartIso: null,
 simulateMilestone: false,
@@ -1570,6 +1618,7 @@ hideBitacoraPicker();
 startFirestoreListener();
 startChatListener();
 startFilesListener();
+startTasksListener();
 }
 async function resolveBitacoraAndStart() {
 if (bitacoraResolved) return;
@@ -1677,13 +1726,14 @@ state.messages = (snap.docs || []).map(d => ({ id: d.id, ...d.data() })).sort((a
 const me = myEmailLower();
 if (!chatFirstLoad && !chatOpen) {
 const fresh = state.messages.filter(m => !before.has(m.id) && m.authorEmail !== me);
-if (fresh.length) {
+if (fresh.length && !['task', 'checklist'].includes(fresh[fresh.length - 1].kind)) {
 const m = fresh[fresh.length - 1];
 showToast(`${(m.authorName || m.authorEmail || '').split(' ')[0]}: ${String(m.text || '').slice(0, 60)}`);
 }
 }
 chatFirstLoad = false;
 renderChat();
+renderNotifications();
 }, (e) => { console.warn('Chat:', e?.code || e); unsubscribeChat = null; });
 }
 function renderChat() {
@@ -1706,6 +1756,10 @@ const d = new Date(m.createdAt || Date.now());
 const day = d.toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'short' });
 const sep = day !== lastDay ? `<p class="text-center text-[11px] font-bold text-sprout-600/70 dark:text-sprout-300/70 pt-2 capitalize">${escapeHtml(day)}</p>` : '';
 lastDay = day;
+if (m.kind === 'task' || m.kind === 'checklist') {
+const t = (state.tasks || []).find(x => x.id === m.taskId);
+return `${sep}<div class="flex ${mine ? 'justify-end' : 'justify-start'}"><div class="w-[85%]">${t ? taskCardHtml(t) : `<div class="rounded-2xl bg-white dark:bg-sprout-800 p-3 text-xs text-sprout-600">${escapeHtml(m.text || '')}</div>`}<p class="text-[10px] text-sprout-600/70 dark:text-sprout-300/70 mt-0.5 ${mine ? 'text-right' : ''}">${mine ? '' : escapeHtml((m.authorName || '').split(' ')[0]) + ' · '}${formatTimeOnly(d)}</p></div></div>`;
+}
 return `${sep}<div class="flex ${mine ? 'justify-end' : 'justify-start'}"><div class="max-w-[80%] rounded-2xl px-3.5 py-2 ${mine ? 'bg-sprout-600 text-white rounded-br-md' : 'bg-white dark:bg-sprout-800 text-sprout-800 dark:text-white rounded-bl-md shadow-sm'}">
 ${mine ? '' : `<p class="text-[11px] font-extrabold ${'text-peach-500'}">${escapeHtml((m.authorName || m.authorEmail || '').split(' ')[0])}</p>`}
 <p class="text-sm whitespace-pre-wrap break-words">${escapeHtml(m.text || '')}</p>
@@ -1716,6 +1770,7 @@ if (nearBottom || box.__first !== false) { box.scrollTop = box.scrollHeight; box
 }
 window.openChat = function () {
 chatOpen = true;
+setTimeout(() => setChatTab(chatTab), 0);
 document.getElementById('chatSubtitle').textContent = getBabyName();
 document.getElementById('chatSheet').classList.remove('hidden');
 const box = document.getElementById('chatMessages'); box.__first = true;
@@ -2197,6 +2252,220 @@ closeDocViewer();
 showToast('Documento borrado');
 } catch (e) { console.error(e); showToast('No se pudo borrar'); }
 };
+// ====================== TAREAS Y LISTAS ======================
+// Se guardan en bitacoras/{id}/tasks (cualquiera de la familia puede marcarlas) y
+// se anuncian en el chat con un mensaje que apunta a la tarea.
+let unsubscribeTasks = null;
+let chatTab = 'msgs';
+let taskSheetType = 'task';
+const CHECK_SVG = '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+function startTasksListener() {
+if (unsubscribeTasks || !state.db) return;
+const q = query(collection(state.db, 'bitacoras', ACTIVE_BITACORA_ID, 'tasks'), orderBy('createdAt', 'desc'), limit(200));
+unsubscribeTasks = onSnapshot(q, (snap) => {
+const before = new Map((state.tasks || []).map(t => [t.id, t]));
+state.tasks = (snap.docs || []).map(d => ({ id: d.id, ...d.data() }));
+const me = myEmailLower();
+if (state.tasksLoaded) {
+state.tasks.forEach(t => {
+if (!before.has(t.id) && t.createdBy !== me && (!t.assigneeEmail || t.assigneeEmail === me)) showToast(`${t.type === 'checklist' ? 'Nueva lista' : 'Nueva tarea'}: ${String(t.title).slice(0, 50)}`);
+});
+}
+state.tasksLoaded = true;
+renderTasks(); renderChat(); renderNotifications();
+}, (e) => { console.warn('Tareas:', e?.code || e); unsubscribeTasks = null; });
+}
+window.setChatTab = function (t) {
+chatTab = t;
+document.getElementById('chatMessages').classList.toggle('hidden', t !== 'msgs');
+document.getElementById('chatTasks').classList.toggle('hidden', t !== 'tasks');
+['Msgs', 'Tasks'].forEach(k => {
+const on = (k === 'Msgs') === (t === 'msgs');
+document.getElementById('chatTab' + k).className = 'py-2 rounded-xl text-xs font-bold cursor-pointer ' + (on ? 'bg-white dark:bg-sprout-700 text-sprout-800 dark:text-white shadow-sm' : 'text-sprout-700 dark:text-sprout-300');
+});
+if (t === 'tasks') renderTasks(); else renderChat();
+};
+function personLabel(email) {
+if (!email) return 'Cualquiera';
+const m = getFamily().find(f => f.email.toLowerCase() === email);
+const n = (m?.name || email).split(' ')[0];
+return email === myEmailLower() ? `${n} (tú)` : n;
+}
+function taskCardHtml(t, compact) {
+const me = myEmailLower();
+const dueTxt = t.dueAt ? `${new Date(t.dueAt).toLocaleDateString([], { day: 'numeric', month: 'short' })}, ${formatTimeOnly(new Date(t.dueAt))}` : '';
+const late = t.dueAt && !t.done && t.dueAt < Date.now();
+const head = `<div class="flex items-center justify-between gap-2"><span class="text-[11px] font-extrabold uppercase tracking-wider ${t.type === 'checklist' ? 'text-peach-500' : 'text-mint-700 dark:text-mint-400'}">${t.type === 'checklist' ? 'Lista' : 'Tarea'} · para ${escapeHtml(personLabel(t.assigneeEmail))}</span>${dueTxt ? `<span class="text-[11px] font-bold ${late ? 'text-rose-600' : 'text-sprout-600/80 dark:text-sprout-300/80'}">${escapeHtml(dueTxt)}</span>` : ''}</div>`;
+if (t.type === 'checklist') {
+const items = t.items || [];
+const doneN = items.filter(i => i.done).length;
+return `<div class="rounded-2xl bg-white dark:bg-sprout-800 p-3.5 shadow-sm ${compact ? '' : 'border-l-4 border-peach-400'}">
+${head}<p class="text-sm font-extrabold text-sprout-800 dark:text-white mt-1">${escapeHtml(t.title)}</p>
+<div class="space-y-1.5 mt-2">${items.map(i => `<button type="button" onclick="toggleChecklistItem('${t.id}','${i.id}')" class="w-full flex items-center gap-2.5 text-left cursor-pointer">
+<span class="w-5 h-5 rounded-md shrink-0 flex items-center justify-center ${i.done ? 'bg-sprout-600 text-white' : 'border-2 border-sprout-300 dark:border-sprout-600'}">${i.done ? CHECK_SVG : ''}</span>
+<span class="text-sm ${i.done ? 'line-through text-sprout-600/60 dark:text-sprout-300/60' : 'text-sprout-800 dark:text-white'}">${escapeHtml(i.text)}</span>
+${i.done && i.doneBy ? `<span class="ml-auto text-[10px] text-sprout-600/70 dark:text-sprout-300/70">${escapeHtml(personLabel(i.doneBy))}</span>` : ''}</button>`).join('')}</div>
+<div class="mt-2.5 h-1.5 rounded-full bg-sprout-100 dark:bg-sprout-900 overflow-hidden"><div class="h-full bg-peach-400 rounded-full" style="width:${items.length ? Math.round(doneN / items.length * 100) : 0}%"></div></div>
+<p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1">${doneN} de ${items.length} listos · creada por ${escapeHtml(personLabel(t.createdBy))}</p>
+</div>`;
+}
+return `<div class="rounded-2xl bg-white dark:bg-sprout-800 p-3.5 shadow-sm ${compact ? '' : 'border-l-4 border-mint-500'}">
+${head}
+<button type="button" onclick="toggleTaskDone('${t.id}')" class="w-full flex items-start gap-2.5 text-left mt-1.5 cursor-pointer">
+<span class="w-6 h-6 rounded-lg shrink-0 mt-0.5 flex items-center justify-center ${t.done ? 'bg-sprout-600 text-white' : 'border-2 border-sprout-300 dark:border-sprout-600'}">${t.done ? CHECK_SVG : ''}</span>
+<span class="text-sm font-bold ${t.done ? 'line-through text-sprout-600/60 dark:text-sprout-300/60' : 'text-sprout-800 dark:text-white'}">${escapeHtml(t.title)}</span></button>
+<p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1.5">${t.done ? `Hecha por ${escapeHtml(personLabel(t.doneBy))}` : `Creada por ${escapeHtml(personLabel(t.createdBy))}`}${t.assigneeEmail === me && !t.done ? ' · <b class="text-peach-500">te toca a ti</b>' : ''}</p>
+</div>`;
+}
+function renderTasks() {
+const box = document.getElementById('chatTasks');
+if (!box) return;
+const me = myEmailLower();
+const open = (state.tasks || []).filter(t => t.type === 'checklist' ? (t.items || []).some(i => !i.done) : !t.done);
+const done = (state.tasks || []).filter(t => !open.includes(t));
+const mine = open.filter(t => t.assigneeEmail === me || !t.assigneeEmail);
+const others = open.filter(t => !mine.includes(t));
+const cnt = document.getElementById('tasksOpenCount');
+if (cnt) cnt.textContent = open.length ? `(${open.length})` : '';
+if (box.classList.contains('hidden')) return;
+const sec = (title, list) => list.length ? `<p class="text-[11px] font-extrabold uppercase tracking-wider text-sprout-600 dark:text-sprout-300 pt-1">${title}</p>${list.map(t => taskCardHtml(t)).join('')}` : '';
+box.innerHTML = (open.length || done.length) ? sec('Para ti', mine) + sec('Para otros', others) + (done.length ? `<details class="pt-1"><summary class="text-[11px] font-extrabold uppercase tracking-wider text-sprout-600/70 dark:text-sprout-300/70 cursor-pointer">Hechas (${done.length})</summary><div class="space-y-2 mt-2">${done.slice(0, 30).map(t => taskCardHtml(t, true)).join('')}</div></details>` : '')
+: `<div class="text-center py-10"><p class="font-display text-lg font-extrabold text-sprout-800 dark:text-white">Sin tareas</p><p class="text-sm text-sprout-600/80 dark:text-sprout-300/80 mt-1">Usa los botones de abajo para crear una tarea o una lista.</p></div>`;
+}
+window.openTaskSheet = function (type) {
+taskSheetType = type;
+document.getElementById('taskSheetTitle').textContent = type === 'checklist' ? 'Nueva lista' : 'Nueva tarea';
+document.getElementById('taskTitleLabel').textContent = type === 'checklist' ? 'Nombre de la lista' : '¿Qué hay que hacer?';
+document.getElementById('taskTitle').placeholder = type === 'checklist' ? 'Ej. Compras para el bebé' : 'Ej. Esterilizar los biberones';
+document.getElementById('taskTitle').value = '';
+document.getElementById('taskDue').value = '';
+document.getElementById('taskError').classList.add('hidden');
+document.getElementById('checklistBox').classList.toggle('hidden', type !== 'checklist');
+document.getElementById('checklistItems').innerHTML = '';
+if (type === 'checklist') { addChecklistRow(); addChecklistRow(); addChecklistRow(); }
+const me = myEmailLower();
+const others = getFamily().filter(f => f.email.toLowerCase() !== me);
+document.getElementById('taskAssignee').innerHTML = `<option value="">Cualquiera</option>` + getFamily().map(f => `<option value="${escapeHtml(f.email.toLowerCase())}" ${others[0] && f.email.toLowerCase() === others[0].email.toLowerCase() ? 'selected' : ''}>${escapeHtml(personLabel(f.email.toLowerCase()))}</option>`).join('');
+document.getElementById('taskSheet').classList.remove('hidden');
+setTimeout(() => document.getElementById('taskTitle').focus(), 50);
+};
+window.closeTaskSheet = function () { document.getElementById('taskSheet').classList.add('hidden'); };
+window.addChecklistRow = function () {
+const box = document.getElementById('checklistItems');
+const row = document.createElement('div');
+row.className = 'flex items-center gap-2';
+row.innerHTML = '<span class="w-5 h-5 rounded-md border-2 border-sprout-300 shrink-0"></span><input type="text" maxlength="120" placeholder="Escribe un elemento" class="cl-item flex-1 min-w-0 px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white" />';
+box.appendChild(row);
+const input = row.querySelector('input');
+input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addChecklistRow(); } });
+if (box.children.length > 3) input.focus();
+};
+window.saveTask = async function () {
+const err = document.getElementById('taskError');
+const title = document.getElementById('taskTitle').value.trim();
+const items = [...document.querySelectorAll('.cl-item')].map(i => i.value.trim()).filter(Boolean).map((text, k) => ({ id: 'i' + k + Math.random().toString(36).slice(2, 6), text, done: false }));
+if (!title) { err.textContent = taskSheetType === 'checklist' ? 'Ponle nombre a la lista.' : 'Escribe la tarea.'; err.classList.remove('hidden'); return; }
+if (taskSheetType === 'checklist' && !items.length) { err.textContent = 'Agrega al menos un elemento.'; err.classList.remove('hidden'); return; }
+if (!state.db || !state.auth?.currentUser) { err.textContent = 'Inicia sesión primero.'; err.classList.remove('hidden'); return; }
+const assignee = document.getElementById('taskAssignee').value || null;
+const dueVal = document.getElementById('taskDue').value;
+const id = 'tk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+const task = { type: taskSheetType, title: title.slice(0, 300), assigneeEmail: assignee, dueAt: dueVal ? new Date(dueVal).getTime() : null, done: false, items: taskSheetType === 'checklist' ? items : [], createdAt: Date.now(), createdBy: myEmailLower(), createdByName: state.user?.fullName || myEmailLower() };
+try {
+await setDoc(doc(state.db, 'bitacoras', ACTIVE_BITACORA_ID, 'tasks', id), task);
+await addDoc(collection(state.db, 'bitacoras', ACTIVE_BITACORA_ID, 'messages'), { kind: task.type, taskId: id, text: task.title.slice(0, 1000), authorEmail: myEmailLower(), authorName: state.user?.fullName || myEmailLower(), createdAt: Date.now() });
+closeTaskSheet();
+showToast(taskSheetType === 'checklist' ? 'Lista enviada' : 'Tarea enviada');
+} catch (e) {
+console.error(e);
+err.textContent = e?.code === 'permission-denied' ? 'Falta actualizar las reglas de Firebase para tareas.' : 'No se pudo enviar. Revisa tu conexión.';
+err.classList.remove('hidden');
+}
+};
+async function updateTask(id, mutate) {
+const ref = doc(state.db, 'bitacoras', ACTIVE_BITACORA_ID, 'tasks', id);
+try {
+await runTransaction(state.db, async (tx) => {
+const snap = await tx.get(ref);
+if (!snap.exists()) return;
+const data = snap.data();
+tx.set(ref, mutate(data), { merge: true });
+});
+} catch (e) { console.error(e); showToast('No se pudo actualizar'); }
+}
+window.toggleTaskDone = function (id) {
+const me = myEmailLower();
+updateTask(id, d => d.done ? { done: false, doneBy: null, doneAt: null } : { done: true, doneBy: me, doneAt: Date.now() });
+};
+window.toggleChecklistItem = function (taskId, itemId) {
+const me = myEmailLower();
+updateTask(taskId, d => ({ items: (d.items || []).map(i => i.id === itemId ? { ...i, done: !i.done, doneBy: !i.done ? me : null } : i) }));
+};
+
+// ====================== NOTIFICACIONES ======================
+function notifSeen() { return parseInt(localStorage.getItem(STORAGE_KEYS.notifSeen) || '0', 10); }
+function buildNotifications() {
+const me = myEmailLower();
+const now = Date.now();
+const list = [];
+// Alertas activas: toma y medicamentos
+const lf = lastFeed();
+if (lf) {
+const next = new Date(lf.timestamp).getTime() + parseFloat(lf.intervalHours || 3) * 3600000;
+const mins = Math.round((next - now) / 60000);
+if (mins <= 15) list.push({ kind: 'feed', live: true, at: next, title: mins < 0 ? `Toma atrasada ${Math.abs(mins)} min` : (mins === 0 ? 'Es hora de la toma' : `Toma en ${mins} min`), sub: `Próxima toma a las ${formatTimeOnly(new Date(next))}`, go: "closeNotifications(); switchTab('insights')" });
+}
+(state.meds || []).forEach(m => {
+if (!m.lastDoseAt) return;
+const next = new Date(m.lastDoseAt).getTime() + (m.frequencyHours || 8) * 3600000;
+const mins = Math.round((next - now) / 60000);
+if (mins <= 15) list.push({ kind: 'med', live: true, at: next, title: mins < 0 ? `${m.name}: dosis atrasada ${Math.abs(mins)} min` : `${m.name}: dosis en ${mins} min`, sub: `${m.dose ? 'Dosis ' + m.dose + ' · ' : ''}a las ${formatTimeOnly(new Date(next))}`, go: "closeNotifications(); switchTab('meds')" });
+});
+// Tareas y listas
+(state.tasks || []).forEach(t => {
+const forMe = !t.assigneeEmail || t.assigneeEmail === me;
+const isOpen = t.type === 'checklist' ? (t.items || []).some(i => !i.done) : !t.done;
+if (t.createdBy !== me && forMe && isOpen) list.push({ kind: t.type, at: t.createdAt, title: `${personLabel(t.createdBy)} te ${t.type === 'checklist' ? 'mandó una lista' : 'asignó una tarea'}`, sub: t.title, go: "closeNotifications(); openChat(); setChatTab('tasks')" });
+if (t.createdBy === me && t.done && t.doneBy && t.doneBy !== me) list.push({ kind: 'done', at: t.doneAt || t.createdAt, title: `${personLabel(t.doneBy)} completó una tarea`, sub: t.title, go: "closeNotifications(); openChat(); setChatTab('tasks')" });
+if (t.dueAt && isOpen && forMe && t.dueAt - now < 60 * 60000) list.push({ kind: 'due', live: true, at: t.dueAt, title: t.dueAt < now ? 'Tarea vencida' : 'Tarea por vencer', sub: t.title, go: "closeNotifications(); openChat(); setChatTab('tasks')" });
+});
+// Mensajes de otros (últimos 3 días)
+(state.messages || []).filter(m => m.authorEmail !== me && (!m.kind || m.kind === 'text') && now - (m.createdAt || 0) < 3 * 86400000).slice(-10).forEach(m => {
+list.push({ kind: 'msg', at: m.createdAt, title: `Mensaje de ${(m.authorName || m.authorEmail || '').split(' ')[0]}`, sub: m.text, go: "closeNotifications(); openChat(); setChatTab('msgs')" });
+});
+return list.sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0) || (b.at || 0) - (a.at || 0));
+}
+const NOTIF_ICON = {
+feed: ['bg-mint-300 text-mint-900', 'M9 3h6m-5 0v3l-2 3v10a2 2 0 002 2h4a2 2 0 002-2V9l-2-3V3'],
+med: ['bg-peach-100 text-peach-500', 'M10.5 20.5l10-10a4.95 4.95 0 10-7-7l-10 10a4.95 4.95 0 107 7zM8.5 8.5l7 7'],
+task: ['bg-sprout-600 text-white', 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4'],
+checklist: ['bg-peach-400 text-white', 'M4 6h16M4 12h16M4 18h7'],
+done: ['bg-mint-500 text-mint-900', 'M5 13l4 4L19 7'],
+due: ['bg-rose-100 text-rose-600', 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'],
+msg: ['bg-sprout-200 text-sprout-800', 'M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4-.83L3 20l1.4-3.72A7.97 7.97 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z']
+};
+function renderNotifications() {
+const items = buildNotifications();
+const seen = notifSeen();
+const unread = items.filter(n => n.live || (n.at || 0) > seen).length;
+const badge = document.getElementById('notifBadge');
+if (badge) { badge.textContent = unread > 9 ? '9+' : String(unread); badge.classList.toggle('hidden', unread === 0); }
+const box = document.getElementById('notifList');
+if (!box || document.getElementById('notifSheet').classList.contains('hidden')) return;
+box.innerHTML = items.length ? items.map(n => {
+const [cls, d] = NOTIF_ICON[n.kind] || NOTIF_ICON.msg;
+const isNew = n.live || (n.at || 0) > seen;
+return `<button type="button" onclick="${n.go}" class="w-full flex items-start gap-3 rounded-2xl ${isNew ? 'bg-white dark:bg-sprout-800 shadow-sm' : 'bg-white/60 dark:bg-sprout-800/50'} p-3 text-left cursor-pointer">
+<span class="w-10 h-10 rounded-xl ${cls} flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${d}"/></svg></span>
+<span class="min-w-0 flex-1"><span class="flex items-center gap-1.5 text-sm font-extrabold text-sprout-800 dark:text-white">${isNew ? '<span class="w-2 h-2 rounded-full bg-peach-500 shrink-0"></span>' : ''}<span class="truncate">${escapeHtml(n.title)}</span></span>
+<span class="block text-xs text-sprout-700 dark:text-sprout-200 truncate">${escapeHtml(n.sub || '')}</span>
+${n.live ? '' : `<span class="block text-[10px] text-sprout-600/70 dark:text-sprout-300/70 mt-0.5">${escapeHtml(agoText(Date.now() - (n.at || Date.now())))}</span>`}</span>
+</button>`;
+}).join('') : '<p class="text-center text-sm text-sprout-600/80 dark:text-sprout-300/80 py-8">No tienes notificaciones.</p>';
+}
+window.openNotifications = function () { document.getElementById('notifSheet').classList.remove('hidden'); renderNotifications(); };
+window.closeNotifications = function () { localStorage.setItem(STORAGE_KEYS.notifSeen, String(Date.now())); document.getElementById('notifSheet').classList.add('hidden'); renderNotifications(); };
+window.markNotificationsRead = function () { localStorage.setItem(STORAGE_KEYS.notifSeen, String(Date.now())); renderNotifications(); };
 // ====================== SINCRONIZACIÓN SIN PÉRDIDAS ======================
 // Fusión de 3 vías por registro: se compara lo local y lo remoto contra la
 // última versión confirmada en la nube ("base"). Nada se sobrescribe a ciegas:
@@ -3828,6 +4097,7 @@ renderGrowthTab();
 renderMeds();
 renderHealth();
 renderDocs();
+renderNotifications();
 renderWhoCard();
 renderReportPreview();
 updateAlertPermissionLabel();
@@ -3836,7 +4106,7 @@ updateAlertPermissionLabel();
 // GitHub Pages guarda la página en caché unos minutos y la app instalada puede
 // quedarse con una versión vieja. Se compara con version.json (sin caché) al abrir,
 // al volver a la app y cada 5 minutos; si hay versión nueva, se recarga sola.
-const APP_VERSION = '20261130134725';
+const APP_VERSION = '20261130144325';
 async function checkForUpdate() {
 try {
 const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
@@ -3868,6 +4138,7 @@ document.body.addEventListener('touchstart', unlockAudioContext, { once: true, p
 document.body.addEventListener('click', unlockAudioContext, { once: true });
 setInterval(() => {
 updateNowHero();
+if (Date.now() % 30000 < 1000) renderNotifications();
 applyThemeAuto();
 updateSleepTimerUI();
 updateKPIs();
