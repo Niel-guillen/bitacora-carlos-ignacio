@@ -284,7 +284,6 @@ Tono
 </div>
 </div>
 </section>
-<section id="whoCard" class="hidden rounded-3xl p-5 soft-pill bg-mint-200 dark:bg-sprout-900"></section>
 
 <div class="rounded-3xl bg-gradient-to-br from-sprout-600 to-mint-700 text-white p-5 sm:p-6 soft-pill flex flex-col lg:flex-row lg:items-center justify-between gap-4">
 <div class="space-y-1.5 max-w-2xl">
@@ -403,6 +402,34 @@ Despertar y guardar
 <div class="rounded-2xl bg-white/80 dark:bg-sprout-950/50 p-3.5">
 <p class="text-xs font-bold uppercase tracking-wider text-mint-700 dark:text-mint-400 mb-2.5 flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Quién registró</p>
 <div id="insCaregiverBreakdown" class="space-y-1.5 text-xs"></div>
+</div>
+</div>
+</div>
+<!-- Gráficas de sueño -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<div class="lg:col-span-7 soft-card rounded-3xl p-5 sm:p-6">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h3 class="flex items-center gap-2 text-base font-bold text-sprout-800 dark:text-white"><span class="w-8 h-8 rounded-xl bg-sprout-600 text-white flex items-center justify-center shrink-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg></span>Sueño diario</h3>
+<p class="text-xs text-sprout-600/80 dark:text-sprout-300/80">Horas por día · últimos 7 días</p>
+</div>
+<span id="sleep7dAvgBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-sprout-600 text-white">0 h/día</span>
+</div>
+<div class="h-60">
+<canvas id="insightsSleepChart"></canvas>
+</div>
+</div>
+<div class="lg:col-span-5 rounded-3xl p-5 sm:p-6 flex flex-col justify-between space-y-5 soft-pill bg-sprout-200 dark:bg-sprout-900">
+<div>
+<h3 class="flex items-center gap-2 text-base font-bold text-sprout-800 dark:text-white"><span class="w-8 h-8 rounded-xl bg-white text-peach-500 flex items-center justify-center shrink-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg></span>Día y noche</h3>
+<p class="text-xs text-sprout-700/80 dark:text-sprout-300/80 mb-3">Últimos 7 días · noche de 7 p. m. a 7 a. m.</p>
+<div class="h-40 flex items-center justify-center">
+<canvas id="insightsSleepSplitChart"></canvas>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<div class="rounded-2xl bg-white/80 dark:bg-sprout-950/50 p-3"><p class="text-[11px] font-bold text-sprout-600 dark:text-sprout-300">Siestas por día</p><p id="sleepNapsPerDay" class="text-lg font-extrabold text-sprout-800 dark:text-white">--</p></div>
+<div class="rounded-2xl bg-white/80 dark:bg-sprout-950/50 p-3"><p class="text-[11px] font-bold text-sprout-600 dark:text-sprout-300">Sueño más largo</p><p id="sleepLongest" class="text-lg font-extrabold text-sprout-800 dark:text-white">--</p></div>
 </div>
 </div>
 </div>
@@ -701,6 +728,7 @@ Guardar Tratamiento
 </div>
 </div>
 </div>
+<section id="whoCard" class="hidden rounded-3xl p-5 soft-pill bg-mint-200 dark:bg-sprout-900"></section>
 </section>
 <!-- TAB 5: PEDIATRA -->
 <section id="tab-reports" class="tab-panel hidden space-y-6">
@@ -2850,6 +2878,56 @@ datasets: [{ data: hasAny ? mValues : [1, 0, 0], backgroundColor: hasAny ? ['#2D
 options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { position: 'right', labels: { color: textColor, font: { family: 'DM Sans', size: 11 }, boxWidth: 12 } } } }
 });
 }
+// Sueño: horas por día (7 días) y reparto día/noche
+const sleepDays = [], sleepVals = [];
+const sleeps = state.events.filter(e => e.kind === 'sleep' && e.timestamp);
+const running = state.sleepStartIso ? { timestamp: state.sleepStartIso, durationMinutes: Math.max(0, (Date.now() - new Date(state.sleepStartIso).getTime()) / 60000) } : null;
+const allSleeps = running ? [...sleeps, running] : sleeps;
+const weekAgo = new Date(); weekAgo.setHours(0, 0, 0, 0); weekAgo.setDate(weekAgo.getDate() - 6);
+for (let i = 6; i >= 0; i--) {
+const d = new Date(); d.setDate(d.getDate() - i);
+const key = d.toDateString();
+sleepDays.push(d.toLocaleDateString([], { weekday: 'short', day: 'numeric' }));
+const mins = allSleeps.filter(s => new Date(s.timestamp).toDateString() === key).reduce((t, s) => t + (parseFloat(s.durationMinutes) || 0), 0);
+sleepVals.push(Math.round(mins / 6) / 10);
+}
+const week = allSleeps.filter(s => new Date(s.timestamp) >= weekAgo);
+let dayMin = 0, nightMin = 0, longest = 0;
+week.forEach(s => {
+const h = new Date(s.timestamp).getHours();
+const m = parseFloat(s.durationMinutes) || 0;
+if (h >= 19 || h < 7) nightMin += m; else dayMin += m;
+longest = Math.max(longest, m);
+});
+const daysWithData = sleepVals.filter(v => v > 0).length || 1;
+const avg = sleepVals.reduce((a, b) => a + b, 0) / daysWithData;
+document.getElementById('sleep7dAvgBadge').textContent = `${avg.toFixed(1)} h/día`;
+document.getElementById('sleepNapsPerDay').textContent = week.length ? (week.filter(s => { const h = new Date(s.timestamp).getHours(); return h >= 7 && h < 19; }).length / daysWithData).toFixed(1) : '--';
+document.getElementById('sleepLongest').textContent = longest ? formatDurationMins(Math.round(longest)) : '--';
+const sleepCanvas = document.getElementById('insightsSleepChart');
+if (sleepCanvas) {
+upsertChart('insightsSleepChart', sleepCanvas, {
+type: 'bar',
+data: { labels: sleepDays, datasets: [{ label: 'Horas', data: sleepVals, backgroundColor: sleepVals.map((_, i) => i === sleepVals.length - 1 ? (isDark ? '#B7E4C7' : '#1B4332') : (isDark ? '#387D62' : '#2D6A4F')), borderRadius: 10 }] },
+options: {
+responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+scales: {
+x: { ticks: { color: textColor, font: { family: 'DM Sans', size: 11 } }, grid: { display: false } },
+y: { beginAtZero: true, ticks: { color: textColor, font: { family: 'DM Sans', size: 11 } }, grid: { color: gridColor } }
+}
+}
+});
+}
+const splitCanvas = document.getElementById('insightsSleepSplitChart');
+if (splitCanvas) {
+const sv = [Math.round(nightMin / 6) / 10, Math.round(dayMin / 6) / 10];
+const any = sv.some(v => v > 0);
+upsertChart('insightsSleepSplitChart', splitCanvas, {
+type: 'doughnut',
+data: { labels: ['Noche (h)', 'Día (h)'], datasets: [{ data: any ? sv : [1, 0], backgroundColor: any ? ['#1B4332', '#F4A261'] : ['#CCF6E2', '#E8FBF2'], borderWidth: 0 }] },
+options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { position: 'right', labels: { color: textColor, font: { family: 'DM Sans', size: 11 }, boxWidth: 12 } } } }
+});
+}
 }
 function populateCaregiverFilter() {
 const select = document.getElementById('caregiverFilter');
@@ -3407,7 +3485,7 @@ updateAlertPermissionLabel();
 // GitHub Pages guarda la página en caché unos minutos y la app instalada puede
 // quedarse con una versión vieja. Se compara con version.json (sin caché) al abrir,
 // al volver a la app y cada 5 minutos; si hay versión nueva, se recarga sola.
-const APP_VERSION = '20261130004044';
+const APP_VERSION = '20261130133525';
 async function checkForUpdate() {
 try {
 const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
