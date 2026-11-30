@@ -3403,7 +3403,26 @@ renderWhoCard();
 renderReportPreview();
 updateAlertPermissionLabel();
 }
+// ====================== ACTUALIZACIÓN AUTOMÁTICA ======================
+// GitHub Pages guarda la página en caché unos minutos y la app instalada puede
+// quedarse con una versión vieja. Se compara con version.json (sin caché) al abrir,
+// al volver a la app y cada 5 minutos; si hay versión nueva, se recarga sola.
+const APP_VERSION = '20261130004044';
+async function checkForUpdate() {
+try {
+const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+if (!r.ok) return;
+const { version } = await r.json();
+if (version && version !== APP_VERSION) {
+const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
+if (!typing) location.reload();
+}
+} catch (e) { /* sin conexión: se intenta luego */ }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { checkForUpdate(); if (state.cloudReady) syncPendingQueue(false); } });
+setInterval(checkForUpdate, 5 * 60 * 1000);
 document.addEventListener('DOMContentLoaded', async () => {
+checkForUpdate();
 mountOriginalLogos();
 initTheme();
 loadState();
