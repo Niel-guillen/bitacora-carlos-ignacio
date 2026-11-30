@@ -258,7 +258,7 @@ Ocultar
 <div class="rounded-2xl p-3.5 min-w-0 soft-pill bg-sprout-600 dark:bg-sprout-700">
 <span id="kpiSleepTitle" class="block text-[11px] font-bold text-mint-400 truncate">Sueño hoy</span>
 <div id="kpiSleepToday" class="text-xl font-extrabold text-white mt-1 leading-tight">0h 0m</div>
-<p id="kpiSleepStatus" class="text-[11px] text-white/75 mt-0.5 truncate">Sin siestas</p>
+<p id="kpiSleepStatus" class="text-[11px] leading-tight text-white/75 mt-0.5">Sin siestas</p>
 </div>
 <div class="rounded-2xl p-3.5 min-w-0 soft-pill bg-peach-100 dark:bg-sprout-800">
 <span id="kpiDiaperTitle" class="block text-[11px] font-bold text-peach-500 truncate">Pañales hoy</span>
@@ -1202,7 +1202,7 @@ function celebrationTipHtml(c) {
 return `<div class="rounded-2xl bg-white/80 dark:bg-sprout-950/60 p-3 mt-1">
 <p class="flex items-center gap-1.5 text-xs font-extrabold text-sprout-800 dark:text-white"><span class="text-peach-500"><svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></span>${escapeHtml(c.tip.t)}</p>
 <p class="text-xs text-sprout-700 dark:text-sprout-200 mt-0.5 leading-snug">${escapeHtml(c.tip.d)}</p>
-<a href="${WHO_LINKS.feeding}" target="_blank" rel="noopener" class="inline-block text-[11px] font-bold text-sprout-600 dark:text-sprout-300 underline mt-1">Leer más en la OMS <svg class="inline w-3 h-3 ml-0.5 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg></a>
+<a href="${WHO_LINKS.feeding}" target="_blank" rel="noopener" class="inline-block text-[11px] font-bold text-sprout-600 dark:text-sprout-300 underline mt-1">Leer más en la OMS<svg class="inline w-3 h-3 ml-0.5 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg></a>
 <p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1">Consulta con tu pediatra antes de cambiar su alimentación o darle vitaminas.</p>
 </div>`;
 }
@@ -1794,7 +1794,7 @@ card.safeHTML = `<div class="flex items-center justify-between gap-2">
 <div class="space-y-2 mt-3">${tips.map(x => `<div class="rounded-2xl p-3 bg-white dark:bg-sprout-950/60 border-l-4 ${x.alert ? 'border-rose-400' : 'border-mint-500'}">
 <p class="text-sm font-extrabold ${x.alert ? 'text-rose-700 dark:text-rose-300' : 'text-sprout-800 dark:text-white'}">${escapeHtml(x.t)}</p>
 <p class="text-xs leading-snug mt-0.5 ${x.alert ? 'text-rose-700 dark:text-rose-200' : 'text-sprout-700 dark:text-sprout-200'}">${escapeHtml(x.d)}</p>
-<a href="${WHO_LINKS[x.s]}" target="_blank" rel="noopener" class="inline-block text-[11px] font-bold text-sprout-600 dark:text-sprout-300 underline mt-1">Leer más en la OMS <svg class="inline w-3 h-3 ml-0.5 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg></a>
+<a href="${WHO_LINKS[x.s]}" target="_blank" rel="noopener" class="inline-block text-[11px] font-bold text-sprout-600 dark:text-sprout-300 underline mt-1">Leer más en la OMS<svg class="inline w-3 h-3 ml-0.5 -mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8"/></svg></a>
 </div>`).join('')}</div>
 ${stage.tips.length > 3 ? `<button type="button" onclick="toggleWhoTips()" class="w-full mt-2 py-2 rounded-xl text-xs font-bold text-white bg-mint-700 dark:bg-sprout-700 cursor-pointer">${whoExpanded ? 'Ver menos' : 'Ver más'}</button>` : ''}
 <p class="text-[11px] text-mint-800/80 dark:text-mint-300/80 mt-2">No reemplaza a tu pediatra: consúltale siempre ante cualquier duda.</p>`;
