@@ -663,6 +663,22 @@ Guardar Medición
 <div id="healthList" class="space-y-2"></div>
 </div>
 <!-- Panel de Notificaciones, Sonido y Calendario -->
+<!-- Documentos -->
+<div id="docsCard" class="rounded-3xl p-5 space-y-3 soft-pill bg-white dark:bg-sprout-900">
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0">
+<h2 class="flex items-center gap-2 text-base font-bold text-sprout-800 dark:text-white"><span class="w-8 h-8 rounded-xl bg-sprout-600 text-white flex items-center justify-center shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg></span>Documentos</h2>
+<p id="docsUsage" class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1">Récipes, informes y exámenes en PDF.</p>
+</div>
+<div class="flex gap-1.5 shrink-0">
+<button type="button" onclick="openFolderSheet()" class="px-3 py-2 rounded-xl bg-mint-200 dark:bg-sprout-800 text-sprout-800 dark:text-white text-xs font-bold cursor-pointer">+ Carpeta</button>
+<button type="button" onclick="openUploadSheet()" class="px-3 py-2 rounded-xl bg-sprout-600 text-white text-xs font-bold cursor-pointer">Subir</button>
+</div>
+</div>
+<div id="docsBreadcrumb" class="flex items-center gap-1 text-xs font-bold text-sprout-600 dark:text-sprout-300 flex-wrap"></div>
+<div id="docsFolders" class="grid grid-cols-2 gap-2"></div>
+<div id="docsFiles" class="space-y-2"></div>
+</div>
 <div class="rounded-3xl p-5 sm:p-6 soft-pill bg-mint-200 dark:bg-sprout-900 flex flex-col md:flex-row md:items-center justify-between gap-4">
 <div class="space-y-1">
 <h2 class="flex items-center gap-2 text-base font-bold text-sprout-800 dark:text-white"><span class="w-8 h-8 rounded-xl bg-white/80 text-mint-700 flex items-center justify-center shrink-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg></span>Alertas, sonido y calendario</h2>
@@ -946,12 +962,73 @@ Descargar PDF
 <h3 class="font-display text-2xl font-extrabold text-sprout-800 dark:text-white mt-2">Sproutly Plus</h3>
 <p id="upgradeReason" class="text-sm font-semibold text-sprout-700 dark:text-sprout-200 mt-1"></p>
 <div class="grid grid-cols-2 gap-2.5 mt-4 text-center">
-<div class="rounded-2xl bg-sprout-50 dark:bg-sprout-800 p-3"><p class="text-[11px] font-bold text-sprout-600 dark:text-sprout-300">Gratis</p><p class="text-sm font-extrabold text-sprout-800 dark:text-white mt-1">1 bebé</p><p class="text-sm font-extrabold text-sprout-800 dark:text-white">4 personas</p></div>
-<div class="rounded-2xl bg-sprout-600 text-white p-3"><p class="text-[11px] font-bold opacity-90">Plus</p><p class="text-sm font-extrabold mt-1">Hasta 5 bebés</p><p class="text-sm font-extrabold">Hasta 12 personas</p></div>
+<div class="rounded-2xl bg-sprout-50 dark:bg-sprout-800 p-3"><p class="text-[11px] font-bold text-sprout-600 dark:text-sprout-300">Gratis</p><p class="text-sm font-extrabold text-sprout-800 dark:text-white mt-1">1 bebé</p><p class="text-sm font-extrabold text-sprout-800 dark:text-white">4 personas</p><p class="text-sm font-extrabold text-sprout-800 dark:text-white">100 MB docs</p></div>
+<div class="rounded-2xl bg-sprout-600 text-white p-3"><p class="text-[11px] font-bold opacity-90">Plus</p><p class="text-sm font-extrabold mt-1">Hasta 5 bebés</p><p class="text-sm font-extrabold">Hasta 12 personas</p><p class="text-sm font-extrabold">1 GB docs</p></div>
 </div>
 <p class="text-xs text-sprout-600/90 dark:text-sprout-300/90 mt-3 leading-relaxed">Ideal para abuelos, niñeras o familias con más de un bebé. Estamos preparando el plan; si te interesa, te avisamos apenas esté listo.</p>
 <button type="button" onclick="registerPlusInterest()" class="w-full mt-4 py-3.5 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-base font-extrabold cursor-pointer">Me interesa</button>
 <button type="button" onclick="closeUpgrade()" class="w-full mt-2 py-2 text-xs font-bold text-sprout-600 dark:text-sprout-300 cursor-pointer">Ahora no</button>
+</div>
+</div>
+<!-- Subir documento -->
+<div id="uploadSheet" class="hidden fixed inset-0 z-50">
+<div class="absolute inset-0 bg-sprout-950/50 backdrop-blur-[2px]" onclick="closeUploadSheet()"></div>
+<div class="absolute inset-x-0 bottom-0 max-w-md mx-auto rounded-t-3xl bg-white dark:bg-sprout-900 px-5 pt-3 shadow-2xl max-h-[92vh] overflow-y-auto" style="padding-bottom: max(1.25rem, env(safe-area-inset-bottom));">
+<div class="w-10 h-1.5 rounded-full bg-sprout-200 dark:bg-sprout-700 mx-auto mb-4"></div>
+<h3 class="font-display text-lg font-extrabold text-sprout-800 dark:text-white">Subir documento</h3>
+<p id="uploadFolderLabel" class="text-xs text-sprout-600/80 dark:text-sprout-300/80 mt-0.5"></p>
+<div class="grid grid-cols-3 gap-2 mt-4">
+<label class="h-20 rounded-2xl bg-mint-300 dark:bg-mint-800 text-sprout-800 dark:text-white flex flex-col items-center justify-center gap-1 text-xs font-bold cursor-pointer">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Tomar foto
+<input id="uploadCamera" type="file" accept="image/*" capture="environment" class="hidden" onchange="addUploadFiles(this)" /></label>
+<label class="h-20 rounded-2xl bg-sprout-200 dark:bg-sprout-800 text-sprout-800 dark:text-white flex flex-col items-center justify-center gap-1 text-xs font-bold cursor-pointer">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Fotos
+<input id="uploadGallery" type="file" accept="image/*" multiple class="hidden" onchange="addUploadFiles(this)" /></label>
+<label class="h-20 rounded-2xl bg-peach-100 dark:bg-sprout-800 text-sprout-800 dark:text-white flex flex-col items-center justify-center gap-1 text-xs font-bold cursor-pointer">
+<svg class="w-6 h-6 text-peach-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z M9 13h6m-6 4h4"/></svg>PDF
+<input id="uploadPdf" type="file" accept="application/pdf" class="hidden" onchange="addUploadFiles(this)" /></label>
+</div>
+<div id="uploadPreview" class="mt-3 flex gap-2 overflow-x-auto"></div>
+<p class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-2">Las fotos se convierten en un solo PDF liviano (una página por foto). PDF de hasta 5 MB.</p>
+<label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mt-4 mb-1">Nombre</label>
+<input id="uploadTitle" type="text" maxlength="80" placeholder="Ej. Récipe antibiótico" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white" />
+<div class="grid grid-cols-2 gap-2 mt-3">
+<div><label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mb-1">Fecha</label>
+<input id="uploadDate" type="date" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white" /></div>
+<div><label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mb-1">Carpeta</label>
+<select id="uploadFolder" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white"></select></div>
+</div>
+<label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mt-3 mb-1">Nota (opcional)</label>
+<input id="uploadNote" type="text" maxlength="200" placeholder="Ej. Dr. Pérez, control de 1 mes" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white" />
+<button id="uploadSaveBtn" type="button" onclick="saveUpload()" class="w-full mt-5 py-3.5 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-base font-extrabold cursor-pointer">Guardar documento</button>
+<p id="uploadError" class="hidden text-xs font-semibold text-rose-600 mt-2"></p>
+</div>
+</div>
+<!-- Nueva carpeta -->
+<div id="folderSheet" class="hidden fixed inset-0 z-50">
+<div class="absolute inset-0 bg-sprout-950/50 backdrop-blur-[2px]" onclick="closeFolderSheet()"></div>
+<div class="absolute inset-x-0 bottom-0 max-w-md mx-auto rounded-t-3xl bg-white dark:bg-sprout-900 px-5 pt-3 shadow-2xl" style="padding-bottom: max(1.25rem, env(safe-area-inset-bottom));">
+<div class="w-10 h-1.5 rounded-full bg-sprout-200 dark:bg-sprout-700 mx-auto mb-4"></div>
+<h3 class="font-display text-lg font-extrabold text-sprout-800 dark:text-white">Nueva carpeta</h3>
+<p id="folderParentLabel" class="text-xs text-sprout-600/80 dark:text-sprout-300/80 mt-0.5"></p>
+<label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mt-4 mb-1">Nombre</label>
+<input id="folderName" type="text" maxlength="50" placeholder="Ej. Consulta pediatra" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white" />
+<label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mt-3 mb-1">Fecha (opcional)</label>
+<input id="folderDate" type="date" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white" />
+<button type="button" onclick="saveFolder()" class="w-full mt-5 py-3.5 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-base font-extrabold cursor-pointer">Crear carpeta</button>
+</div>
+</div>
+<!-- Ver documento -->
+<div id="docViewer" class="hidden fixed inset-0 z-[55] flex flex-col bg-sprout-50 dark:bg-sprout-950" style="padding-top: env(safe-area-inset-top);">
+<div class="max-w-3xl w-full mx-auto px-4 h-14 flex items-center justify-between gap-2 border-b border-sprout-100 dark:border-sprout-800">
+<button type="button" onclick="closeDocViewer()" class="text-sm font-bold text-sprout-600 dark:text-sprout-300 cursor-pointer shrink-0">‹ Volver</button>
+<p id="docViewerTitle" class="font-display font-extrabold text-sprout-800 dark:text-white truncate"></p>
+<button type="button" onclick="shareCurrentDoc()" class="shrink-0 px-3 py-1.5 rounded-xl bg-sprout-600 text-white text-xs font-bold cursor-pointer">Compartir</button>
+</div>
+<div id="docViewerBody" class="flex-1 overflow-auto max-w-3xl w-full mx-auto p-3"></div>
+<div class="max-w-3xl w-full mx-auto px-4 pt-2 flex gap-2" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));">
+<button type="button" onclick="downloadCurrentDoc()" class="flex-1 py-3 rounded-2xl bg-mint-200 dark:bg-sprout-800 text-sprout-800 dark:text-white text-sm font-bold cursor-pointer">Descargar</button>
+<button type="button" onclick="deleteCurrentDoc()" class="px-4 py-3 rounded-2xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 text-sm font-bold cursor-pointer">Borrar</button>
 </div>
 </div>
 <!-- Modal Edición / Continuar Toma -->
@@ -1093,6 +1170,7 @@ orderBy,
 limit,
 getDocs,
 addDoc,
+writeBatch,
 enableIndexedDbPersistence
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import {
@@ -1132,6 +1210,7 @@ syncBase: 'sproutly_sync_base_v1' + NS,
 deleted: 'sproutly_deleted_v1' + NS,
 profileDirty: 'sproutly_profile_dirty_v1' + NS,
 health: 'sproutly_health_v1' + NS,
+folders: 'sproutly_folders_v1' + NS,
 chatRead: 'sproutly_chat_read_v1' + NS
 };
 let authRegisterMode = false;
@@ -1149,6 +1228,8 @@ birthDate: window.BITACORA_CONFIG.babyBirthDate
 } : { name: '', birthDate: '' },
 health: [],
 messages: [],
+folders: [],
+files: [],
 myBitacoras: [],
 sleepStartIso: null,
 simulateMilestone: false,
@@ -1488,6 +1569,7 @@ bitacoraResolved = true;
 hideBitacoraPicker();
 startFirestoreListener();
 startChatListener();
+startFilesListener();
 }
 async function resolveBitacoraAndStart() {
 if (bitacoraResolved) return;
@@ -1840,7 +1922,8 @@ function accountPlan() { return ownedBitacoras().some(b => b.plan === 'plus') ||
 window.openUpgrade = function (reason) {
 const msg = {
 members: `El plan Gratis permite hasta ${PLAN_LIMITS.free.members} personas por bitácora.`,
-babies: `El plan Gratis permite crear ${PLAN_LIMITS.free.babies} bitácora (un bebé).`
+babies: `El plan Gratis permite crear ${PLAN_LIMITS.free.babies} bitácora (un bebé).`,
+storage: `El plan Gratis incluye ${DOC_PLAN_MB.free} MB para documentos por bebé.`
 }[reason] || '';
 document.getElementById('upgradeReason').textContent = msg;
 document.getElementById('upgradeSheet').classList.remove('hidden');
@@ -1852,13 +1935,275 @@ saveState(true, { type: 'plus_interest' });
 closeUpgrade();
 showToast('¡Gracias! Te avisaremos cuando Sproutly Plus esté disponible');
 };
+// ====================== DOCUMENTOS Y CARPETAS ======================
+// Los archivos se guardan en Firestore (plan gratis): cada documento tiene una ficha
+// (files/{id}) y su contenido PDF en pedazos (files/{id}/chunks/{n}) de ~700 KB.
+// Las fotos se comprimen y se convierten en un PDF de una página por foto.
+const DOC_CHUNK = 700000;
+const DOC_MAX_PDF = 5 * 1024 * 1024;
+const DOC_PLAN_MB = { free: 100, plus: 1024 };
+const DEFAULT_FOLDERS = [
+{ id: 'f-recipes', name: 'Récipes' },
+{ id: 'f-informes', name: 'Informes médicos' },
+{ id: 'f-examenes', name: 'Exámenes de laboratorio' },
+{ id: 'f-vacunas', name: 'Vacunas' },
+{ id: 'f-otros', name: 'Otros' }
+];
+let unsubscribeFiles = null;
+let docsFolderId = null;
+let uploadQueue = [];
+let currentDoc = null;
+const FOLDER_ICON = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg>';
+const PDF_ICON = '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z M9 13h6m-6 4h4"/></svg>';
+function ensureDefaultFolders() {
+if (!Array.isArray(state.folders)) state.folders = [];
+const missing = DEFAULT_FOLDERS.filter(d => !state.folders.some(f => f.id === d.id) && !(state.deleted || {})[d.id]);
+if (!missing.length) return false;
+state.folders = [...state.folders, ...missing.map(d => ({ ...d, parentId: null, isDefault: true, createdAt: 0 }))];
+return true;
+}
+function startFilesListener() {
+if (unsubscribeFiles || !state.db) return;
+const q = query(collection(state.db, 'bitacoras', ACTIVE_BITACORA_ID, 'files'), orderBy('createdAt', 'desc'));
+unsubscribeFiles = onSnapshot(q, (snap) => {
+state.files = (snap.docs || []).map(d => ({ id: d.id, ...d.data() }));
+renderDocs();
+}, (e) => { console.warn('Documentos:', e?.code || e); unsubscribeFiles = null; renderDocs(e?.code); });
+}
+function fmtSize(b) { return b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
+function folderById(id) { return (state.folders || []).find(f => f.id === id); }
+function folderPath(id) { const out = []; let f = folderById(id); let guard = 0; while (f && guard++ < 20) { out.unshift(f); f = folderById(f.parentId); } return out; }
+function docsUsedBytes() { return (state.files || []).reduce((s, f) => s + (f.size || 0), 0); }
+function docsLimitBytes() { return (DOC_PLAN_MB[currentPlan()] || 100) * 1048576; }
+window.openDocsFolder = function (id) { docsFolderId = id || null; renderDocs(); };
+function renderDocs(errCode) {
+const card = document.getElementById('docsCard');
+if (!card) return;
+const used = docsUsedBytes();
+document.getElementById('docsUsage').textContent = errCode === 'permission-denied'
+? 'Para activar documentos hay que actualizar las reglas de Firebase.'
+: `${fmtSize(used)} usados de ${DOC_PLAN_MB[currentPlan()] >= 1024 ? '1 GB' : DOC_PLAN_MB[currentPlan()] + ' MB'} · ${(state.files || []).length} documento${(state.files || []).length === 1 ? '' : 's'}`;
+const path = folderPath(docsFolderId);
+document.getElementById('docsBreadcrumb').innerHTML = `<button type="button" onclick="openDocsFolder(null)" class="cursor-pointer ${docsFolderId ? 'underline' : 'text-sprout-800 dark:text-white'}">Todas</button>` +
+path.map((f, i) => `<span class="opacity-50">›</span><button type="button" onclick="openDocsFolder('${f.id}')" class="cursor-pointer truncate max-w-[9rem] ${i === path.length - 1 ? 'text-sprout-800 dark:text-white' : 'underline'}">${escapeHtml(f.name)}</button>`).join('');
+const subs = (state.folders || []).filter(f => (f.parentId || null) === docsFolderId)
+.sort((a, b) => (b.isDefault ? 1 : 0) - (a.isDefault ? 1 : 0) || (a.createdAt || 0) - (b.createdAt || 0));
+const countIn = (fid) => (state.files || []).filter(x => x.folderId === fid).length + (state.folders || []).filter(x => x.parentId === fid).length;
+const palette = ['bg-mint-300 text-mint-900', 'bg-peach-100 text-sprout-800', 'bg-sprout-200 text-sprout-800', 'bg-mint-200 text-sprout-800'];
+document.getElementById('docsFolders').innerHTML = subs.map((f, i) => {
+const n = countIn(f.id);
+const canDelete = !f.isDefault && n === 0;
+return `<div class="relative rounded-2xl ${palette[i % palette.length]} dark:bg-sprout-800 dark:text-white p-3 cursor-pointer" onclick="openDocsFolder('${f.id}')">
+<div class="flex items-center justify-between">${FOLDER_ICON}${canDelete ? `<button type="button" onclick="event.stopPropagation(); deleteFolder('${f.id}')" class="text-[11px] font-bold opacity-60 cursor-pointer" title="Borrar carpeta">Borrar</button>` : ''}</div>
+<p class="text-sm font-extrabold mt-2 leading-tight">${escapeHtml(f.name)}</p>
+<p class="text-[11px] opacity-75 mt-0.5">${f.date ? escapeHtml(formatDateShortOnly(f.date)) + ' · ' : ''}${n} elemento${n === 1 ? '' : 's'}</p>
+</div>`;
+}).join('');
+const files = (state.files || []).filter(x => (x.folderId || null) === docsFolderId);
+document.getElementById('docsFiles').innerHTML = files.length ? files.map(f => `<button type="button" onclick="openDoc('${f.id}')" class="w-full flex items-center gap-3 rounded-2xl bg-sprout-50 dark:bg-sprout-950/50 p-2.5 text-left cursor-pointer">
+${f.thumb ? `<img src="${f.thumb}" alt="" class="w-12 h-12 rounded-xl object-cover shrink-0 bg-white" />` : `<span class="w-12 h-12 rounded-xl bg-peach-100 text-peach-500 flex items-center justify-center shrink-0">${PDF_ICON}</span>`}
+<span class="min-w-0 flex-1"><span class="block text-sm font-bold text-sprout-800 dark:text-white truncate">${escapeHtml(f.title || 'Documento')}</span>
+<span class="block text-[11px] text-sprout-600/80 dark:text-sprout-300/80 truncate">${f.date ? escapeHtml(formatDateShortOnly(f.date)) + ' · ' : ''}${f.pages ? f.pages + ' pág. · ' : ''}${fmtSize(f.size || 0)}${f.createdByName ? ' · ' + escapeHtml(String(f.createdByName).split(' ')[0]) : ''}</span>
+${f.note ? `<span class="block text-[11px] text-sprout-700 dark:text-sprout-200 truncate">${escapeHtml(f.note)}</span>` : ''}</span>
+</button>`).join('') : (docsFolderId ? '<p class="text-xs text-sprout-600/70 dark:text-sprout-300/70 py-2">Esta carpeta está vacía. Toca "Subir" para agregar un documento.</p>' : '');
+}
+function formatDateShortOnly(iso) { const d = new Date(iso + 'T12:00:00'); return isNaN(d) ? iso : d.toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' }); }
+// ---------- Carpetas ----------
+window.openFolderSheet = function () {
+const p = folderById(docsFolderId);
+document.getElementById('folderParentLabel').textContent = p ? `Dentro de: ${p.name}` : 'En la carpeta principal';
+document.getElementById('folderName').value = '';
+document.getElementById('folderDate').value = '';
+document.getElementById('folderSheet').classList.remove('hidden');
+};
+window.closeFolderSheet = function () { document.getElementById('folderSheet').classList.add('hidden'); };
+window.saveFolder = function () {
+const name = document.getElementById('folderName').value.trim();
+if (!name) { showToast('Escribe un nombre para la carpeta'); return; }
+const f = { id: 'fd-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), name, date: document.getElementById('folderDate').value || '', parentId: docsFolderId, createdAt: Date.now(), createdBy: myEmailLower() };
+state.folders = [...(state.folders || []), f];
+saveState(true, { type: 'folder_add', id: f.id });
+closeFolderSheet();
+renderDocs();
+showToast('Carpeta creada');
+};
+window.deleteFolder = function (id) {
+if (!confirm('¿Borrar esta carpeta vacía?')) return;
+state.folders = (state.folders || []).filter(f => f.id !== id);
+saveState(true, { type: 'folder_delete', id });
+renderDocs();
+};
+// ---------- Subir ----------
+function folderOptionsHtml(selected) {
+const opts = [];
+const walk = (parent, depth) => (state.folders || []).filter(f => (f.parentId || null) === parent).forEach(f => {
+opts.push(`<option value="${f.id}" ${f.id === selected ? 'selected' : ''}>${'— '.repeat(depth)}${escapeHtml(f.name)}</option>`);
+walk(f.id, depth + 1);
+});
+walk(null, 0);
+return opts.join('');
+}
+window.openUploadSheet = function () {
+uploadQueue = [];
+['uploadCamera', 'uploadGallery', 'uploadPdf'].forEach(id => { document.getElementById(id).value = ''; });
+document.getElementById('uploadPreview').innerHTML = '';
+document.getElementById('uploadTitle').value = '';
+document.getElementById('uploadNote').value = '';
+document.getElementById('uploadDate').value = new Date().toISOString().slice(0, 10);
+document.getElementById('uploadFolder').innerHTML = folderOptionsHtml(docsFolderId || 'f-recipes');
+document.getElementById('uploadError').classList.add('hidden');
+const f = folderById(docsFolderId);
+document.getElementById('uploadFolderLabel').textContent = f ? `Se guardará en: ${f.name}` : 'Elige la carpeta abajo';
+document.getElementById('uploadSheet').classList.remove('hidden');
+};
+window.closeUploadSheet = function () { document.getElementById('uploadSheet').classList.add('hidden'); };
+window.addUploadFiles = function (input) {
+const files = [...(input.files || [])];
+const pdfs = files.filter(f => f.type === 'application/pdf');
+const imgs = files.filter(f => f.type.startsWith('image/'));
+if (pdfs.length) uploadQueue = [pdfs[0]]; // un PDF a la vez
+else uploadQueue = [...uploadQueue.filter(f => f.type.startsWith('image/')), ...imgs].slice(0, 10);
+const prev = document.getElementById('uploadPreview');
+prev.innerHTML = uploadQueue.map(f => f.type.startsWith('image/')
+? `<img src="${URL.createObjectURL(f)}" class="w-16 h-16 rounded-xl object-cover shrink-0" alt="" />`
+: `<span class="h-16 px-3 rounded-xl bg-peach-100 text-sprout-800 text-xs font-bold flex items-center gap-2 shrink-0">${PDF_ICON}${escapeHtml(f.name.slice(0, 24))}</span>`).join('');
+if (!document.getElementById('uploadTitle').value && uploadQueue[0]) {
+document.getElementById('uploadTitle').value = uploadQueue[0].type === 'application/pdf' ? uploadQueue[0].name.replace(/\.pdf$/i, '') : '';
+}
+};
+function loadImage(file) {
+return new Promise((res, rej) => { const img = new Image(); img.onload = () => res(img); img.onerror = rej; img.src = URL.createObjectURL(file); });
+}
+function imageToJpeg(img, maxSide, quality) {
+const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
+const w = Math.round(img.naturalWidth * scale), h = Math.round(img.naturalHeight * scale);
+const c = document.createElement('canvas'); c.width = w; c.height = h;
+const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+return { dataUrl: c.toDataURL('image/jpeg', quality), w, h };
+}
+async function photosToPdf(files) {
+const { jsPDF } = window.jspdf;
+const pdf = new jsPDF({ unit: 'pt', format: 'a4', compress: true });
+const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight(), m = 24;
+let thumb = null;
+for (let i = 0; i < files.length; i++) {
+const img = await loadImage(files[i]);
+const j = imageToJpeg(img, 1600, 0.72);
+if (i === 0) thumb = imageToJpeg(img, 160, 0.6).dataUrl;
+if (i > 0) pdf.addPage();
+const r = Math.min((pw - 2 * m) / j.w, (ph - 2 * m) / j.h);
+const w = j.w * r, h = j.h * r;
+pdf.addImage(j.dataUrl, 'JPEG', (pw - w) / 2, (ph - h) / 2, w, h);
+}
+return { bytes: new Uint8Array(pdf.output('arraybuffer')), pages: files.length, thumb };
+}
+function bytesToB64(bytes) { let s = ''; const step = 0x8000; for (let i = 0; i < bytes.length; i += step) s += String.fromCharCode.apply(null, bytes.subarray(i, i + step)); return btoa(s); }
+function b64ToBytes(b64) { const s = atob(b64); const out = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i); return out; }
+window.saveUpload = async function () {
+const err = document.getElementById('uploadError');
+const btn = document.getElementById('uploadSaveBtn');
+err.classList.add('hidden');
+if (!uploadQueue.length) { err.textContent = 'Toma una foto o elige un archivo.'; err.classList.remove('hidden'); return; }
+if (!state.db || !state.auth?.currentUser) { err.textContent = 'Inicia sesión para guardar documentos.'; err.classList.remove('hidden'); return; }
+btn.disabled = true; btn.textContent = 'Preparando PDF…';
+try {
+let bytes, pages = null, thumb = null;
+if (uploadQueue[0].type === 'application/pdf') {
+if (uploadQueue[0].size > DOC_MAX_PDF) throw new Error('El PDF pesa más de 5 MB.');
+bytes = new Uint8Array(await uploadQueue[0].arrayBuffer());
+} else {
+({ bytes, pages, thumb } = await photosToPdf(uploadQueue));
+}
+if (docsUsedBytes() + bytes.length > docsLimitBytes()) { closeUploadSheet(); openUpgrade('storage'); return; }
+btn.textContent = 'Subiendo…';
+const b64 = bytesToB64(bytes);
+const chunks = [];
+for (let i = 0; i < b64.length; i += DOC_CHUNK) chunks.push(b64.slice(i, i + DOC_CHUNK));
+const id = 'doc-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+const fileRef = doc(state.db, 'bitacoras', ACTIVE_BITACORA_ID, 'files', id);
+const batch = writeBatch(state.db);
+chunks.forEach((data, i) => batch.set(doc(state.db, 'bitacoras', ACTIVE_BITACORA_ID, 'files', id, 'chunks', String(i).padStart(3, '0')), { i, data }));
+batch.set(fileRef, {
+title: document.getElementById('uploadTitle').value.trim() || (pages ? 'Foto de documento' : 'Documento'),
+date: document.getElementById('uploadDate').value || '',
+note: document.getElementById('uploadNote').value.trim(),
+folderId: document.getElementById('uploadFolder').value || 'f-otros',
+size: bytes.length, pages, thumb, chunks: chunks.length, type: 'application/pdf',
+createdAt: Date.now(), createdBy: myEmailLower(), createdByName: state.user?.fullName || myEmailLower()
+});
+await batch.commit();
+docsFolderId = document.getElementById('uploadFolder').value || docsFolderId;
+closeUploadSheet();
+renderDocs();
+showToast(`Documento guardado (${fmtSize(bytes.length)})`);
+} catch (e) {
+console.error(e);
+err.textContent = e?.code === 'permission-denied' ? 'Falta actualizar las reglas de Firebase para documentos.' : (e?.message?.includes('5 MB') ? e.message : 'No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.');
+err.classList.remove('hidden');
+} finally { btn.disabled = false; btn.textContent = 'Guardar documento'; }
+};
+// ---------- Ver, compartir, borrar ----------
+async function loadDocBlob(f) {
+const snap = await getDocs(collection(state.db, 'bitacoras', ACTIVE_BITACORA_ID, 'files', f.id, 'chunks'));
+const parts = (snap.docs || []).map(d => d.data()).sort((a, b) => a.i - b.i).map(c => c.data).join('');
+return new Blob([b64ToBytes(parts)], { type: 'application/pdf' });
+}
+window.openDoc = async function (id) {
+const f = (state.files || []).find(x => x.id === id);
+if (!f) return;
+currentDoc = { meta: f, blob: null, url: null };
+document.getElementById('docViewerTitle').textContent = f.title || 'Documento';
+const body = document.getElementById('docViewerBody');
+body.innerHTML = '<p class="text-center text-sm text-sprout-600 dark:text-sprout-300 py-10">Abriendo…</p>';
+document.getElementById('docViewer').classList.remove('hidden');
+try {
+const blob = await loadDocBlob(f);
+const url = URL.createObjectURL(blob);
+currentDoc.blob = blob; currentDoc.url = url;
+body.innerHTML = `<div class="rounded-2xl overflow-hidden bg-white h-full min-h-[60vh]"><object data="${url}" type="application/pdf" class="w-full h-full min-h-[60vh]"><div class="p-6 text-center"><p class="text-sm text-sprout-700">Tu navegador no muestra el PDF aquí.</p><a href="${url}" target="_blank" rel="noopener" class="inline-block mt-3 px-4 py-2 rounded-xl bg-sprout-600 text-white text-sm font-bold">Abrir PDF</a></div></object></div>
+${f.note ? `<p class="text-xs text-sprout-700 dark:text-sprout-200 mt-3">${escapeHtml(f.note)}</p>` : ''}`;
+} catch (e) {
+console.error(e);
+body.innerHTML = '<p class="text-center text-sm text-rose-600 py-10">No se pudo abrir el documento. Revisa tu conexión.</p>';
+}
+};
+window.closeDocViewer = function () {
+document.getElementById('docViewer').classList.add('hidden');
+if (currentDoc?.url) URL.revokeObjectURL(currentDoc.url);
+currentDoc = null;
+};
+function docFileName() { return ((currentDoc?.meta?.title || 'documento').replace(/[^\w\sáéíóúñÁÉÍÓÚÑ-]/g, '').trim() || 'documento') + '.pdf'; }
+window.shareCurrentDoc = async function () {
+if (!currentDoc?.blob) return;
+const file = new File([currentDoc.blob], docFileName(), { type: 'application/pdf' });
+if (navigator.canShare && navigator.canShare({ files: [file] })) {
+try { await navigator.share({ files: [file], title: currentDoc.meta.title }); } catch (e) {}
+} else downloadCurrentDoc();
+};
+window.downloadCurrentDoc = function () {
+if (!currentDoc?.url) return;
+const a = document.createElement('a'); a.href = currentDoc.url; a.download = docFileName(); document.body.appendChild(a); a.click(); a.remove();
+};
+window.deleteCurrentDoc = async function () {
+if (!currentDoc?.meta) return;
+if (!confirm(`¿Borrar "${currentDoc.meta.title}"? No se puede deshacer.`)) return;
+try {
+const f = currentDoc.meta;
+const batch = writeBatch(state.db);
+for (let i = 0; i < (f.chunks || 0); i++) batch.delete(doc(state.db, 'bitacoras', ACTIVE_BITACORA_ID, 'files', f.id, 'chunks', String(i).padStart(3, '0')));
+batch.delete(doc(state.db, 'bitacoras', ACTIVE_BITACORA_ID, 'files', f.id));
+await batch.commit();
+closeDocViewer();
+showToast('Documento borrado');
+} catch (e) { console.error(e); showToast('No se pudo borrar'); }
+};
 // ====================== SINCRONIZACIÓN SIN PÉRDIDAS ======================
 // Fusión de 3 vías por registro: se compara lo local y lo remoto contra la
 // última versión confirmada en la nube ("base"). Nada se sobrescribe a ciegas:
 // - registros nuevos de cualquier dispositivo se conservan siempre;
 // - una edición local gana solo si ese registro cambió aquí;
 // - un registro desaparece solo si alguien lo borró explícitamente (lápida).
-const SYNC_COLLECTIONS = ['events', 'growth', 'meds', 'health'];
+const SYNC_COLLECTIONS = ['events', 'growth', 'meds', 'health', 'folders'];
 function hashItem(obj) {
 const s = JSON.stringify(obj);
 let h1 = 0x811c9dc5;
@@ -1947,13 +2292,15 @@ const remote = snap.exists() ? snap.data() : {};
 state.remotePlan = remote.plan || 'free';
 const m = computeMerge(remote);
 applyMerged(m);
-const remoteView = { events: remote.events || [], growth: remote.growth || [], meds: remote.meds || [], health: remote.health || [], deleted: remote.deleted || {} };
+const remoteView = { events: remote.events || [], growth: remote.growth || [], meds: remote.meds || [], health: remote.health || [], folders: remote.folders || [], deleted: remote.deleted || {} };
 const myEmail = (state.auth?.currentUser?.email || '').toLowerCase();
 const famEmails = (m.babyProfile?.family || []).map(f => (f.email || '').toLowerCase()).filter(Boolean);
 const remoteMembers = Array.isArray(remote.memberEmails) ? remote.memberEmails : [];
 const timerOutdated = (state.sleepTimer?.updatedAt || 0) > (remote.sleepTimer?.updatedAt || 0);
 const membersOutdated = snap.exists() && [myEmail, ...famEmails].some(e => e && !remoteMembers.includes(e));
-const needsPush = !snap.exists() ? (m.events.length + m.growth.length + m.meds.length + m.health.length > 0) : (!sameCollections(m, remoteView) || state.profileDirty || membersOutdated || timerOutdated);
+const addedDefaults = ensureDefaultFolders();
+if (addedDefaults) { localStorage.setItem(STORAGE_KEYS.folders, JSON.stringify(state.folders)); renderDocs(); }
+const needsPush = addedDefaults || !snap.exists() ? (addedDefaults || m.events.length + m.growth.length + m.meds.length + m.health.length > 0) : (!sameCollections(m, remoteView) || state.profileDirty || membersOutdated || timerOutdated);
 if (needsPush) {
 pushStateToCloud();
 } else {
@@ -1991,6 +2338,7 @@ events: m.events,
 growth: m.growth,
 meds: m.meds,
 health: m.health,
+folders: m.folders,
 ...(m.sleepTimer ? { sleepTimer: m.sleepTimer } : {}),
 ...(state.plusInterest ? { plusInterest: state.plusInterest } : {}),
 deleted: m.deleted,
@@ -2024,6 +2372,7 @@ localStorage.setItem(STORAGE_KEYS.events, JSON.stringify(state.events));
 localStorage.setItem(STORAGE_KEYS.growth, JSON.stringify(state.growth));
 localStorage.setItem(STORAGE_KEYS.meds, JSON.stringify(state.meds));
 localStorage.setItem(STORAGE_KEYS.health, JSON.stringify(state.health));
+localStorage.setItem(STORAGE_KEYS.folders, JSON.stringify(state.folders || []));
 localStorage.setItem(STORAGE_KEYS.updatedAt, String(state.updatedAt));
 }
 function saveState(enqueueChange = true, actionMeta = null) {
@@ -2045,6 +2394,7 @@ state.events = JSON.parse(localStorage.getItem(STORAGE_KEYS.events) || '[]');
 state.growth = JSON.parse(localStorage.getItem(STORAGE_KEYS.growth) || '[]');
 state.meds = JSON.parse(localStorage.getItem(STORAGE_KEYS.meds) || '[]');
 state.health = JSON.parse(localStorage.getItem(STORAGE_KEYS.health) || '[]');
+state.folders = JSON.parse(localStorage.getItem(STORAGE_KEYS.folders) || '[]');
 state.queue = JSON.parse(localStorage.getItem(STORAGE_KEYS.queue) || '[]');
 state.updatedAt = parseInt(localStorage.getItem(STORAGE_KEYS.updatedAt) || '0', 10);
 const savedProfile = JSON.parse(localStorage.getItem(STORAGE_KEYS.profile) || 'null');
@@ -3477,6 +3827,7 @@ renderTimeline();
 renderGrowthTab();
 renderMeds();
 renderHealth();
+renderDocs();
 renderWhoCard();
 renderReportPreview();
 updateAlertPermissionLabel();
@@ -3485,7 +3836,7 @@ updateAlertPermissionLabel();
 // GitHub Pages guarda la página en caché unos minutos y la app instalada puede
 // quedarse con una versión vieja. Se compara con version.json (sin caché) al abrir,
 // al volver a la app y cada 5 minutos; si hay versión nueva, se recarga sola.
-const APP_VERSION = '20261130133525';
+const APP_VERSION = '20261130134725';
 async function checkForUpdate() {
 try {
 const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });

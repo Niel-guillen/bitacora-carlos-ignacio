@@ -13,7 +13,6 @@ service cloud.firestore {
     }
 
     // Cada bitácora (un bebé) guarda en "memberEmails" los correos de su familia.
-    // Solo esos correos pueden verla, buscarla o editarla.
     match /bitacoras/{bitacoraId} {
       allow read: if signedIn()
         && myEmail() in resource.data.memberEmails;
@@ -34,6 +33,15 @@ service cloud.firestore {
           && request.resource.data.text.size() <= 1000
           && request.resource.data.createdAt is int;
         allow update, delete: if false;
+      }
+
+      // Documentos (ficha) y su contenido en pedazos
+      match /files/{fileId} {
+        allow read, create, update, delete: if signedIn() && isMemberOf(bitacoraId);
+        match /chunks/{chunkId} {
+          allow read, create, delete: if signedIn() && isMemberOf(bitacoraId);
+          allow update: if false;
+        }
       }
     }
   }
