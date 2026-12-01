@@ -11,6 +11,30 @@ service cloud.firestore {
     function isMemberOf(bitacoraId) {
       return myEmail() in get(/databases/$(database)/documents/bitacoras/$(bitacoraId)).data.memberEmails;
     }
+    // Dueño = quien creó la bitácora
+    function ownerOf(d) {
+      return d.get('ownerEmail', d.get('createdBy', ''));
+    }
+    function isOwner() {
+      return myEmail() == ownerOf(resource.data);
+    }
+    // El dueño no cambia. Una bitácora antigua sin dueño la reclama
+    // una sola vez la primera persona de su familia.
+    function ownerOk() {
+      return (request.resource.data.get('ownerEmail', '') == resource.data.get('ownerEmail', '')
+          && request.resource.data.get('createdBy', '') == resource.data.get('createdBy', ''))
+        || (ownerOf(resource.data) == ''
+          && request.resource.data.get('createdBy', '') == ''
+          && request.resource.data.get('ownerEmail', '') == myEmail()
+          && myEmail() == resource.data.babyProfile.family[0].email.lower());
+    }
+    // Solo el dueño puede quitar personas
+    function membersOk() {
+      return request.resource.data.memberEmails.hasAll(resource.data.memberEmails) || isOwner();
+    }
+    function removedOk() {
+      return request.resource.data.get('removedMembers', {}) == resource.data.get('removedMembers', {}) || isOwner();
+    }
 
     // Cada bitácora (un bebé) guarda en "memberEmails" los correos de su familia.
     match /bitacoras/{bitacoraId} {
@@ -18,10 +42,19 @@ service cloud.firestore {
         && myEmail() in resource.data.memberEmails;
       allow update: if signedIn()
         && myEmail() in resource.data.memberEmails
-        && myEmail() in request.resource.data.memberEmails;
+        && myEmail() in request.resource.data.memberEmails
+        && ownerOk()
+        && membersOk()
+        && removedOk();
       allow create: if signedIn()
-        && myEmail() in request.resource.data.memberEmails;
+        && myEmail() in request.resource.data.memberEmails
+        && request.resource.data.get('ownerEmail', myEmail()) == myEmail();
       allow delete: if false;
+
+      // Meses anteriores (tomas, pañales, sueño y salud), uno por mes
+      match /archive/{month} {
+        allow read, write: if signedIn() && isMemberOf(bitacoraId);
+      }
 
       // Chat de la familia
       match /messages/{messageId} {
@@ -47,6 +80,16 @@ service cloud.firestore {
           allow read, create, delete: if signedIn() && isMemberOf(bitacoraId);
           allow update: if false;
         }
+      }
+
+      // Errores de la app (solo se escriben; se leen desde la consola de Firebase)
+      match /errors/{errorId} {
+        allow create: if signedIn() && isMemberOf(bitacoraId)
+          && request.resource.data.keys().hasOnly(['message', 'stack', 'at', 'email', 'version', 'ua', 'where'])
+          && request.resource.data.message is string
+          && request.resource.data.message.size() <= 500
+          && request.resource.data.get('stack', '').size() <= 2000;
+        allow read, update, delete: if false;
       }
     }
   }

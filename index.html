@@ -16,54 +16,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
+<script>
+// Abrir sin conexión (solo en la web publicada)
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+<link rel="stylesheet" href="app.css?v=20261201160942" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script>
-if (window.tailwind) tailwind.config = {
-darkMode: 'class',
-theme: {
-extend: {
-fontFamily: {
-display: ['Outfit', 'sans-serif'],
-sans: ['DM Sans', 'sans-serif'],
-},
-colors: {
-sprout: {
-50: '#FAF9F5',
-100: '#E9F6EE',
-200: '#B7E4C7',
-300: '#95D5B2',
-400: '#74C69D',
-500: '#40916C',
-600: '#2D6A4F',
-700: '#245A43',
-800: '#1B4332',
-900: '#133527',
-950: '#0B1F17',
-},
-peach: {
-100: '#FDEBDC',
-200: '#FAD3B3',
-400: '#F4A261',
-500: '#E78A44',
-},
-mint: {
-100: '#F9FEFB',
-200: '#E8FBF2',
-300: '#CCF6E2',
-400: '#A6F0CF',
-500: '#6EE7B7',
-600: '#55B58F',
-700: '#387D62',
-800: '#1C4535',
-900: '#061911',
-}
-}
-}
-}
-}
-</script>
 <style>
 body {
 font-family: 'DM Sans', sans-serif;
@@ -485,7 +444,7 @@ Ahora
 <form id="feedingForm" onsubmit="handleAddFeeding(event)" class="space-y-4">
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 <div>
-<label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Fecha y hora *</label>
+<label for="feedDatetime" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Fecha y hora *</label>
 <input type="datetime-local" id="feedDatetime" onchange="updateNextFeedPreview()" required class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
 </div>
 <div>
@@ -495,7 +454,7 @@ Ahora
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 <div>
-<label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Tipo de leche *</label>
+<label for="feedType" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Tipo de leche *</label>
 <select id="feedType" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500">
 <option value="Leche Materna">Leche Materna</option>
 <option value="Fórmula">Fórmula</option>
@@ -503,7 +462,7 @@ Ahora
 </select>
 </div>
 <div>
-<label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Próxima toma cada</label>
+<label for="feedInterval" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Próxima toma cada</label>
 <select id="feedInterval" onchange="updateNextFeedPreview()" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500">
 <option value="1.5">1.5 horas</option>
 <option value="2">2 horas</option>
@@ -574,10 +533,10 @@ Ambos
 <p class="text-xs text-sprout-600/80 dark:text-sprout-300/80">Edita hora, onzas o tipo · Usa "+ Continuar" si se durmió y siguió comiendo</p>
 </div>
 <div class="flex items-center gap-2 flex-wrap">
-<select id="caregiverFilter" onchange="renderTimeline()" class="max-w-[9.5rem] truncate px-3 py-1.5 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-xs font-bold focus:outline-none">
+<select id="caregiverFilter" aria-label="Filtrar por persona" onchange="renderTimeline()" class="max-w-[9.5rem] truncate px-3 py-1.5 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-xs font-bold focus:outline-none">
 <option value="ALL">Todos</option>
 </select>
-<select id="eventTypeFilter" onchange="renderTimeline()" class="max-w-[9.5rem] truncate px-3 py-1.5 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-xs font-bold focus:outline-none">
+<select id="eventTypeFilter" aria-label="Filtrar por tipo de registro" onchange="renderTimeline()" class="max-w-[9.5rem] truncate px-3 py-1.5 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-xs font-bold focus:outline-none">
 <option value="ALL">Todo</option>
 <option value="feed">Tomas</option>
 <option value="diaper">Pañales</option>
@@ -598,7 +557,7 @@ Ambos
 <h2 class="text-base font-bold text-sprout-800 dark:text-white mb-4">Nuevo Control</h2>
 <form id="growthForm" onsubmit="handleAddGrowth(event)" class="space-y-4">
 <div>
-<label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Fecha *</label>
+<label for="growthDate" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Fecha *</label>
 <input type="date" id="growthDate" required class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
 </div>
 <div class="grid grid-cols-2 gap-3">
@@ -716,7 +675,7 @@ Agendar próxima toma
 <input type="text" id="medDose" required placeholder="Ej. 0.5 ml" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
 </div>
 <div>
-<label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Frecuencia *</label>
+<label for="medFrequency" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Frecuencia *</label>
 <select id="medFrequency" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500">
 <option value="4">Cada 4 horas</option>
 <option value="6">Cada 6 horas</option>
@@ -727,12 +686,12 @@ Agendar próxima toma
 </div>
 </div>
 <div>
-<label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Última o primera dosis *</label>
+<label for="medLastDose" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Última o primera dosis *</label>
 <input type="datetime-local" id="medLastDose" required class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
 </div>
 <div class="grid grid-cols-2 gap-3">
 <div>
-<label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Duración</label>
+<label for="medDuration" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Duración</label>
 <select id="medDuration" onchange="document.getElementById('medDurationCustomBox').classList.toggle('hidden', this.value !== 'custom')" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500">
 <option value="">Continuo (sin fin)</option>
 <option value="3">3 días</option>
@@ -777,10 +736,10 @@ Guardar Tratamiento
 <p class="text-xs text-sprout-600/80 dark:text-sprout-300/80">Copia para WhatsApp o descarga en PDF</p>
 </div>
 <div class="flex flex-wrap gap-2">
-<button type="button" onclick="setReportRange('12h')" class="report-range-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sprout-600 text-white cursor-pointer">12h</button>
-<button type="button" onclick="setReportRange('today')" class="report-range-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-200 cursor-pointer">Hoy</button>
-<button type="button" onclick="setReportRange('7d')" class="report-range-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-200 cursor-pointer">7 días</button>
-<button type="button" onclick="setReportRange('30d')" class="report-range-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-200 cursor-pointer">30 días</button>
+<button type="button" onclick="setReportRange('12h')" class="report-range-btn px-3 py-2 rounded-xl text-xs font-bold bg-sprout-600 text-white cursor-pointer">12h</button>
+<button type="button" onclick="setReportRange('today')" class="report-range-btn px-3 py-2 rounded-xl text-xs font-semibold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-200 cursor-pointer">Hoy</button>
+<button type="button" onclick="setReportRange('7d')" class="report-range-btn px-3 py-2 rounded-xl text-xs font-semibold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-200 cursor-pointer">7 días</button>
+<button type="button" onclick="setReportRange('30d')" class="report-range-btn px-3 py-2 rounded-xl text-xs font-semibold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-200 cursor-pointer">30 días</button>
 </div>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -917,7 +876,7 @@ Descargar PDF
 <p class="text-xs text-sprout-600/80 dark:text-sprout-300/80 mt-0.5">Para tu bebé. Solo la verán las personas que invites.</p>
 <label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mt-4 mb-1">Nombre del bebé</label>
 <input id="newBabyName" type="text" maxlength="40" placeholder="Ej. Sofía" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white" />
-<label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mt-3 mb-1">Fecha de nacimiento (o fecha probable de parto)</label>
+<label for="newBabyBirth" class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mt-3 mb-1">Fecha de nacimiento (o fecha probable de parto)</label>
 <input id="newBabyBirth" type="date" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white" />
 <button id="createBitacoraBtn" type="button" onclick="createBitacora()" class="w-full mt-4 py-3 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-sm font-extrabold cursor-pointer">Crear bitácora</button>
 <p id="createBitacoraError" class="hidden text-xs font-semibold text-rose-600 mt-2"></p>
@@ -943,10 +902,10 @@ Descargar PDF
 </div>
 <div id="chatMessages" class="flex-1 overflow-y-auto max-w-3xl w-full mx-auto px-4 py-4 space-y-2"></div>
 <div id="chatTasks" class="hidden flex-1 overflow-y-auto max-w-3xl w-full mx-auto px-4 py-4 space-y-3"></div>
-<form onsubmit="sendChatMessage(event)" class="max-w-3xl w-full mx-auto px-3 pt-2 flex items-end gap-2" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));">
-<button type="button" onclick="openTaskSheet('task')" title="Nueva tarea" class="w-12 h-12 shrink-0 rounded-2xl bg-mint-300 dark:bg-mint-800 text-sprout-800 dark:text-white flex items-center justify-center cursor-pointer"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg></button>
-<button type="button" onclick="openTaskSheet('checklist')" title="Nueva lista" class="w-12 h-12 shrink-0 rounded-2xl bg-peach-100 dark:bg-sprout-800 text-peach-500 flex items-center justify-center cursor-pointer"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/></svg></button>
-<textarea id="chatInput" rows="1" maxlength="1000" placeholder="Escribe un mensaje…" class="flex-1 resize-none max-h-32 px-4 py-3 rounded-2xl bg-white dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white shadow-sm border-0 focus:ring-2 focus:ring-sprout-400"></textarea>
+<form onsubmit="sendChatMessage(event)" class="max-w-3xl w-full mx-auto px-2 min-[360px]:px-3 pt-2 flex items-end gap-1.5 min-[360px]:gap-2" style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));">
+<button type="button" onclick="openTaskSheet('task')" title="Nueva tarea" class="w-10 h-10 min-[360px]:w-12 min-[360px]:h-12 shrink-0 rounded-2xl bg-mint-300 dark:bg-mint-800 text-sprout-800 dark:text-white flex items-center justify-center cursor-pointer"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg></button>
+<button type="button" onclick="openTaskSheet('checklist')" title="Nueva lista" class="w-10 h-10 min-[360px]:w-12 min-[360px]:h-12 shrink-0 rounded-2xl bg-peach-100 dark:bg-sprout-800 text-peach-500 flex items-center justify-center cursor-pointer"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"/></svg></button>
+<textarea id="chatInput" rows="1" maxlength="1000" aria-label="Mensaje" placeholder="Mensaje…" class="flex-1 min-w-0 resize-none max-h-32 px-3 min-[360px]:px-4 py-3 rounded-2xl bg-white dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white shadow-sm border-0 focus:ring-2 focus:ring-sprout-400"></textarea>
 <button type="submit" class="w-12 h-12 shrink-0 rounded-2xl bg-sprout-600 text-white flex items-center justify-center cursor-pointer" title="Enviar">
 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
 </button>
@@ -1024,9 +983,9 @@ Descargar PDF
 <label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mt-4 mb-1">Nombre</label>
 <input id="uploadTitle" type="text" maxlength="80" placeholder="Ej. Récipe antibiótico" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white" />
 <div class="grid grid-cols-2 gap-2 mt-3">
-<div><label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mb-1">Fecha</label>
+<div><label for="uploadDate" class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mb-1">Fecha</label>
 <input id="uploadDate" type="date" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white" /></div>
-<div><label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mb-1">Carpeta</label>
+<div><label for="uploadFolder" class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mb-1">Carpeta</label>
 <select id="uploadFolder" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white"></select></div>
 </div>
 <label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mt-3 mb-1">Nota (opcional)</label>
@@ -1044,7 +1003,7 @@ Descargar PDF
 <p id="folderParentLabel" class="text-xs text-sprout-600/80 dark:text-sprout-300/80 mt-0.5"></p>
 <label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mt-4 mb-1">Nombre</label>
 <input id="folderName" type="text" maxlength="50" placeholder="Ej. Consulta pediatra" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white" />
-<label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mt-3 mb-1">Fecha (opcional)</label>
+<label for="folderDate" class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mt-3 mb-1">Fecha (opcional)</label>
 <input id="folderDate" type="date" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white" />
 <button type="button" onclick="saveFolder()" class="w-full mt-5 py-3.5 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-base font-extrabold cursor-pointer">Crear carpeta</button>
 </div>
@@ -1076,9 +1035,9 @@ Descargar PDF
 <button type="button" onclick="addChecklistRow()" class="mt-2 text-xs font-bold text-sprout-600 dark:text-sprout-300 cursor-pointer">+ Agregar elemento</button>
 </div>
 <div class="grid grid-cols-2 gap-2 mt-3">
-<div><label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mb-1">Para</label>
+<div><label for="taskAssignee" class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mb-1">Para</label>
 <select id="taskAssignee" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white"></select></div>
-<div><label class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mb-1">Para cuándo (opcional)</label>
+<div><label for="taskDue" class="block text-xs font-bold text-sprout-700 dark:text-sprout-200 mb-1">Para cuándo (opcional)</label>
 <input id="taskDue" type="datetime-local" class="w-full px-3 py-2.5 rounded-xl bg-sprout-50 dark:bg-sprout-800 text-sm text-sprout-800 dark:text-white" /></div>
 </div>
 <button type="button" onclick="saveTask()" class="w-full mt-5 py-3.5 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-base font-extrabold cursor-pointer">Enviar al chat</button>
@@ -1127,17 +1086,17 @@ Descargar PDF
 <input type="hidden" id="editEventId" />
 <input type="hidden" id="editContinueMode" value="false" />
 <div>
-<label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Fecha y hora</label>
+<label for="editEventDatetime" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Fecha y hora</label>
 <input type="datetime-local" id="editEventDatetime" required class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm" />
 </div>
 <div id="editFeedFields" class="space-y-3">
 <div class="grid grid-cols-2 gap-3">
 <div>
-<label id="editOuncesLabel" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Onzas</label>
+<label for="editEventOunces" id="editOuncesLabel" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Onzas</label>
 <input type="number" step="0.5" min="0" max="32" id="editEventOunces" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm" />
 </div>
 <div>
-<label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Tipo de leche</label>
+<label for="editEventFeedType" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Tipo de leche</label>
 <select id="editEventFeedType" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm">
 <option value="Leche Materna">Leche Materna</option>
 <option value="Fórmula">Fórmula</option>
@@ -1147,7 +1106,7 @@ Descargar PDF
 </div>
 </div>
 <div id="editDiaperFields" class="hidden">
-<label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Tipo de pañal</label>
+<label for="editEventDiaperType" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Tipo de pañal</label>
 <select id="editEventDiaperType" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm">
 <option value="Pipí">Pipí</option>
 <option value="Popó">Popó</option>
@@ -1155,11 +1114,11 @@ Descargar PDF
 </select>
 </div>
 <div id="editSleepFields" class="hidden">
-<label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Duración (minutos)</label>
+<label for="editEventSleepMins" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Duración (minutos)</label>
 <input type="number" min="1" max="1440" id="editEventSleepMins" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm" />
 </div>
 <div>
-<label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Nota</label>
+<label for="editEventNote" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Nota</label>
 <input type="text" id="editEventNote" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm" />
 </div>
 <button type="submit" id="editSubmitBtn" class="w-full py-2.5 px-4 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-sm font-bold transition cursor-pointer">
@@ -1177,11 +1136,11 @@ Guardar Cambios
 </div>
 <form onsubmit="saveBabyProfile(event)" class="space-y-3">
 <div>
-<label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Nombre del bebé</label>
+<label for="profileBabyName" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Nombre del bebé</label>
 <input type="text" id="profileBabyName" required class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm" />
 </div>
 <div>
-<label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Fecha de nacimiento (para edad y mesversarios)</label>
+<label for="profileBabyBirthDate" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Fecha de nacimiento (para edad y mesversarios)</label>
 <input type="date" id="profileBabyBirthDate" required class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm" />
 </div>
 <div class="rounded-2xl bg-sprout-100/80 dark:bg-sprout-800/60 p-3 space-y-2">
@@ -1198,15 +1157,12 @@ Guardar Cambios
 Guardar Perfil
 </button>
 </form>
-<div class="pt-2 flex items-center justify-between gap-2">
-<button type="button" onclick="openMilestoneModal(); closeProfileModal();" class="text-xs font-bold text-peach-500 hover:underline cursor-pointer">
-Simular / ver mesversario →
-</button>
-<button type="button" onclick="toggleDarkMode()" class="text-xs font-bold text-sprout-600 hover:underline cursor-pointer">Modo día/noche</button>
-<button type="button" onclick="syncPendingQueue(true)" class="text-xs font-bold text-sprout-600 hover:underline cursor-pointer">Sincronizar ahora</button>
-<button type="button" onclick="logoutCurrentUser()" class="text-xs font-bold text-rose-600 hover:underline cursor-pointer">
-Cerrar sesión
-</button>
+<div class="pt-2 grid grid-cols-2 gap-2">
+<button type="button" onclick="openMilestoneModal(); closeProfileModal();" class="min-h-[40px] px-2 rounded-xl bg-peach-100/70 dark:bg-sprout-900 text-xs font-bold text-peach-500 cursor-pointer">Ver mesversario</button>
+<button type="button" onclick="toggleDarkMode()" class="min-h-[40px] px-2 rounded-xl bg-sprout-100/80 dark:bg-sprout-900 text-xs font-bold text-sprout-700 dark:text-sprout-200 cursor-pointer">Modo día/noche</button>
+<button type="button" onclick="syncPendingQueue(true)" class="min-h-[40px] px-2 rounded-xl bg-sprout-100/80 dark:bg-sprout-900 text-xs font-bold text-sprout-700 dark:text-sprout-200 cursor-pointer">Sincronizar ahora</button>
+<button type="button" onclick="downloadMyData()" class="min-h-[40px] px-2 rounded-xl bg-sprout-100/80 dark:bg-sprout-900 text-xs font-bold text-sprout-700 dark:text-sprout-200 cursor-pointer">Descargar mis datos</button>
+<button type="button" onclick="logoutCurrentUser()" class="col-span-2 min-h-[40px] px-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 cursor-pointer">Cerrar sesión</button>
 </div>
 </div>
 </div>
@@ -1293,6 +1249,8 @@ sleepTimerMeta: 'sproutly_sleep_timer_meta_v1' + NS,
 simMilestone: 'sproutly_sim_milestone_v1' + NS,
 notifiedAlerts: 'sproutly_notified_alerts_v1' + NS,
 syncBase: 'sproutly_sync_base_v1' + NS,
+archiveBase: 'sproutly_archive_base_v1' + NS,
+removedMembers: 'sproutly_removed_members_v1' + NS,
 deleted: 'sproutly_deleted_v1' + NS,
 profileDirty: 'sproutly_profile_dirty_v1' + NS,
 health: 'sproutly_health_v1' + NS,
@@ -1656,6 +1614,7 @@ function startActiveBitacora() {
 bitacoraResolved = true;
 hideBitacoraPicker();
 startFirestoreListener();
+startArchiveListener();
 startChatListener();
 startFilesListener();
 startTasksListener();
@@ -2513,6 +2472,69 @@ window.markNotificationsRead = function () { localStorage.setItem(STORAGE_KEYS.n
 // - una edición local gana solo si ese registro cambió aquí;
 // - un registro desaparece solo si alguien lo borró explícitamente (lápida).
 const SYNC_COLLECTIONS = ['events', 'growth', 'meds', 'health', 'folders'];
+// Registros de meses cerrados (antes del mes pasado) viven en bitacoras/{id}/archive/{AAAA-MM}
+// para que el documento principal nunca llegue al límite de 1 MB de Firestore.
+const ARCHIVED = ['events', 'health'];
+const TOMBSTONE_TTL = 90 * 86400000;
+function archiveCutoffMs() { const d = new Date(); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 1); }
+function itemMs(it) { return new Date(it?.timestamp || 0).getTime() || 0; }
+function isCold(it) { const t = itemMs(it); return t > 0 && t < archiveCutoffMs(); }
+function monthKeyOf(it) { return new Date(itemMs(it)).toISOString().slice(0, 7); }
+function archiveRef(month) { return doc(state.db, 'bitacoras', ACTIVE_BITACORA_ID, 'archive', month); }
+// Lo que va al documento principal: lo reciente; lo viejo solo mientras el archivo no haya cargado
+function mainProjection(m, remote) {
+const o = {};
+SYNC_COLLECTIONS.forEach(c => {
+const list = Array.isArray(m[c]) ? m[c] : [];
+if (!ARCHIVED.includes(c)) { o[c] = list; return; }
+const inRemote = new Set((Array.isArray(remote?.[c]) ? remote[c] : []).map(x => x && x.id));
+o[c] = list.filter(x => !isCold(x) || (!state.archiveLoaded && inRemote.has(x.id)));
+});
+o.deleted = m.deleted || {};
+return o;
+}
+function loadArchiveBase() {
+try { state.archiveBase = JSON.parse(localStorage.getItem(STORAGE_KEYS.archiveBase) || 'null') || {}; } catch { state.archiveBase = {}; }
+ARCHIVED.forEach(c => { state.archiveBase[c] = state.archiveBase[c] || {}; });
+try { state.removedMembers = JSON.parse(localStorage.getItem(STORAGE_KEYS.removedMembers) || 'null') || {}; } catch { state.removedMembers = {}; }
+}
+function saveArchiveBase() { localStorage.setItem(STORAGE_KEYS.archiveBase, JSON.stringify(state.archiveBase)); }
+// Cambios viejos pendientes de subir al archivo, agrupados por mes
+function pendingArchiveWrites(m) {
+const byMonth = {};
+const touch = (mk) => (byMonth[mk] = byMonth[mk] || { put: { events: [], health: [] }, drop: new Set() });
+if (!state.archiveLoaded) return byMonth;
+ARCHIVED.forEach(c => {
+const base = state.archiveBase[c] || {};
+const present = new Map((m[c] || []).map(x => [x.id, x]));
+(m[c] || []).forEach(it => {
+if (!isCold(it)) return;
+const mk = monthKeyOf(it);
+const prev = base[it.id];
+if (prev !== hashItem(it) + '|' + mk) {
+touch(mk).put[c].push(it);
+if (prev && prev.split('|')[1] !== mk) touch(prev.split('|')[1]).drop.add(it.id);
+}
+});
+Object.entries(base).forEach(([id, v]) => {
+const mk = v.split('|')[1];
+const it = present.get(id);
+if (!it || !isCold(it) || (m.deleted || {})[id]) touch(mk).drop.add(id);
+});
+});
+return byMonth;
+}
+function isOwnerHere() {
+const me = (state.auth?.currentUser?.email || state.user?.email || '').toLowerCase();
+return !!me && (state.ownerEmail || '').toLowerCase() === me;
+}
+function mergeRemoved(remoteR, localR) {
+const out = { ...(remoteR || {}) };
+// Solo el dueño puede cambiar la lista de personas quitadas
+if (isOwnerHere()) Object.entries(localR || {}).forEach(([e, v]) => { if (!out[e] || (v?.at || 0) > (out[e]?.at || 0)) out[e] = v; });
+return out;
+}
+function isRemoved(email, removed) { const r = (removed || {})[(email || '').toLowerCase()]; return !!(r && r.removed); }
 function hashItem(obj) {
 const s = JSON.stringify(obj);
 let h1 = 0x811c9dc5;
@@ -2520,6 +2542,7 @@ for (let i = 0; i < s.length; i++) { h1 ^= s.charCodeAt(i); h1 = Math.imul(h1, 0
 return (h1 >>> 0).toString(36) + ':' + s.length;
 }
 function loadSyncMeta() {
+loadArchiveBase();
 try { state.syncBase = JSON.parse(localStorage.getItem(STORAGE_KEYS.syncBase) || 'null') || {}; } catch { state.syncBase = {}; }
 try { state.deleted = JSON.parse(localStorage.getItem(STORAGE_KEYS.deleted) || 'null') || {}; } catch { state.deleted = {}; }
 state.profileDirty = localStorage.getItem(STORAGE_KEYS.profileDirty) === 'true';
@@ -2539,6 +2562,9 @@ localStorage.setItem(STORAGE_KEYS.syncBase, JSON.stringify(state.syncBase));
 function computeMerge(remote) {
 remote = remote || {};
 const deleted = { ...(remote.deleted || {}), ...(state.deleted || {}) };
+// Las marcas de borrado se olvidan a los 90 días para no engordar el documento
+const nowMs = Date.now();
+Object.keys(deleted).forEach(id => { if (nowMs - (deleted[id] || 0) > TOMBSTONE_TTL) delete deleted[id]; });
 const base = state.syncBase || {};
 const out = {};
 SYNC_COLLECTIONS.forEach(c => {
@@ -2546,9 +2572,11 @@ const R = new Map((Array.isArray(remote[c]) ? remote[c] : []).filter(x => x && x
 const L = new Map((Array.isArray(state[c]) ? state[c] : []).filter(x => x && x.id).map(x => [x.id, x]));
 const B = base[c] || {};
 // Restaurado aquí (ej. "Deshacer") o agregado de nuevo: la lápida no aplica
-L.forEach((_, id) => { if (deleted[id] && B[id] === undefined) delete deleted[id]; });
+L.forEach((_, id) => { if (deleted[id] && B[id] === undefined && !(state.archiveBase?.[c] || {})[id]) delete deleted[id]; });
 // Borrados hechos en este dispositivo desde la última sincronización
 Object.keys(B).forEach(id => { if (!L.has(id) && !deleted[id]) deleted[id] = Date.now(); });
+// Borrados de registros viejos (que ya están en el archivo mensual)
+if (ARCHIVED.includes(c) && state.archiveLoaded) Object.keys(state.archiveBase?.[c] || {}).forEach(id => { if (!L.has(id) && !R.has(id) && !deleted[id]) deleted[id] = Date.now(); });
 const merged = [];
 new Set([...R.keys(), ...L.keys()]).forEach(id => {
 if (deleted[id]) return;
@@ -2569,8 +2597,9 @@ const remoteProfile = Object.fromEntries(Object.entries(remote.babyProfile || {}
 out.babyProfile = (state.profileDirty || !remote.babyProfile)
 ? { ...remoteProfile, ...localProfile }
 : { ...localProfile, ...remoteProfile };
+out.removedMembers = mergeRemoved(remote.removedMembers, state.removedMembers);
 const famMap = new Map();
-[...(remote.babyProfile?.family || []), ...(state.babyProfile?.family || [])].forEach(m => { if (m && m.email) famMap.set(m.email.toLowerCase(), m); });
+[...(remote.babyProfile?.family || []), ...(state.babyProfile?.family || [])].forEach(m => { if (m && m.email && !isRemoved(m.email, out.removedMembers)) famMap.set(m.email.toLowerCase(), m); });
 out.babyProfile.family = [...famMap.values()];
 const rt = remote.sleepTimer || null, lt = state.sleepTimer || null;
 out.sleepTimer = (lt && (!rt || (lt.updatedAt || 0) > (rt.updatedAt || 0))) ? lt : rt;
@@ -2582,6 +2611,8 @@ return SYNC_COLLECTIONS.every(c => JSON.stringify(hashesOf(a)[c]) === JSON.strin
 }
 function applyMerged(m) {
 SYNC_COLLECTIONS.forEach(c => { state[c] = m[c]; });
+state.removedMembers = m.removedMembers || {};
+localStorage.setItem(STORAGE_KEYS.removedMembers, JSON.stringify(state.removedMembers));
 state.deleted = m.deleted;
 localStorage.setItem(STORAGE_KEYS.deleted, JSON.stringify(state.deleted));
 state.babyProfile = m.babyProfile;
@@ -2592,6 +2623,79 @@ persistLocalOnly();
 applyBabyPersonalization();
 refreshAllUI();
 }
+// Bitácora creada antes de que existiera "dueño": la reclama quien aparece primero en la familia
+function legacyOwnerClaim(remote) {
+const me = (state.auth?.currentUser?.email || '').toLowerCase();
+const first = ((remote?.babyProfile?.family || [])[0]?.email || '').toLowerCase();
+return !!me && me === first;
+}
+// Solo para pruebas automáticas
+if (window.__DEV) Object.assign(window, { __S: () => state, __save: () => saveState(true, { type: 'test' }), __fam: () => getFamily(), __resolved: () => bitacoraResolved });
+let unsubscribeArchive = null;
+function startArchiveListener() {
+if (unsubscribeArchive || !state.db) return;
+unsubscribeArchive = onSnapshot(query(collection(state.db, 'bitacoras', ACTIVE_BITACORA_ID, 'archive')), (snap) => {
+const A = { events: new Map(), health: new Map() };
+(snap.docs || []).forEach(d => { const data = d.data() || {}; ARCHIVED.forEach(c => (Array.isArray(data[c]) ? data[c] : []).forEach(it => { if (it && it.id) A[c].set(it.id, { it, mk: d.id }); })); });
+const deleted = state.deleted || {};
+let dirty = false;
+ARCHIVED.forEach(c => {
+const prev = state.archiveBase[c] || {};
+const local = Array.isArray(state[c]) ? state[c] : [];
+const hot = local.filter(x => !isCold(x));
+const hotIds = new Set(hot.map(x => x.id));
+const L = new Map(local.filter(x => isCold(x)).map(x => [x.id, x]));
+const out = [];
+new Set([...A[c].keys(), ...L.keys()]).forEach(id => {
+if (deleted[id] || hotIds.has(id)) return;
+const a = A[c].get(id)?.it, l = L.get(id), bh = prev[id] ? prev[id].split('|')[0] : undefined;
+if (a && l) out.push(bh !== undefined && hashItem(l) !== bh ? l : a);
+else if (a) { if (bh !== undefined) { deleted[id] = Date.now(); dirty = true; } else out.push(a); }
+else out.push(l);
+});
+state[c] = [...hot, ...out].sort((x, y) => itemMs(y) - itemMs(x));
+state.archiveBase[c] = {};
+A[c].forEach((v, id) => { state.archiveBase[c][id] = hashItem(v.it) + '|' + v.mk; });
+});
+state.deleted = deleted;
+localStorage.setItem(STORAGE_KEYS.deleted, JSON.stringify(deleted));
+state.archiveLoaded = true;
+saveArchiveBase();
+persistLocalOnly();
+refreshAllUI();
+if (dirty || Object.keys(pendingArchiveWrites({ ...state, deleted })).length) pushStateToCloud();
+}, () => {});
+}
+// Copia completa de la bitácora en un archivo (respaldo de la familia)
+window.downloadMyData = function () {
+const data = {
+app: 'Sproutly', formato: 1, exportado: new Date().toISOString(), version: APP_VERSION, bitacora: ACTIVE_BITACORA_ID,
+perfil: state.babyProfile, registros: state.events, crecimiento: state.growth, medicinas: state.meds, salud: state.health,
+carpetas: state.folders, documentos: (state.files || []).map(({ id, title, date, note, folderId, size, mime, createdAt, createdByName }) => ({ id, title, date, note, folderId, size, mime, createdAt, createdByName })),
+chat: state.messages || [], tareas: state.tasks || []
+};
+const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+const a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = `sproutly-${getBabyName().toLowerCase().replace(/\s+/g, '-')}-${new Date().toISOString().slice(0, 10)}.json`;
+document.body.appendChild(a); a.click(); a.remove();
+setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+showToast('Copia de tus datos descargada');
+};
+window.removeFamilyMember = function (email) {
+email = (email || '').toLowerCase();
+if (!isOwnerHere()) { showToast('Solo quien creó la bitácora puede quitar personas'); return; }
+if (!confirm(`¿Quitar a ${email}? Dejará de ver la bitácora de ${getBabyName()}.`)) return;
+state.removedMembers = { ...(state.removedMembers || {}), [email]: { removed: true, at: Date.now() } };
+localStorage.setItem(STORAGE_KEYS.removedMembers, JSON.stringify(state.removedMembers));
+state.babyProfile.family = getFamily().filter(m => m.email.toLowerCase() !== email);
+localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(state.babyProfile));
+state.profileDirty = true;
+localStorage.setItem(STORAGE_KEYS.profileDirty, 'true');
+saveState(true, { type: 'family_remove' });
+renderProfileFamily();
+showToast('Persona quitada de la bitácora');
+};
 let unsubscribeSnapshot = null;
 function startFirestoreListener() {
 if (unsubscribeSnapshot || !state.docRef) return;
@@ -2599,9 +2703,14 @@ unsubscribeSnapshot = onSnapshot(state.docRef, (snap) => {
 if (snap.metadata?.hasPendingWrites) return;
 const remote = snap.exists() ? snap.data() : {};
 state.remotePlan = remote.plan || 'free';
+state.ownerEmail = remote.ownerEmail || remote.createdBy || '';
 const m = computeMerge(remote);
 applyMerged(m);
 const remoteView = { events: remote.events || [], growth: remote.growth || [], meds: remote.meds || [], health: remote.health || [], folders: remote.folders || [], deleted: remote.deleted || {} };
+const archivePending = Object.keys(pendingArchiveWrites(m)).length > 0;
+const removedOutdated = JSON.stringify(m.removedMembers || {}) !== JSON.stringify(remote.removedMembers || {});
+const memberRemovedPending = (remote.memberEmails || []).some(e => isRemoved(e, m.removedMembers));
+const ownerClaim = !remote.ownerEmail && !remote.createdBy && legacyOwnerClaim(remote);
 const myEmail = (state.auth?.currentUser?.email || '').toLowerCase();
 const famEmails = (m.babyProfile?.family || []).map(f => (f.email || '').toLowerCase()).filter(Boolean);
 const remoteMembers = Array.isArray(remote.memberEmails) ? remote.memberEmails : [];
@@ -2609,7 +2718,7 @@ const timerOutdated = (state.sleepTimer?.updatedAt || 0) > (remote.sleepTimer?.u
 const membersOutdated = snap.exists() && [myEmail, ...famEmails].some(e => e && !remoteMembers.includes(e));
 const addedDefaults = ensureDefaultFolders();
 if (addedDefaults) { localStorage.setItem(STORAGE_KEYS.folders, JSON.stringify(state.folders)); renderDocs(); }
-const needsPush = addedDefaults || !snap.exists() ? (addedDefaults || m.events.length + m.growth.length + m.meds.length + m.health.length > 0) : (!sameCollections(m, remoteView) || state.profileDirty || membersOutdated || timerOutdated);
+const needsPush = addedDefaults || !snap.exists() ? (addedDefaults || m.events.length + m.growth.length + m.meds.length + m.health.length > 0) : (!sameCollections(mainProjection(m, remote), remoteView) || state.profileDirty || membersOutdated || timerOutdated || archivePending || removedOutdated || memberRemovedPending || ownerClaim);
 if (needsPush) {
 pushStateToCloud();
 } else {
@@ -2633,32 +2742,71 @@ if (!state.cloudReady || !state.docRef || !navigator.onLine || !state.auth?.curr
 if (pushInFlight) { state.pushAgain = true; return pushInFlight; }
 pushInFlight = (async () => {
 try {
-let written = null;
+let written = null, mainWritten = null, archiveDone = null;
 await runTransaction(state.db, async (tx) => {
 const snap = await tx.get(state.docRef);
 const remote = snap.exists() ? snap.data() : {};
+if (snap.exists()) state.ownerEmail = remote.ownerEmail || remote.createdBy || '';
 const m = computeMerge(remote);
 written = m;
-tx.set(state.docRef, {
+// 1) Meses viejos: leer, unir y escribir (todas las lecturas antes que las escrituras)
+const plan = pendingArchiveWrites(m);
+const months = Object.keys(plan);
+const current = {};
+for (const mk of months) { const s = await tx.get(archiveRef(mk)); current[mk] = s.exists() ? s.data() : {}; }
+archiveDone = {};
+months.forEach(mk => {
+const cur = current[mk];
+const docOut = { month: mk, updatedAt: Date.now() };
+ARCHIVED.forEach(c => {
+const put = new Map(plan[mk].put[c].map(x => [x.id, x]));
+const kept = (Array.isArray(cur[c]) ? cur[c] : []).filter(x => x && x.id && !put.has(x.id) && !plan[mk].drop.has(x.id) && !m.deleted[x.id]);
+docOut[c] = [...kept, ...put.values()].sort((a, b) => itemMs(b) - itemMs(a));
+});
+archiveDone[mk] = docOut;
+tx.set(archiveRef(mk), docOut);
+});
+// 2) Documento principal: solo lo reciente
+const main = mainProjection(m, remote);
+mainWritten = main;
+const me = (state.auth?.currentUser?.email || '').toLowerCase();
+const payload = {
 babyName: getBabyName(),
 babyId: ACTIVE_BITACORA_ID,
 babyProfile: m.babyProfile,
-events: m.events,
-growth: m.growth,
-meds: m.meds,
-health: m.health,
-folders: m.folders,
+events: main.events,
+growth: main.growth,
+meds: main.meds,
+health: main.health,
+folders: main.folders,
 ...(m.sleepTimer ? { sleepTimer: m.sleepTimer } : {}),
 ...(state.plusInterest ? { plusInterest: state.plusInterest } : {}),
+...(Object.keys(m.removedMembers || {}).length ? { removedMembers: m.removedMembers } : {}),
+...(snap.exists() && !remote.ownerEmail && !remote.createdBy && legacyOwnerClaim(remote) ? { ownerEmail: me } : {}),
 deleted: m.deleted,
-memberEmails: [...new Set([...(Array.isArray(remote.memberEmails) ? remote.memberEmails : []), ...(m.babyProfile.family || []).map(f => (f.email || '').toLowerCase()), (state.auth?.currentUser?.email || '').toLowerCase()].filter(Boolean))],
+memberEmails: [...new Set([...(Array.isArray(remote.memberEmails) ? remote.memberEmails : []), ...(m.babyProfile.family || []).map(f => (f.email || '').toLowerCase()), me].filter(Boolean))].filter(e => e === me || !isRemoved(e, m.removedMembers)),
 updatedAt: Date.now(),
 lastEditor: getCaregiverName(),
-schemaVersion: 2
-}, { merge: true });
+schemaVersion: 3
+};
+// mergeFields reemplaza cada campo entero (así las marcas de borrado viejas sí se eliminan)
+tx.set(state.docRef, payload, snap.exists() ? { mergeFields: Object.keys(payload) } : { merge: true });
+});
+if (archiveDone) {
+Object.values(archiveDone).forEach(d => ARCHIVED.forEach(c => {
+Object.entries(state.archiveBase[c]).forEach(([id, v]) => { if (v.split('|')[1] === d.month) delete state.archiveBase[c][id]; });
+(d[c] || []).forEach(it => { state.archiveBase[c][it.id] = hashItem(it) + '|' + d.month; });
+}));
+saveArchiveBase();
+}
+// Lo viejo puede haber cambiado en este teléfono mientras subíamos (otro teléfono editó): se conserva lo actual
+ARCHIVED.forEach(c => {
+const current = new Map((state[c] || []).filter(x => isCold(x)).map(x => [x.id, x]));
+(written[c] || []).filter(x => isCold(x) && !current.has(x.id)).forEach(x => current.set(x.id, x));
+written[c] = [...(written[c] || []).filter(x => !isCold(x)), ...[...current.values()].filter(x => !written.deleted[x.id])].sort((x, y) => itemMs(y) - itemMs(x));
 });
 applyMerged(written);
-setSyncBase(written);
+setSyncBase(mainWritten);
 state.profileDirty = false;
 localStorage.removeItem(STORAGE_KEYS.profileDirty);
 state.queue = [];
@@ -2667,6 +2815,7 @@ updateSyncBadge();
 return true;
 } catch (e) {
 console.error('Sync error:', e);
+if (e?.code !== 'unavailable' && e?.code !== 'permission-denied' && e?.code !== 'aborted') reportError('Sync: ' + (e?.code || e?.message), e?.stack, 'push');
 updateSyncBadge();
 return false;
 } finally {
@@ -3751,7 +3900,7 @@ const pl = document.getElementById('profilePlanLine');
 if (pl) pl.innerHTML = `Plan ${PLAN_LIMITS[planKey].label}: ${getFamily().length} de ${PLAN_LIMITS[planKey].members} personas${planKey === 'free' ? ' · <button type="button" onclick="openUpgrade()" class="underline font-bold cursor-pointer">Conoce Plus</button>' : ''}`;
 const me = (state.user?.email || '').toLowerCase();
 const fam = getFamily();
-box.innerHTML = fam.length ? fam.map(m => `<div class="flex items-center justify-between gap-2 rounded-xl bg-white/70 dark:bg-sprout-950/60 px-3 py-2"><span class="min-w-0"><span class="block text-xs font-bold text-sprout-800 dark:text-white truncate">${escapeHtml(m.name || m.email)}${m.email.toLowerCase() === me ? ' (tú)' : ''}</span><span class="block text-[11px] text-sprout-600/80 dark:text-sprout-300/80 truncate">${escapeHtml(m.email)}</span></span></div>`).join('') : '<p class="text-xs text-sprout-600/80">Inicia sesión para aparecer aquí.</p>';
+box.innerHTML = fam.length ? fam.map(m => `<div class="flex items-center justify-between gap-2 rounded-xl bg-white/70 dark:bg-sprout-950/60 px-3 py-2"><span class="min-w-0"><span class="block text-xs font-bold text-sprout-800 dark:text-white truncate">${escapeHtml(m.name || m.email)}${m.email.toLowerCase() === me ? ' (tú)' : ''}</span><span class="block text-[11px] text-sprout-600/80 dark:text-sprout-300/80 truncate">${escapeHtml(m.email)}</span></span>${isOwnerHere() && m.email.toLowerCase() !== me ? `<button type="button" onclick="removeFamilyMember('${escapeHtml(m.email)}')" aria-label="Quitar a ${escapeHtml(m.name || m.email)}" class="shrink-0 px-3 py-2 rounded-xl text-xs font-bold text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/40 cursor-pointer">Quitar</button>` : (m.email.toLowerCase() === (state.ownerEmail || '').toLowerCase() ? '<span class="shrink-0 text-[10px] font-bold uppercase tracking-wide text-sprout-600 dark:text-sprout-300">Dueño</span>' : '')}</div>`).join('') : '<p class="text-xs text-sprout-600/80">Inicia sesión para aparecer aquí.</p>';
 }
 function renderCalFamily() {
 const me = (state.user?.email || '').toLowerCase();
@@ -3773,6 +3922,11 @@ const email = input.value.trim().toLowerCase();
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Escribe un correo válido'); return; }
 const fam = getFamily();
 if (!fam.some(m => m.email.toLowerCase() === email) && fam.length >= PLAN_LIMITS[currentPlan()].members) { openUpgrade('members'); return; }
+if (isRemoved(email, state.removedMembers)) {
+if (!isOwnerHere()) { showToast('Solo quien creó la bitácora puede volver a invitar a esta persona'); return; }
+state.removedMembers = { ...state.removedMembers, [email]: { removed: false, at: Date.now() } };
+localStorage.setItem(STORAGE_KEYS.removedMembers, JSON.stringify(state.removedMembers));
+}
 if (!fam.some(m => m.email.toLowerCase() === email)) {
 state.babyProfile.family = [...fam, { name: email.split('@')[0], email }];
 localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(state.babyProfile));
@@ -4136,8 +4290,8 @@ state.reportRange = range;
 const idxMap = { '12h': 0, 'today': 1, '7d': 2, '30d': 3 };
 document.querySelectorAll('.report-range-btn').forEach((btn, i) => {
 btn.className = i === (idxMap[range] ?? 0)
-? 'report-range-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sprout-600 text-white cursor-pointer'
-: 'report-range-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-200 cursor-pointer';
+? 'report-range-btn px-3 py-2 rounded-xl text-xs font-bold bg-sprout-600 text-white cursor-pointer'
+: 'report-range-btn px-3 py-2 rounded-xl text-xs font-semibold bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-200 cursor-pointer';
 });
 renderReportPreview();
 };
@@ -4274,7 +4428,7 @@ updateAlertPermissionLabel();
 // GitHub Pages guarda la página en caché unos minutos y la app instalada puede
 // quedarse con una versión vieja. Se compara con version.json (sin caché) al abrir,
 // al volver a la app y cada 5 minutos; si hay versión nueva, se recarga sola.
-const APP_VERSION = '20261201124712';
+const APP_VERSION = '20261201160942';
 async function checkForUpdate() {
 try {
 const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
@@ -4315,6 +4469,23 @@ if (tickCount % 15 === 0) { applyThemeAuto(); updateKPIs(); renderInsightsTab();
 if (tickCount % 30 === 0) renderNotifications();
 }, 1000);
 window.addEventListener('online', () => { updateSyncBadge(); syncPendingQueue(false); });
+// Errores de la app: se guardan en la bitácora para poder revisarlos (máx. 5 por sesión, sin repetir)
+const reportedErrors = new Set();
+function reportError(message, stack, where) {
+try {
+message = String(message || '').slice(0, 500);
+if (!message || /Script error|ResizeObserver|Failed to fetch|NetworkError|Load failed/i.test(message)) return;
+if (reportedErrors.has(message) || reportedErrors.size >= 5) return;
+reportedErrors.add(message);
+if (!state.db || !bitacoraResolved || !state.auth?.currentUser || window.__DEV) return;
+addDoc(collection(state.db, 'bitacoras', ACTIVE_BITACORA_ID, 'errors'), {
+message, stack: String(stack || '').slice(0, 2000), where: String(where || '').slice(0, 200),
+at: Date.now(), email: (state.auth.currentUser.email || '').toLowerCase(), version: APP_VERSION, ua: navigator.userAgent.slice(0, 200)
+}).catch(() => {});
+} catch {}
+}
+window.addEventListener('error', e => reportError(e.message, e.error?.stack, `${e.filename || ''}:${e.lineno || ''}`));
+window.addEventListener('unhandledrejection', e => reportError(e.reason?.message || e.reason, e.reason?.stack, 'promise'));
 window.addEventListener('offline', () => { updateSyncBadge(); });
 });
 </script>

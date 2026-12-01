@@ -1,0 +1,18 @@
+const DEV = window.__DEV || 'A';
+export const initializeApp=c=>({c});
+export const getFirestore=()=>({});export const doc=(...a)=>({a});
+export const enableIndexedDbPersistence=async()=>{};
+export const setDoc=async(r,d,o)=>{ const cur=JSON.parse(await window.__srvGet()||'null')||{}; await window.__srvSet(JSON.stringify({...cur,...d})); };
+export const runTransaction=async(db,fn)=>{ if(window.__OFFLINE) throw new Error('offline'); let toSet=null; const cur=JSON.parse(await window.__srvGet()||'null');
+ await fn({get:async()=>({exists:()=>!!cur,data:()=>cur}),set:(r,d,o)=>{toSet={...(cur||{}),...d}}}); if(toSet) await window.__srvSet(JSON.stringify(toSet)); };
+export const onSnapshot=(r,cb)=>{ let last=null; const tick=async()=>{ if(window.__OFFLINE) return; const s=await window.__srvGet(); if(s!==last){ last=s; const d=JSON.parse(s||'null'); cb({exists:()=>!!d,data:()=>d,metadata:{hasPendingWrites:false}}); } }; tick(); const t=setInterval(tick,250); return ()=>clearInterval(t); };
+const u={displayName:'Dev '+DEV,email:DEV+'@x.com',providerData:[{providerId:'password'}],uid:'u'+DEV};
+export const getAuth=()=>({currentUser:u});
+export class GoogleAuthProvider{setCustomParameters(){}};
+export const signInWithPopup=async()=>({user:u});export const signInWithRedirect=async()=>{};
+export const getRedirectResult=async()=>null;export const signInWithEmailAndPassword=async()=>({user:u});
+export const createUserWithEmailAndPassword=async()=>({user:u});export const updateProfile=async()=>{};
+export const signOut=async()=>{};export const onAuthStateChanged=(a,cb)=>{setTimeout(()=>cb(u),30);return()=>{}};
+export const collection=(...a)=>({path:a.slice(1)}); export const query=(c,...cons)=>({path:c.path,cons}); export const where=()=>({t:'where'}); export const orderBy=()=>({}); export const limit=()=>({});
+export const getDocs=async()=>{throw Object.assign(new Error('unsupported'),{code:'unimplemented'})}; export const addDoc=async()=>{};
+export const writeBatch=()=>({set(){},delete(){},commit:async()=>{}});

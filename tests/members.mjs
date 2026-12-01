@@ -1,0 +1,17 @@
+import puppeteer from 'puppeteer-core'; import fs from 'fs';
+const html=process.argv[2]; let server=JSON.stringify({events:[{id:'ev-1',kind:'feed',timestamp:new Date().toISOString(),ounces:3,feedType:'Fórmula',intervalHours:3}],growth:[],meds:[],babyProfile:{name:'Carlos Ignacio',birthDate:'2026-11-20',family:[{name:'Dev A',email:'a@x.com'}]}});
+const b=await puppeteer.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',args:['--no-sandbox']});
+const ctx=await b.createBrowserContext(); const p=await ctx.newPage();
+await p.exposeFunction('__srvGet',()=>server); await p.exposeFunction('__srvSet',s=>{server=s});
+await p.setRequestInterception(true);
+p.on('request',r=>{const u=r.url(); const js=body=>r.respond({contentType:'application/javascript',headers:{'Access-Control-Allow-Origin':'*'},body});
+ if(u.includes('firebasejs')) return js(fs.readFileSync('mockshared.js','utf8'));
+ if(u.includes('chart.js')) return js(fs.readFileSync('node_modules/chart.js/dist/chart.umd.js','utf8'));
+ if(u.startsWith('http')) return r.respond({status:404,body:''}); r.continue();});
+const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+await p.evaluateOnNewDocument(()=>{window.__DEV='A'}); await p.goto('file://'+html); await new Promise(r=>setTimeout(r,2500));
+console.log('memberEmails after opening (no new records):',JSON.parse(server).memberEmails);
+await p.evaluate(()=>{openProfileModal(); document.getElementById('profileNewEmail').value='Claudia@Example.com'; addFamilyEmail('profileNewEmail');}); await new Promise(r=>setTimeout(r,1500));
+console.log('after adding Claudia:',JSON.parse(server).memberEmails);
+console.log('profile list:',await p.$eval('#profileFamilyList',e=>e.innerText.replace(/\n/g,' | ')));
+console.log('errors',errs); await b.close();

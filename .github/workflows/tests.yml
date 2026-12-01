@@ -1,0 +1,28 @@
+name: Pruebas de Sproutly
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar dependencias de pruebas
+        working-directory: tests
+        run: npm install --no-audit --no-fund
+      - name: Revisar que los estilos estén compilados
+        run: |
+          printf '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n' > /tmp/in.css
+          npx --yes tailwindcss@3.4.19 -c tailwind.config.js -i /tmp/in.css -o /tmp/app.css --minify
+          cmp -s /tmp/app.css app.css || (echo "app.css está desactualizado: corre scripts/build-css.sh" && exit 1)
+      - name: Correr pruebas (dos teléfonos simulados)
+        working-directory: tests
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node run-all.mjs

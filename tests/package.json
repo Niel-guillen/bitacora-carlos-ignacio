@@ -1,0 +1,12 @@
+{
+  "name": "sproutly-tests",
+  "private": true,
+  "type": "module",
+  "description": "Pruebas automáticas de Sproutly (simulan dos teléfonos con Firestore en memoria)",
+  "scripts": { "test": "node run-all.mjs" },
+  "dependencies": {
+    "chart.js": "4.4.1",
+    "jspdf": "2.5.1",
+    "puppeteer-core": "^25.19.0"
+  }
+}

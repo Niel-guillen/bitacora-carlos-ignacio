@@ -1,0 +1,38 @@
+import puppeteer from 'puppeteer-core'; import fs from 'fs'; import { makeServer } from './server.mjs';
+const html=process.argv[2]; const css='';
+const now=Date.now(); const iso=ms=>new Date(ms).toISOString();
+const S=makeServer({ carlos_ignacio_guillen:{ babyProfile:{name:'Carlos Ignacio',birthDate:'2026-11-20',family:[{name:'Carlos Daniel Guillén',email:'a@x.com'}]}, memberEmails:['a@x.com'], events:[], growth:[],
+ meds:[{id:'med-old',name:'Fototerapia',dose:'1',frequencyHours:4,lastDoseAt:iso(now-3*3600e3)},
+       {id:'med-past',name:'Amoxicilina',dose:'2,5 ml',frequencyHours:8,lastDoseAt:iso(now-2*3600e3),startedAt:iso(now-5*86400e3),durationDays:5,endsAt:iso(now-1*3600e3)}], deleted:{} } });
+const b=await puppeteer.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',args:['--no-sandbox']});
+const p=await (await b.createBrowserContext()).newPage(); await p.setViewport({width:390,height:844,deviceScaleFactor:2,isMobile:true});
+await p.exposeFunction('__srv',(op,args)=>JSON.stringify(S.handle(op,JSON.parse(args))??null));
+await p.setRequestInterception(true);
+p.on('request',r=>{const u=r.url(); const js=body=>r.respond({contentType:'application/javascript',headers:{'Access-Control-Allow-Origin':'*'},body});
+ if(u.includes('firebasejs')) return js(fs.readFileSync('mockmulti.js','utf8'));
+ if(u.includes('fonts.googleapis.com/css')) return r.respond({contentType:'text/css',headers:{'Access-Control-Allow-Origin':'*'},body:''});
+ if(u.includes('chart.js')) return js(fs.readFileSync('node_modules/chart.js/dist/chart.umd.js','utf8'));
+ if(u.startsWith('http')) return r.respond({status:404,body:''}); r.continue();});
+const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('dialog',d=>d.accept());
+await p.evaluateOnNewDocument(()=>{window.__DEV='a'; localStorage.setItem('sproutly_theme_override_v1',JSON.stringify({mode:'light',until:Date.now()+3600e3}))});
+await p.goto('file://'+html); await new Promise(r=>setTimeout(r,2000));
+await p.evaluate(()=>{switchTab('meds'); document.getElementById('medName').value='Ibuprofeno'; document.getElementById('medDose').value='1,5 ml'; document.getElementById('medFrequency').value='8'; document.getElementById('medDuration').value='7'; handleAddMedication(new Event('submit'));});
+await new Promise(r=>setTimeout(r,1500));
+const m=S.docs.carlos_ignacio_guillen.meds;
+console.log('saved:',m.map(x=>`${x.name} dur=${x.durationDays||'-'} ends=${x.endsAt?x.endsAt.slice(0,10):'-'}`));
+const lists=async()=>p.evaluate(()=>({active:[...document.querySelectorAll('#medsList > div h3')].map(e=>e.textContent), finished:[...document.querySelectorAll('#medsList details p.text-sm')].map(e=>e.textContent.split(' ·')[0].trim())}));
+console.log('lists:',JSON.stringify(await lists()));
+await p.evaluate(()=>finishMed('med-old')); await new Promise(r=>setTimeout(r,1200));
+console.log('after finish Fototerapia:',JSON.stringify(await lists()),'| server finishedAt:',!!S.docs.carlos_ignacio_guillen.meds.find(x=>x.id==='med-old').finishedAt);
+console.log('Inicio card:',await p.$eval('#insActiveMedsCount',e=>e.textContent),'|',await p.$eval('#insNextMedTitle',e=>e.textContent));
+const ib=S.docs.carlos_ignacio_guillen.meds.find(x=>x.name==='Ibuprofeno').id;
+await p.evaluate(id=>{openDurSheet(id); stepDur(3); document.getElementById('durReason').value='Tos persistente';},ib); await new Promise(r=>setTimeout(r,300));
+console.log('preview:',await p.$eval('#durPreview',e=>e.textContent)); await p.screenshot({path:'/tmp/dur.png'});
+await p.evaluate(()=>saveDuration()); await new Promise(r=>setTimeout(r,1200));
+const ibs=S.docs.carlos_ignacio_guillen.meds.find(x=>x.id===ib); console.log('extended:',ibs.durationDays,ibs.endsAt.slice(0,10),JSON.stringify(ibs.durationChanges.map(c=>[c.from,c.to,c.reason])));
+await p.evaluate(id=>{openDurSheet(id); for(let i=0;i<9;i++) stepDur(-1); saveDuration();},ib); await new Promise(r=>setTimeout(r,1200));
+const ib2=S.docs.carlos_ignacio_guillen.meds.find(x=>x.id===ib); console.log('shortened to',ib2.durationDays,'-> lists:',JSON.stringify(await lists()));
+await p.evaluate(()=>{document.querySelector('#medsList details').open=true; document.getElementById('medsList').scrollIntoView();}); await new Promise(r=>setTimeout(r,400));
+await p.screenshot({path:'/tmp/meds.png'});
+await p.evaluate(()=>{window.scrollTo(0,document.getElementById('medForm').getBoundingClientRect().top+scrollY-80)}); await p.screenshot({path:'/tmp/medform.png'});
+console.log('errors',errs); await b.close();
