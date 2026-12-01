@@ -92,6 +92,8 @@ box-shadow: 0 4px 14px -4px rgba(27, 67, 50, 0.08);
 }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+main p, main h3, main h4 { overflow-wrap: anywhere; }
+main canvas { max-width: 100%; }
 </style>
 </head>
 <body class="bg-sprout-50 text-sprout-800 dark:bg-sprout-950 dark:text-sprout-50 min-h-screen transition-colors duration-200">
@@ -572,10 +574,10 @@ Ambos
 <p class="text-xs text-sprout-600/80 dark:text-sprout-300/80">Edita hora, onzas o tipo · Usa "+ Continuar" si se durmió y siguió comiendo</p>
 </div>
 <div class="flex items-center gap-2 flex-wrap">
-<select id="caregiverFilter" onchange="renderTimeline()" class="px-3 py-1.5 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-xs font-bold focus:outline-none">
+<select id="caregiverFilter" onchange="renderTimeline()" class="max-w-[9.5rem] truncate px-3 py-1.5 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-xs font-bold focus:outline-none">
 <option value="ALL">Todos</option>
 </select>
-<select id="eventTypeFilter" onchange="renderTimeline()" class="px-3 py-1.5 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-xs font-bold focus:outline-none">
+<select id="eventTypeFilter" onchange="renderTimeline()" class="max-w-[9.5rem] truncate px-3 py-1.5 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-xs font-bold focus:outline-none">
 <option value="ALL">Todo</option>
 <option value="feed">Tomas</option>
 <option value="diaper">Pañales</option>
@@ -798,20 +800,20 @@ Descargar PDF
 <!-- Barra Inferior con Botón Central + -->
 <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-sprout-950/95 backdrop-blur-md px-2 pt-2 soft-pill" style="padding-bottom: max(0.6rem, env(safe-area-inset-bottom));">
 <div class="max-w-md mx-auto flex items-end justify-around">
-<button type="button" data-tab="insights" onclick="switchTab('insights')" class="nav-btn w-16 py-1.5 rounded-2xl flex flex-col items-center gap-1 text-[11px] font-semibold text-sprout-600/60 dark:text-sprout-300/60 cursor-pointer">
+<button type="button" data-tab="insights" onclick="switchTab('insights')" class="nav-btn w-[3.6rem] min-[360px]:w-16 py-1.5 rounded-2xl flex flex-col items-center gap-1 text-[11px] font-semibold text-sprout-600/60 dark:text-sprout-300/60 cursor-pointer">
 <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
 <span>Inicio</span>
-</button><button type="button" data-tab="feeding" onclick="switchTab('feeding')" class="nav-btn w-16 py-1.5 rounded-2xl flex flex-col items-center gap-1 text-[11px] font-semibold text-sprout-600/60 dark:text-sprout-300/60 cursor-pointer">
+</button><button type="button" data-tab="feeding" onclick="switchTab('feeding')" class="nav-btn w-[3.6rem] min-[360px]:w-16 py-1.5 rounded-2xl flex flex-col items-center gap-1 text-[11px] font-semibold text-sprout-600/60 dark:text-sprout-300/60 cursor-pointer">
 <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
 <span>Bitácora</span>
 </button>
 <button type="button" onclick="openQuickActionSheet()" title="Registrar" class="w-14 h-14 -mt-7 mb-1 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white flex items-center justify-center shadow-lg cursor-pointer">
 <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
 </button>
-<button type="button" data-tab="growth" onclick="switchTab('growth')" class="nav-btn w-16 py-1.5 rounded-2xl flex flex-col items-center gap-1 text-[11px] font-semibold text-sprout-600/60 dark:text-sprout-300/60 cursor-pointer">
+<button type="button" data-tab="growth" onclick="switchTab('growth')" class="nav-btn w-[3.6rem] min-[360px]:w-16 py-1.5 rounded-2xl flex flex-col items-center gap-1 text-[11px] font-semibold text-sprout-600/60 dark:text-sprout-300/60 cursor-pointer">
 <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
 <span>Crecer</span>
-</button><button type="button" data-tab="meds" onclick="switchTab('meds')" class="nav-btn w-16 py-1.5 rounded-2xl flex flex-col items-center gap-1 text-[11px] font-semibold text-sprout-600/60 dark:text-sprout-300/60 cursor-pointer">
+</button><button type="button" data-tab="meds" onclick="switchTab('meds')" class="nav-btn w-[3.6rem] min-[360px]:w-16 py-1.5 rounded-2xl flex flex-col items-center gap-1 text-[11px] font-semibold text-sprout-600/60 dark:text-sprout-300/60 cursor-pointer">
 <svg class="w-[22px] h-[22px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
 <span>Salud</span>
 </button>
@@ -2088,7 +2090,7 @@ const n = countIn(f.id);
 const canDelete = !f.isDefault && n === 0;
 return `<div class="relative rounded-2xl ${palette[i % palette.length]} dark:bg-sprout-800 dark:text-white p-3 cursor-pointer" onclick="openDocsFolder('${f.id}')">
 <div class="flex items-center justify-between">${FOLDER_ICON}${canDelete ? `<button type="button" onclick="event.stopPropagation(); deleteFolder('${f.id}')" class="text-[11px] font-bold opacity-60 cursor-pointer" title="Borrar carpeta">Borrar</button>` : ''}</div>
-<p class="text-sm font-extrabold mt-2 leading-tight">${escapeHtml(f.name)}</p>
+<p class="text-sm font-extrabold mt-2 leading-tight break-words">${escapeHtml(f.name)}</p>
 <p class="text-[11px] opacity-75 mt-0.5">${f.date ? escapeHtml(formatDateShortOnly(f.date)) + ' · ' : ''}${n} elemento${n === 1 ? '' : 's'}</p>
 </div>`;
 }).join('');
@@ -3485,7 +3487,7 @@ const topRecent = [...state.events].sort((a, b) => new Date(b.timestamp) - new D
 if (topRecent.length) {
 recentList.safeHTML = topRecent.map(ev => {
 const dt = new Date(ev.timestamp);
-const tag = ev.kind === 'feed' ? `${ev.ounces} oz · ${ev.feedType}` : ev.kind === 'sleep' ? `Sueño · ${formatDurationMins(ev.durationMinutes || 0)}` : `Pañal · ${ev.diaperType}`;
+const tag = ev.kind === 'feed' ? `${ev.ounces} oz · ${escapeHtml(ev.feedType)}` : ev.kind === 'sleep' ? `Sueño · ${formatDurationMins(ev.durationMinutes || 0)}` : `Pañal · ${escapeHtml(ev.diaperType)}`;
 const sty = ev.kind === 'feed' ? { row: 'bg-mint-200 dark:bg-mint-800/60', chip: 'bg-mint-500 text-mint-900', d: 'M9 3h6m-5 0v3l-2 3v10a2 2 0 002 2h4a2 2 0 002-2V9l-2-3V3' }
 : ev.kind === 'sleep' ? { row: 'bg-sprout-100 dark:bg-sprout-800/60', chip: 'bg-sprout-600 text-white', d: 'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z' }
 : { row: 'bg-peach-100 dark:bg-sprout-900/60', chip: 'bg-peach-400 text-white', d: 'M4 7h16l-1.5 6.5A5 5 0 0113.6 17h-3.2a5 5 0 01-4.9-3.5L4 7z' };
@@ -3602,6 +3604,7 @@ select.appendChild(opt);
 });
 if ([...caregivers].includes(currentVal)) select.value = currentVal;
 }
+let timelineLimit = 80;
 window.renderTimeline = function () {
 populateCaregiverFilter();
 const caregiverFilter = document.getElementById('caregiverFilter').value;
@@ -3615,12 +3618,14 @@ if (!filtered.length) {
 container.innerHTML = `<div class="text-center py-10 text-xs text-sprout-600/70">No hay registros aún.</div>`;
 return;
 }
-container.innerHTML = filtered.map(ev => {
+// Solo los más recientes; el resto con "Ver más" para no trabar teléfonos con meses de datos
+const shown = filtered.slice(0, timelineLimit);
+container.innerHTML = shown.map(ev => {
 const dt = new Date(ev.timestamp);
-let badge = 'PÑ', title = `Pañal · ${ev.diaperType}`, subtitle = 'Cambio de pañal';
+let badge = 'PÑ', title = `Pañal · ${escapeHtml(ev.diaperType)}`, subtitle = 'Cambio de pañal';
 if (ev.kind === 'feed') {
 badge = 'OZ';
-title = `${ev.ounces} oz · ${ev.feedType}`;
+title = `${ev.ounces} oz · ${escapeHtml(ev.feedType)}`;
 subtitle = `Próxima: ${formatTimeOnly(new Date(dt.getTime() + (ev.intervalHours || 3) * 3600 * 1000))}${ev.note ? ' · ' + escapeHtml(ev.note) : ''}`;
 } else if (ev.kind === 'sleep') {
 badge = 'SL';
@@ -3628,8 +3633,9 @@ title = `Sueño · ${formatDurationMins(ev.durationMinutes || 0)}`;
 subtitle = ev.note ? escapeHtml(ev.note) : 'Descanso registrado';
 }
 return `<div class="rounded-2xl bg-sprout-50/90 dark:bg-sprout-900/60 p-3.5 flex items-start justify-between gap-2"> <div class="flex items-start gap-3 min-w-0"> <div class="w-9 h-9 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center font-extrabold text-xs shrink-0">${badge}</div> <div class="min-w-0"> <div class="flex flex-wrap items-center gap-2"> <span class="text-sm font-bold text-sprout-800 dark:text-white">${title}</span> <span class="text-[11px] font-semibold text-sprout-600/80 dark:text-sprout-300/80">${formatDateTimeShort(dt)}</span> </div> <p class="text-xs text-sprout-700 dark:text-sprout-200 mt-0.5 truncate">${subtitle}</p> <p class="text-[11px] text-sprout-600/75 dark:text-sprout-300/75 mt-1">Por: ${escapeHtml(ev.caregiver || 'Cuidador')}</p> </div> </div> <div class="flex items-center gap-1 shrink-0"> ${ev.kind === 'feed' ?`<button type="button" onclick="openEditEventModal('${ev.id}', true)" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-sprout-200/80 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">+ Continuar</button>`: ''} <button type="button" onclick="openEditEventModal('${ev.id}', false)" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-white dark:bg-sprout-950 text-sprout-700 dark:text-sprout-200 cursor-pointer">Editar</button> <button type="button" onclick="deleteEvent('${ev.id}')" class="text-xs text-sprout-600/60 hover:text-rose-500 px-1.5 py-1 cursor-pointer">✕</button> </div> </div>`;
-}).join('');
+}).join('') + (filtered.length > shown.length ? `<button type="button" onclick="showMoreTimeline()" class="w-full py-3 rounded-2xl bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 text-sm font-bold cursor-pointer">Ver más (${filtered.length - shown.length} anteriores)</button>` : '');
 };
+window.showMoreTimeline = function () { timelineLimit += 120; renderTimeline(); };
 // AudioContext persistente y Notificaciones Automáticas
 let sharedAudioCtx = null;
 function unlockAudioContext() {
@@ -4200,7 +4206,10 @@ doc.setFontSize(14);
 doc.text(`Sproutly - ${getBabyName()}`, 14, 20);
 doc.setFont('helvetica', 'normal');
 doc.setFontSize(11);
-doc.text(doc.splitTextToSize(buildSummaryText(), 180), 14, 32);
+// Texto en varias páginas; las fuentes del PDF no traen la flecha
+const pdfLines = doc.splitTextToSize(buildSummaryText().replace(/→/g, '->'), 180);
+let y = 32;
+pdfLines.forEach(line => { if (y > 282) { doc.addPage(); y = 20; } doc.text(line, 14, y); y += 5.2; });
 doc.save(`sproutly-${getBabyName().toLowerCase().replace(/\s+/g, '-')}.pdf`);
 showToast('PDF descargado');
 };
@@ -4265,7 +4274,7 @@ updateAlertPermissionLabel();
 // GitHub Pages guarda la página en caché unos minutos y la app instalada puede
 // quedarse con una versión vieja. Se compara con version.json (sin caché) al abrir,
 // al volver a la app y cada 5 minutos; si hay versión nueva, se recarga sola.
-const APP_VERSION = '20261130180811';
+const APP_VERSION = '20261201124712';
 async function checkForUpdate() {
 try {
 const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
@@ -4295,15 +4304,15 @@ await initFirebaseIfEnabled();
 // Desbloquear audio al primer toque en pantalla móvil
 document.body.addEventListener('touchstart', unlockAudioContext, { once: true, passive: true });
 document.body.addEventListener('click', unlockAudioContext, { once: true });
+let tickCount = 0;
 setInterval(() => {
+tickCount++;
 updateNowHero();
-if (Date.now() % 30000 < 1000) renderNotifications();
-applyThemeAuto();
 updateSleepTimerUI();
-updateKPIs();
-renderInsightsTab();
-renderMeds();
 checkScheduledAlerts();
+// Lo pesado cada 15 s (los cambios de datos ya refrescan al instante)
+if (tickCount % 15 === 0) { applyThemeAuto(); updateKPIs(); renderInsightsTab(); renderMeds(); }
+if (tickCount % 30 === 0) renderNotifications();
 }, 1000);
 window.addEventListener('online', () => { updateSyncBadge(); syncPendingQueue(false); });
 window.addEventListener('offline', () => { updateSyncBadge(); });
