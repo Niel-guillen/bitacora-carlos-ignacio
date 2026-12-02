@@ -1,7 +1,7 @@
 // Sproutly: permite abrir la app sin conexión.
 // La página siempre se pide primero a internet (para recibir versiones nuevas)
 // y solo si no hay señal se usa la copia guardada.
-const VERSION = '20261201175135';
+const VERSION = '20261202144248';
 const SHELL = 'sproutly-shell-' + VERSION;
 const LIBS = 'sproutly-libs-v1';
 const SHELL_FILES = ['./', './manifest.webmanifest', './icons/logo.svg', './icons/icon-192.png', './icons/apple-touch-icon.png'];

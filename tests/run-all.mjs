@@ -2,7 +2,7 @@
 import { spawnSync } from 'child_process';
 import path from 'path';
 const html = path.resolve('../index.html');
-const tests = ['banner', 'archive', 'sync', 'multi', 'ux', 'anim', 'cal', 'plans', 'cel', 'timer', 'docs', 'tasks', 'meds', 'members', 'qa'];
+const tests = ['report', 'banner', 'archive', 'sync', 'multi', 'ux', 'anim', 'cal', 'plans', 'cel', 'timer', 'docs', 'tasks', 'meds', 'members', 'qa'];
 const benign = /Failed to load resource|version\.json|ERR_FAILED|net::/;
 let failed = 0;
 for (const t of tests) {
