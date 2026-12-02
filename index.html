@@ -20,7 +20,7 @@
 // Abrir sin conexión (solo en la web publicada)
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
-<link rel="stylesheet" href="app.css?v=20261202144248" />
+<link rel="stylesheet" href="app.css?v=20261202145409" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
@@ -424,7 +424,19 @@ Ver todo →
 </section>
 <!-- TAB 2: TOMAS, SUEÑO Y PAÑALES -->
 <section id="tab-feeding" class="tab-panel hidden space-y-6">
-<div id="repeatLastBanner" class="hidden rounded-3xl bg-gradient-to-br from-mint-400 via-mint-300 to-mint-200 dark:from-sprout-700 dark:to-sprout-900 p-4 soft-pill flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<!-- Última toma (estilo Inicio) -->
+<div class="rounded-3xl p-5 flex flex-col justify-between space-y-4 soft-pill bg-sprout-600 dark:bg-sprout-700">
+<div>
+<div class="flex items-center gap-2.5"><span class="w-9 h-9 rounded-xl bg-white/15 text-mint-400 flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v3l-2 3v10a2 2 0 002 2h4a2 2 0 002-2V9l-2-3V3"/></svg></span><span class="text-xs font-extrabold uppercase tracking-wider text-mint-400">Última toma</span></div>
+<p id="feedHeroMain" class="text-2xl font-extrabold text-white mt-3">--</p>
+<p id="feedHeroSub" class="text-xs font-medium text-white/80 mt-1">--</p>
+</div>
+<div class="flex items-center justify-between gap-2 text-[11px] text-white/80">
+<span id="feedHeroNext">Próxima: --</span>
+<span id="feedHeroToday" class="font-bold px-2.5 py-1 rounded-full bg-white/15 text-white">Hoy: --</span>
+</div>
+</div>
+<div id="repeatLastBanner" class="hidden rounded-3xl bg-mint-200 dark:bg-sprout-800 p-4 soft-pill flex flex-col sm:flex-row sm:items-center justify-between gap-3">
 <div>
 <p class="text-xs font-bold uppercase tracking-wider text-mint-800 dark:text-mint-400">Acceso Rápido</p>
 <p id="repeatLastText" class="text-sm font-bold text-sprout-800 dark:text-white">Repetir última toma...</p>
@@ -441,35 +453,30 @@ Repetir ahora
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 <div class="lg:col-span-5 space-y-6">
 <!-- Formulario de Toma -->
-<div class="soft-card rounded-3xl p-5 sm:p-6">
-<div class="flex items-center justify-between mb-3">
-<h2 class="text-base font-bold text-sprout-800 dark:text-white">Registrar Toma</h2>
-<button type="button" onclick="setNowInFeedForm()" class="text-xs font-bold text-sprout-600 dark:text-sprout-300 hover:underline cursor-pointer">
-Ahora
-</button>
-</div>
+<div class="rounded-3xl p-5 sm:p-6 soft-pill bg-mint-300 dark:bg-mint-800">
+<div class="flex items-center justify-between gap-2 mb-3"><div class="flex items-center gap-2.5 min-w-0"><span class="w-9 h-9 rounded-xl bg-white/70 text-mint-700 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v3l-2 3v10a2 2 0 002 2h4a2 2 0 002-2V9l-2-3V3"/></svg></span><h2 class="text-xs font-extrabold uppercase tracking-wider text-mint-800 dark:text-mint-300">Registrar toma</h2></div><button type="button" onclick="setNowInFeedForm()" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/70 dark:bg-sprout-950/40 text-mint-900 dark:text-white cursor-pointer">Ahora</button></div>
 <!-- Atajos rápidos de hora -->
 <div class="flex flex-wrap gap-1.5 mb-3">
-<button type="button" onclick="setRelativeTimeInFeedForm(0)" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 cursor-pointer">Ahora</button>
-<button type="button" onclick="setRelativeTimeInFeedForm(15)" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 cursor-pointer">Hace 15m</button>
-<button type="button" onclick="setRelativeTimeInFeedForm(30)" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 cursor-pointer">Hace 30m</button>
-<button type="button" onclick="setRelativeTimeInFeedForm(60)" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 cursor-pointer">Hace 1h</button>
+<button type="button" onclick="setRelativeTimeInFeedForm(0)" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-white/70 dark:bg-sprout-950/40 text-mint-800 dark:text-mint-300 cursor-pointer">Ahora</button>
+<button type="button" onclick="setRelativeTimeInFeedForm(15)" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-white/70 dark:bg-sprout-950/40 text-mint-800 dark:text-mint-300 cursor-pointer">Hace 15m</button>
+<button type="button" onclick="setRelativeTimeInFeedForm(30)" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-white/70 dark:bg-sprout-950/40 text-mint-800 dark:text-mint-300 cursor-pointer">Hace 30m</button>
+<button type="button" onclick="setRelativeTimeInFeedForm(60)" class="text-[11px] font-bold px-2.5 py-1 rounded-xl bg-white/70 dark:bg-sprout-950/40 text-mint-800 dark:text-mint-300 cursor-pointer">Hace 1h</button>
 </div>
 <form id="feedingForm" onsubmit="handleAddFeeding(event)" class="space-y-4">
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 <div>
 <label for="feedDatetime" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Fecha y hora *</label>
-<input type="datetime-local" id="feedDatetime" onchange="updateNextFeedPreview()" required class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
+<input type="datetime-local" id="feedDatetime" onchange="updateNextFeedPreview()" required class="w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
 </div>
 <div>
 <label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Cantidad (onzas) *</label>
-<input type="number" step="0.5" min="0" max="32" id="feedOunces" required placeholder="Ej. 3.5" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
+<input type="number" step="0.5" min="0" max="32" id="feedOunces" required placeholder="Ej. 3.5" class="w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
 </div>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 <div>
 <label for="feedType" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Tipo de leche *</label>
-<select id="feedType" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500">
+<select id="feedType" class="w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500">
 <option value="Leche Materna">Leche Materna</option>
 <option value="Fórmula">Fórmula</option>
 <option value="Ambas">Ambas (Materna + Fórmula)</option>
@@ -477,7 +484,7 @@ Ahora
 </div>
 <div>
 <label for="feedInterval" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Próxima toma cada</label>
-<select id="feedInterval" onchange="updateNextFeedPreview()" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500">
+<select id="feedInterval" onchange="updateNextFeedPreview()" class="w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500">
 <option value="1.5">1.5 horas</option>
 <option value="2">2 horas</option>
 <option value="2.5">2.5 horas</option>
@@ -489,14 +496,14 @@ Ahora
 </div>
 <div>
 <label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Nota rápida</label>
-<input type="text" id="feedNote" placeholder="Ej. Se durmió comiendo y despertó a seguir..." class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
+<input type="text" id="feedNote" placeholder="Ej. Se durmió comiendo y despertó a seguir..." class="w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
 <div class="flex flex-wrap gap-1.5 mt-2">
-<button type="button" onclick="appendQuickNote('feedNote', 'Buena toma')" class="text-[11px] px-2.5 py-1 rounded-full bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 font-semibold cursor-pointer">+ Buena toma</button>
-<button type="button" onclick="appendQuickNote('feedNote', 'Se durmió a mitad')" class="text-[11px] px-2.5 py-1 rounded-full bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 font-semibold cursor-pointer">+ Se durmió a mitad</button>
-<button type="button" onclick="appendQuickNote('feedNote', 'Pequeño reflujo')" class="text-[11px] px-2.5 py-1 rounded-full bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 font-semibold cursor-pointer">+ Reflujo</button>
+<button type="button" onclick="appendQuickNote('feedNote', 'Buena toma')" class="text-[11px] px-2.5 py-1 rounded-full bg-white/70 dark:bg-sprout-950/40 text-mint-800 dark:text-mint-300 font-semibold cursor-pointer">+ Buena toma</button>
+<button type="button" onclick="appendQuickNote('feedNote', 'Se durmió a mitad')" class="text-[11px] px-2.5 py-1 rounded-full bg-white/70 dark:bg-sprout-950/40 text-mint-800 dark:text-mint-300 font-semibold cursor-pointer">+ Se durmió a mitad</button>
+<button type="button" onclick="appendQuickNote('feedNote', 'Pequeño reflujo')" class="text-[11px] px-2.5 py-1 rounded-full bg-white/70 dark:bg-sprout-950/40 text-mint-800 dark:text-mint-300 font-semibold cursor-pointer">+ Reflujo</button>
 </div>
 </div>
-<div class="rounded-2xl bg-sprout-100/80 dark:bg-sprout-800/60 p-3 flex items-center justify-between gap-2">
+<div class="rounded-2xl bg-white/60 dark:bg-sprout-950/40 p-3 flex items-center justify-between gap-2">
 <div>
 <p class="text-[11px] font-bold text-sprout-700 dark:text-sprout-200">Próxima toma estimada</p>
 <p id="formNextFeedPreview" class="text-sm font-extrabold text-sprout-800 dark:text-white">--:--</p>
@@ -516,14 +523,14 @@ Guardar Toma
 </form>
 </div>
 <!-- Cambio de Pañal + Registro Manual de Sueño -->
-<div class="soft-card rounded-3xl p-5 space-y-4">
+<div class="rounded-3xl p-5 space-y-4 soft-pill bg-peach-100 dark:bg-sprout-800">
 <div>
-<h3 class="text-sm font-bold text-sprout-800 dark:text-white mb-2.5">Pañal rápido (Ahora)</h3>
+<div class="flex items-center justify-between gap-2 mb-3"><div class="flex items-center gap-2.5 min-w-0"><span class="w-9 h-9 rounded-xl bg-white/80 text-peach-500 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5c3.5 4.2 6 7.4 6 10.5a6 6 0 01-12 0c0-3.1 2.5-6.3 6-10.5z"/></svg></span><h2 class="text-xs font-extrabold uppercase tracking-wider text-peach-500">Pañal rápido · ahora</h2></div></div>
 <div class="grid grid-cols-3 gap-2.5">
 <button type="button" onclick="quickLogDiaper('Pipí')" class="py-3 px-2 rounded-2xl bg-mint-300 hover:bg-mint-400 dark:bg-mint-800 text-sprout-800 dark:text-sprout-100 font-bold text-xs transition cursor-pointer">
 Pipí
 </button>
-<button type="button" onclick="quickLogDiaper('Popó')" class="py-3 px-2 rounded-2xl bg-peach-200 hover:bg-peach-400/60 dark:bg-sprout-800/70 text-sprout-800 dark:text-sprout-100 font-bold text-xs transition cursor-pointer">
+<button type="button" onclick="quickLogDiaper('Popó')" class="py-3 px-2 rounded-2xl bg-white hover:bg-peach-200 dark:bg-sprout-800/70 text-sprout-800 dark:text-sprout-100 font-bold text-xs transition cursor-pointer">
 Popó
 </button>
 <button type="button" onclick="quickLogDiaper('Ambos')" class="py-3 px-2 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white font-bold text-xs transition cursor-pointer">
@@ -532,7 +539,7 @@ Ambos
 </div>
 </div>
 <div class="pt-2">
-<button type="button" onclick="openManualSleepModal()" class="w-full py-2.5 px-4 rounded-2xl bg-sprout-100 hover:bg-sprout-200 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 text-xs font-bold transition cursor-pointer">
+<button type="button" onclick="openManualSleepModal()" class="w-full py-2.5 px-4 rounded-2xl bg-white/80 hover:bg-white dark:bg-sprout-900 text-sprout-800 dark:text-sprout-100 text-xs font-bold transition cursor-pointer">
 + Agregar siesta o sueño con hora exacta
 </button>
 </div>
@@ -543,7 +550,7 @@ Ambos
 <div class="soft-card rounded-3xl p-5 sm:p-6">
 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
 <div>
-<h2 class="text-base font-bold text-sprout-800 dark:text-white">Historial Diario</h2>
+<h2 class="flex items-center gap-2.5 text-base font-bold text-sprout-800 dark:text-white"><span class="w-9 h-9 rounded-xl bg-mint-300 dark:bg-sprout-800 text-mint-700 dark:text-mint-400 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>Historial diario</h2>
 <p class="text-xs text-sprout-600/80 dark:text-sprout-300/80">Edita hora, onzas o tipo · Usa "+ Continuar" si se durmió y siguió comiendo</p>
 </div>
 <div class="flex items-center gap-2 flex-wrap">
@@ -565,61 +572,62 @@ Ambos
 </section>
 <!-- TAB 3: CRECIMIENTO -->
 <section id="tab-growth" class="tab-panel hidden space-y-6">
+<!-- Última medida (estilo Inicio) -->
+<div class="rounded-3xl p-5 flex flex-col justify-between space-y-4 soft-pill bg-peach-100 dark:bg-sprout-800">
+<div>
+<div class="flex items-center gap-2.5"><span class="w-9 h-9 rounded-xl bg-white/80 text-peach-500 flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></span><span class="text-xs font-extrabold uppercase tracking-wider text-peach-500">Última medida</span></div>
+<p id="growthHeroMain" class="text-2xl font-extrabold text-sprout-800 dark:text-white mt-3">-- kg · -- cm</p>
+<p id="growthHeroSub" class="text-xs font-medium text-sprout-700/80 dark:text-sprout-300/80 mt-1">Agrega la primera medida</p>
+</div>
+<div class="flex items-center justify-between gap-2 text-[11px] text-sprout-700/80 dark:text-sprout-300/80">
+<span id="growthHeroDate">Último control: --</span>
+<button type="button" onclick="document.getElementById('growthWeight').focus(); document.getElementById('growthForm').scrollIntoView({ behavior: 'smooth', block: 'center' });" class="font-bold px-2.5 py-1 rounded-full bg-white/70 dark:bg-sprout-950/40 text-sprout-800 dark:text-white cursor-pointer">+ Nueva medida</button>
+</div>
+</div>
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 <div class="lg:col-span-4 space-y-6">
-<div class="soft-card rounded-3xl p-5 sm:p-6">
-<h2 class="text-base font-bold text-sprout-800 dark:text-white mb-4">Nuevo Control</h2>
+<div class="rounded-3xl p-5 sm:p-6 soft-pill bg-mint-300 dark:bg-mint-800">
+<div class="flex items-center justify-between gap-2 mb-3"><div class="flex items-center gap-2.5 min-w-0"><span class="w-9 h-9 rounded-xl bg-white/70 text-mint-700 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 14l3-3 3 3 5-5"/></svg></span><h2 class="text-xs font-extrabold uppercase tracking-wider text-mint-800 dark:text-mint-300">Nueva medida</h2></div></div>
 <form id="growthForm" onsubmit="handleAddGrowth(event)" class="space-y-4">
 <div>
 <label for="growthDate" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Fecha *</label>
-<input type="date" id="growthDate" required class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
+<input type="date" id="growthDate" required class="w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
 </div>
 <div class="grid grid-cols-2 gap-3">
 <div>
 <label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Peso (kg) *</label>
-<input type="number" step="0.01" min="0.5" max="35" id="growthWeight" required placeholder="Ej. 4.35" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
+<input type="number" step="0.01" min="0.5" max="35" id="growthWeight" required placeholder="Ej. 4.35" class="w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
 </div>
 <div>
 <label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Talla (cm) *</label>
-<input type="number" step="0.1" min="25" max="130" id="growthHeight" required placeholder="Ej. 54.5" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
+<input type="number" step="0.1" min="25" max="130" id="growthHeight" required placeholder="Ej. 54.5" class="w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
 </div>
 </div>
 <div>
 <label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Nota</label>
-<input type="text" id="growthNote" placeholder="Ej. Control mensual" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
+<input type="text" id="growthNote" placeholder="Ej. Control mensual" class="w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
 </div>
 <button type="submit" class="w-full py-2.5 px-4 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-sm font-bold transition cursor-pointer">
 Guardar Medición
 </button>
 </form>
 </div>
-<div class="rounded-3xl p-5 soft-pill bg-gradient-to-br from-mint-400 via-mint-300 to-mint-200 dark:from-sprout-700 dark:to-sprout-900 space-y-1.5">
-<h3 class="text-xs font-bold uppercase tracking-wider text-mint-800 dark:text-mint-400">Tendencia</h3>
-<p id="growthTrendSummary" class="text-sm font-bold text-sprout-800 dark:text-white">Agrega al menos 2 controles.</p>
-<p id="growthDeltaSummary" class="text-xs text-sprout-700 dark:text-sprout-200"></p>
+<div class="rounded-3xl p-5 soft-pill bg-sprout-600 dark:bg-sprout-700 space-y-1.5">
+<div class="flex items-center gap-2.5 mb-2"><span class="w-9 h-9 rounded-xl bg-white/15 text-mint-400 flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></span><h3 class="text-xs font-extrabold uppercase tracking-wider text-mint-400">Tendencia</h3></div>
+<p id="growthTrendSummary" class="text-sm font-bold text-white">Agrega al menos 2 controles.</p>
+<p id="growthDeltaSummary" class="text-xs text-white/80"></p>
 </div>
 </div>
 <div class="lg:col-span-8 space-y-6">
 <div class="soft-card rounded-3xl p-5 sm:p-6">
-<h2 class="text-base font-bold text-sprout-800 dark:text-white mb-3">Curva de Peso (kg) y Talla (cm)</h2>
+<h2 class="flex items-center gap-2.5 text-base font-bold text-sprout-800 dark:text-white mb-3"><span class="w-9 h-9 rounded-xl bg-mint-300 dark:bg-sprout-800 text-mint-700 dark:text-mint-400 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 14l3-3 3 3 5-5"/></svg></span>Curva de peso y talla</h2>
 <div class="h-64">
 <canvas id="growthChart"></canvas>
 </div>
 </div>
-<div class="soft-card rounded-3xl p-5 sm:p-6 overflow-x-auto">
-<h3 class="text-sm font-bold text-sprout-800 dark:text-white mb-3">Historial de Mediciones</h3>
-<table class="w-full text-left text-xs sm:text-sm">
-<thead>
-<tr class="text-sprout-600/80 dark:text-sprout-300/80">
-<th class="py-2 pr-3">Fecha</th>
-<th class="py-2 px-3">Peso</th>
-<th class="py-2 px-3">Talla</th>
-<th class="py-2 px-3">Variación</th>
-<th class="py-2 pl-3">Nota / Cuidador</th>
-</tr>
-</thead>
-<tbody id="growthTableBody" class="divide-y divide-sprout-100 dark:divide-sprout-800/60"></tbody>
-</table>
+<div class="soft-card rounded-3xl p-5 sm:p-6">
+<h3 class="flex items-center gap-2.5 text-base font-bold text-sprout-800 dark:text-white mb-3"><span class="w-9 h-9 rounded-xl bg-peach-100 dark:bg-sprout-800 text-peach-500 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg></span>Historial de medidas</h3>
+<div id="growthTableBody" class="space-y-2"></div>
 </div>
 </div>
 </div>
@@ -636,8 +644,8 @@ Guardar Medición
 <button type="button" onclick="switchTab('reports')" class="w-full py-3 rounded-2xl bg-mint-400 hover:bg-mint-500 text-mint-900 text-sm font-extrabold cursor-pointer">Preparar reporte</button>
 </div>
 <!-- Preguntas para el pediatra -->
-<div class="rounded-3xl p-5 space-y-3 soft-pill bg-gradient-to-br from-mint-300 to-mint-200 dark:from-sprout-800 dark:to-sprout-900">
-<h2 class="flex items-center gap-2 text-base font-bold text-mint-800 dark:text-white"><span class="w-8 h-8 rounded-xl bg-white/80 text-mint-700 flex items-center justify-center shrink-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>Preguntas para el pediatra</h2>
+<div class="rounded-3xl p-5 space-y-3 soft-pill bg-mint-300 dark:bg-mint-800">
+<h2 class="flex items-center gap-2 text-base font-bold text-mint-800 dark:text-white"><span class="w-9 h-9 rounded-xl bg-white/80 text-mint-700 flex items-center justify-center shrink-0"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span>Preguntas para el pediatra</h2>
 <p class="text-xs text-mint-700 dark:text-sprout-300/80 -mt-1">Anótenlas cuando surjan; salen en el reporte.</p>
 <div id="questionsList" class="space-y-2"></div>
 <form onsubmit="addQuestion(event)" class="flex gap-2">
@@ -647,10 +655,10 @@ Guardar Medición
 </form>
 </div>
 <!-- Diario de salud -->
-<div class="rounded-3xl p-5 space-y-3 soft-pill bg-gradient-to-br from-peach-100 to-mint-200 dark:from-sprout-800 dark:to-sprout-900">
+<div class="rounded-3xl p-5 space-y-3 soft-pill bg-peach-100 dark:bg-sprout-800">
 <div class="flex items-start justify-between gap-3">
 <div>
-<h2 class="flex items-center gap-2 text-base font-bold text-sprout-800 dark:text-white"><span class="w-8 h-8 rounded-xl bg-white/80 text-peach-500 flex items-center justify-center shrink-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3v6a4 4 0 008 0V3M10 13v3a5 5 0 0010 0v-2M20 12a2 2 0 100-4 2 2 0 000 4z"/></svg></span>Diario de salud</h2>
+<h2 class="flex items-center gap-2 text-base font-bold text-sprout-800 dark:text-white"><span class="w-9 h-9 rounded-xl bg-white/80 text-peach-500 flex items-center justify-center shrink-0"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 3v6a4 4 0 008 0V3M10 13v3a5 5 0 0010 0v-2M20 12a2 2 0 100-4 2 2 0 000 4z"/></svg></span>Diario de salud</h2>
 <p class="text-xs text-sprout-600/80 dark:text-sprout-300/80">Síntomas, temperatura y notas. Van incluidos en el reporte para el pediatra.</p>
 </div>
 <button type="button" onclick="openHealthSheet()" class="shrink-0 px-3.5 py-2 rounded-xl bg-sprout-600 text-white text-xs font-bold cursor-pointer">+ Registrar</button>
@@ -663,7 +671,7 @@ Guardar Medición
 <div id="docsCard" class="rounded-3xl p-5 space-y-3 soft-pill bg-white dark:bg-sprout-900">
 <div class="flex items-start justify-between gap-3">
 <div class="min-w-0">
-<h2 class="flex items-center gap-2 text-base font-bold text-sprout-800 dark:text-white"><span class="w-8 h-8 rounded-xl bg-sprout-600 text-white flex items-center justify-center shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg></span>Documentos</h2>
+<h2 class="flex items-center gap-2 text-base font-bold text-sprout-800 dark:text-white"><span class="w-9 h-9 rounded-xl bg-sprout-600 text-mint-400 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg></span>Documentos</h2>
 <p id="docsUsage" class="text-[11px] text-sprout-600/80 dark:text-sprout-300/80 mt-1">Récipes, informes y exámenes en PDF.</p>
 </div>
 <div class="flex gap-1.5 shrink-0">
@@ -675,9 +683,9 @@ Guardar Medición
 <div id="docsFolders" class="grid grid-cols-2 gap-2"></div>
 <div id="docsFiles" class="space-y-2"></div>
 </div>
-<div class="rounded-3xl p-5 sm:p-6 soft-pill bg-mint-200 dark:bg-sprout-900 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="rounded-3xl p-5 sm:p-6 soft-pill bg-sprout-200 dark:bg-sprout-900 flex flex-col md:flex-row md:items-center justify-between gap-4">
 <div class="space-y-1">
-<h2 class="flex items-center gap-2 text-base font-bold text-sprout-800 dark:text-white"><span class="w-8 h-8 rounded-xl bg-white/80 text-mint-700 flex items-center justify-center shrink-0"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg></span>Alertas, sonido y calendario</h2>
+<h2 class="flex items-center gap-2 text-base font-bold text-sprout-800 dark:text-white"><span class="w-9 h-9 rounded-xl bg-white/80 text-mint-700 flex items-center justify-center shrink-0"><svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg></span>Alertas, sonido y calendario</h2>
 <p id="alertPermStatus" class="text-xs text-sprout-700 dark:text-sprout-200">
 Activa las notificaciones, prueba el tono o agenda en el calendario para recibir alarma nativa en tu teléfono aunque cierres Safari/Chrome.
 </p>
@@ -686,31 +694,31 @@ Activa las notificaciones, prueba el tono o agenda en el calendario para recibir
 <button type="button" onclick="requestNotificationPermission()" class="px-4 py-2.5 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-xs font-bold transition cursor-pointer">
 Activar Notificaciones
 </button>
-<button type="button" onclick="testAlertSoundAndNotify('Aviso de prueba en Sproutly')" class="px-4 py-2.5 rounded-2xl bg-sprout-100 hover:bg-sprout-200 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 text-xs font-bold transition cursor-pointer">
+<button type="button" onclick="testAlertSoundAndNotify('Aviso de prueba en Sproutly')" class="px-4 py-2.5 rounded-2xl bg-white/70 hover:bg-white dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 text-xs font-bold transition cursor-pointer">
 Probar sonido
 </button>
-<button type="button" onclick="scheduleNextFeedCalendar()" class="px-4 py-2.5 rounded-2xl bg-sprout-100 hover:bg-sprout-200 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 text-xs font-bold transition cursor-pointer">
+<button type="button" onclick="scheduleNextFeedCalendar()" class="px-4 py-2.5 rounded-2xl bg-white/70 hover:bg-white dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 text-xs font-bold transition cursor-pointer">
 Agendar próxima toma
 </button>
 </div>
 </div>
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-<div class="lg:col-span-5">
-<div class="soft-card rounded-3xl p-5 sm:p-6">
-<h2 class="text-base font-bold text-sprout-800 dark:text-white mb-4">Agregar Tratamiento / Vitamina</h2>
+<div id="medFormBox" class="hidden lg:block lg:col-span-5">
+<div class="rounded-3xl p-5 sm:p-6 soft-pill bg-mint-300 dark:bg-mint-800">
+<div class="flex items-center justify-between gap-2 mb-3"><div class="flex items-center gap-2.5 min-w-0"><span class="w-9 h-9 rounded-xl bg-white/70 text-mint-700 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 20.5l10-10a4.95 4.95 0 10-7-7l-10 10a4.95 4.95 0 107 7zM8.5 8.5l7 7"/></svg></span><h2 class="text-xs font-extrabold uppercase tracking-wider text-mint-800 dark:text-mint-300">Nuevo tratamiento o vitamina</h2></div><button type="button" onclick="toggleMedForm(false)" class="lg:hidden text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/70 dark:bg-sprout-950/40 text-mint-900 dark:text-white cursor-pointer">Cerrar</button></div>
 <form id="medForm" onsubmit="handleAddMedication(event)" class="space-y-4">
 <div>
 <label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Medicamento o suplemento *</label>
-<input type="text" id="medName" required placeholder="Ej. Vitamina D3" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
+<input type="text" id="medName" required placeholder="Ej. Vitamina D3" class="w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
 </div>
 <div class="grid grid-cols-2 gap-3">
 <div>
 <label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Dosis *</label>
-<input type="text" id="medDose" required placeholder="Ej. 0.5 ml" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
+<input type="text" id="medDose" required placeholder="Ej. 0.5 ml" class="w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
 </div>
 <div>
 <label for="medFrequency" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Frecuencia *</label>
-<select id="medFrequency" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500">
+<select id="medFrequency" class="w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500">
 <option value="4">Cada 4 horas</option>
 <option value="6">Cada 6 horas</option>
 <option value="8" selected>Cada 8 horas</option>
@@ -721,12 +729,12 @@ Agendar próxima toma
 </div>
 <div>
 <label for="medLastDose" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Última o primera dosis *</label>
-<input type="datetime-local" id="medLastDose" required class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
+<input type="datetime-local" id="medLastDose" required class="w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
 </div>
 <div class="grid grid-cols-2 gap-3">
 <div>
 <label for="medDuration" class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Duración</label>
-<select id="medDuration" onchange="document.getElementById('medDurationCustomBox').classList.toggle('hidden', this.value !== 'custom')" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500">
+<select id="medDuration" onchange="document.getElementById('medDurationCustomBox').classList.toggle('hidden', this.value !== 'custom')" class="w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500">
 <option value="">Continuo (sin fin)</option>
 <option value="3">3 días</option>
 <option value="5">5 días</option>
@@ -739,12 +747,12 @@ Agendar próxima toma
 </div>
 <div id="medDurationCustomBox" class="hidden">
 <label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Días</label>
-<input type="number" id="medDurationCustom" min="1" max="365" inputmode="numeric" placeholder="Ej. 21" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
+<input type="number" id="medDurationCustom" min="1" max="365" inputmode="numeric" placeholder="Ej. 21" class="w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
 </div>
 </div>
 <div>
 <label class="block text-xs font-bold mb-1 text-sprout-700 dark:text-sprout-200">Nota</label>
-<input type="text" id="medNote" placeholder="Ej. Dar después de comer" class="w-full px-3 py-2 rounded-xl bg-sprout-50 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
+<input type="text" id="medNote" placeholder="Ej. Dar después de comer" class="w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-sprout-950 text-sm focus:outline-none focus:ring-2 focus:ring-sprout-500" />
 </div>
 <button type="submit" class="w-full py-2.5 px-4 rounded-2xl bg-sprout-600 hover:bg-sprout-700 text-white text-sm font-bold transition cursor-pointer">
 Guardar Tratamiento
@@ -754,7 +762,7 @@ Guardar Tratamiento
 </div>
 <div class="lg:col-span-7">
 <div class="soft-card rounded-3xl p-5 sm:p-6">
-<h2 class="text-base font-bold text-sprout-800 dark:text-white mb-4">Tratamientos y Próximas Dosis</h2>
+<div class="flex items-center justify-between gap-2 mb-4"><h2 class="flex items-center gap-2.5 text-base font-bold text-sprout-800 dark:text-white"><span class="w-9 h-9 rounded-xl bg-mint-300 dark:bg-sprout-800 text-mint-700 dark:text-mint-400 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 20.5l10-10a4.95 4.95 0 10-7-7l-10 10a4.95 4.95 0 107 7zM8.5 8.5l7 7"/></svg></span>Tratamientos</h2><button type="button" onclick="toggleMedForm(true)" class="lg:hidden shrink-0 px-3.5 py-2 rounded-xl bg-sprout-600 text-white text-xs font-bold cursor-pointer">+ Agregar</button></div>
 <div id="medsList" class="space-y-3"></div>
 </div>
 </div>
@@ -3840,6 +3848,7 @@ select.appendChild(opt);
 if ([...caregivers].includes(currentVal)) select.value = currentVal;
 }
 let timelineLimit = 80;
+const TL_ICON = { feed: ['bg-mint-300 text-mint-700 dark:bg-mint-800 dark:text-mint-300', '<svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v3l-2 3v10a2 2 0 002 2h4a2 2 0 002-2V9l-2-3V3"/></svg>'], diaper: ['bg-peach-100 text-peach-500 dark:bg-sprout-800', '<svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5c3.5 4.2 6 7.4 6 10.5a6 6 0 01-12 0c0-3.1 2.5-6.3 6-10.5z"/></svg>'], sleep: ['bg-sprout-600 text-mint-400', '<svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>'] };
 window.renderTimeline = function () {
 populateCaregiverFilter();
 const caregiverFilter = document.getElementById('caregiverFilter').value;
@@ -3857,17 +3866,17 @@ return;
 const shown = filtered.slice(0, timelineLimit);
 container.innerHTML = shown.map(ev => {
 const dt = new Date(ev.timestamp);
-let badge = 'PÑ', title = `Pañal · ${escapeHtml(ev.diaperType)}`, subtitle = 'Cambio de pañal';
+let badge = 'diaper', title = `Pañal · ${escapeHtml(ev.diaperType)}`, subtitle = 'Cambio de pañal';
 if (ev.kind === 'feed') {
-badge = 'OZ';
+badge = 'feed';
 title = `${ev.ounces} oz · ${escapeHtml(ev.feedType)}`;
 subtitle = `Próxima: ${formatTimeOnly(new Date(dt.getTime() + (ev.intervalHours || 3) * 3600 * 1000))}${ev.note ? ' · ' + escapeHtml(ev.note) : ''}`;
 } else if (ev.kind === 'sleep') {
-badge = 'SL';
+badge = 'sleep';
 title = `Sueño · ${formatDurationMins(ev.durationMinutes || 0)}`;
 subtitle = ev.note ? escapeHtml(ev.note) : 'Descanso registrado';
 }
-return `<div class="rounded-2xl bg-sprout-50/90 dark:bg-sprout-900/60 p-3.5 flex items-start justify-between gap-2"> <div class="flex items-start gap-3 min-w-0"> <div class="w-9 h-9 rounded-xl bg-sprout-100 dark:bg-sprout-800 text-sprout-700 dark:text-sprout-200 flex items-center justify-center font-extrabold text-xs shrink-0">${badge}</div> <div class="min-w-0"> <div class="flex flex-wrap items-center gap-2"> <span class="text-sm font-bold text-sprout-800 dark:text-white">${title}</span> <span class="text-[11px] font-semibold text-sprout-600/80 dark:text-sprout-300/80">${formatDateTimeShort(dt)}</span> </div> <p class="text-xs text-sprout-700 dark:text-sprout-200 mt-0.5 truncate">${subtitle}</p> <p class="text-[11px] text-sprout-600/75 dark:text-sprout-300/75 mt-1">Por: ${escapeHtml(ev.caregiver || 'Cuidador')}</p> </div> </div> <div class="flex items-center gap-1 shrink-0"> ${ev.kind === 'feed' ?`<button type="button" onclick="openEditEventModal('${ev.id}', true)" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-sprout-200/80 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">+ Continuar</button>`: ''} <button type="button" onclick="openEditEventModal('${ev.id}', false)" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-white dark:bg-sprout-950 text-sprout-700 dark:text-sprout-200 cursor-pointer">Editar</button> <button type="button" onclick="deleteEvent('${ev.id}')" class="text-xs text-sprout-600/60 hover:text-rose-500 px-1.5 py-1 cursor-pointer">✕</button> </div> </div>`;
+return `<div class="rounded-2xl bg-sprout-50/90 dark:bg-sprout-900/60 p-3.5 flex items-start justify-between gap-2"> <div class="flex items-start gap-3 min-w-0"> <div class="w-9 h-9 rounded-xl ${TL_ICON[badge][0]} flex items-center justify-center shrink-0">${TL_ICON[badge][1]}</div> <div class="min-w-0"> <div class="flex flex-wrap items-center gap-2"> <span class="text-sm font-bold text-sprout-800 dark:text-white">${title}</span> <span class="text-[11px] font-semibold text-sprout-600/80 dark:text-sprout-300/80">${formatDateTimeShort(dt)}</span> </div> <p class="text-xs text-sprout-700 dark:text-sprout-200 mt-0.5 truncate">${subtitle}</p> <p class="text-[11px] text-sprout-600/75 dark:text-sprout-300/75 mt-1">Por: ${escapeHtml(ev.caregiver || 'Cuidador')}</p> </div> </div> <div class="flex items-center gap-1 shrink-0"> ${ev.kind === 'feed' ?`<button type="button" onclick="openEditEventModal('${ev.id}', true)" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-sprout-200/80 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 cursor-pointer">+ Continuar</button>`: ''} <button type="button" onclick="openEditEventModal('${ev.id}', false)" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-white dark:bg-sprout-950 text-sprout-700 dark:text-sprout-200 cursor-pointer">Editar</button> <button type="button" onclick="deleteEvent('${ev.id}')" class="text-xs text-sprout-600/60 hover:text-rose-500 px-1.5 py-1 cursor-pointer">✕</button> </div> </div>`;
 }).join('') + (filtered.length > shown.length ? `<button type="button" onclick="showMoreTimeline()" class="w-full py-3 rounded-2xl bg-sprout-100 dark:bg-sprout-800 text-sprout-800 dark:text-sprout-100 text-sm font-bold cursor-pointer">Ver más (${filtered.length - shown.length} anteriores)</button>` : '');
 };
 window.showMoreTimeline = function () { timelineLimit += 120; renderTimeline(); };
@@ -4172,16 +4181,20 @@ trendEl.textContent = 'Agrega al menos 2 controles.';
 deltaEl.textContent = '';
 }
 const tbody = document.getElementById('growthTableBody');
-tbody.innerHTML = [...sorted].reverse().map((row, idx, arr) => {
+tbody.innerHTML = sorted.length ? [...sorted].reverse().map((row, idx, arr) => {
 const prev = arr[idx + 1];
 let diffText = '—';
 if (prev) {
 const dW = (row.weightKg - prev.weightKg).toFixed(2);
 const dH = (row.heightCm - prev.heightCm).toFixed(1);
-diffText = `${dW >= 0 ? '+' : ''}${dW} kg / ${dH >= 0 ? '+' : ''}${dH} cm`;
+diffText = `${dW >= 0 ? '+' : ''}${dW} kg`;
 }
-return `<tr><td class="py-2.5 pr-3 font-semibold">${row.date}</td><td class="py-2.5 px-3 font-bold">${row.weightKg.toFixed(2)} kg</td><td class="py-2.5 px-3">${row.heightCm.toFixed(1)} cm</td><td class="py-2.5 px-3 text-xs font-bold text-sprout-600 dark:text-sprout-300">${diffText}</td><td class="py-2.5 pl-3 text-xs text-sprout-600/80 dark:text-sprout-300/80">${escapeHtml(row.note || '—')}</td></tr>`;
-}).join('');
+return `<div class="rounded-2xl ${idx === 0 ? 'bg-mint-300/70 dark:bg-mint-800' : 'bg-mint-200/70 dark:bg-sprout-800/60'} px-3.5 py-3 flex items-center gap-3">
+<div class="w-12 shrink-0 text-center"><p class="font-display text-lg font-extrabold text-mint-800 dark:text-white leading-none">${new Date(row.date + 'T12:00:00').getDate()}</p><p class="text-[10px] font-bold uppercase text-mint-700 dark:text-mint-400">${MONTHS_ES[new Date(row.date + 'T12:00:00').getMonth()]}</p></div>
+<div class="min-w-0 flex-1"><p class="text-sm font-extrabold text-mint-900 dark:text-white">${row.weightKg.toFixed(2)} kg · ${row.heightCm.toFixed(1)} cm</p><p class="text-[11px] text-mint-700/90 dark:text-sprout-300/80 truncate">${escapeHtml(row.note || (prev ? 'Control' : 'Primera medida'))}</p></div>
+${prev ? `<span class="shrink-0 text-[11px] font-bold px-2 py-1 rounded-full bg-white/80 dark:bg-sprout-950/50 text-mint-800 dark:text-mint-300">${diffText}</span>` : ''}
+</div>`;
+}).join('') : '<p class="text-xs text-mint-700/80 dark:text-sprout-300/80">Aún no hay medidas.</p>';
 renderGrowthChart();
 }
 function renderGrowthChart() {
@@ -4241,6 +4254,7 @@ document.getElementById('medDurationCustomBox').classList.add('hidden');
 setNowInMedForm();
 refreshAllUI();
 showToast('Tratamiento guardado');
+if (window.innerWidth < 1024) toggleMedForm(false);
 };
 window.markMedTakenNow = function (medId) {
 const med = state.meds.find(m => m.id === medId);
@@ -4692,6 +4706,40 @@ doc.save(name);
 showToast('PDF descargado');
 };
 window.downloadPdfReport = function () { const doc = buildReportPdf(); doc.save(reportFileName()); showToast('PDF descargado'); };
+// ---- Tarjetas principales de Bitácora y Crecer (mismo estilo que Inicio)
+function renderSectionHeroes() {
+const feeds = state.events.filter(e => e.kind === 'feed').sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+const m = document.getElementById('feedHeroMain');
+if (m) {
+const last = feeds[0];
+if (last) {
+const t = new Date(last.timestamp);
+m.textContent = `${agoText(Date.now() - t.getTime())} · ${last.ounces} oz`;
+document.getElementById('feedHeroSub').textContent = `${last.feedType || 'Toma'} a las ${formatTimeOnly(t)}${last.caregiver ? ' · ' + String(last.caregiver).split(' ')[0] : ''}`;
+const next = new Date(t.getTime() + (last.intervalHours || 3) * 3600000);
+document.getElementById('feedHeroNext').textContent = `${next.getTime() < Date.now() ? 'Tocaba' : 'Próxima'}: ${formatTimeOnly(next)}`;
+} else { m.textContent = 'Sin tomas todavía'; document.getElementById('feedHeroSub').textContent = 'Registra la primera abajo'; document.getElementById('feedHeroNext').textContent = 'Próxima: --'; }
+const start = new Date(); start.setHours(0, 0, 0, 0);
+const today = feeds.filter(f => new Date(f.timestamp) >= start);
+document.getElementById('feedHeroToday').textContent = `Hoy: ${today.length} · ${fmtN(today.reduce((s, f) => s + (parseFloat(f.ounces) || 0), 0), 1)} oz`;
+}
+const g = document.getElementById('growthHeroMain');
+if (g) {
+const gs = [...(state.growth || [])].sort((a, b) => new Date(a.date) - new Date(b.date));
+const L = gs[gs.length - 1], P = gs[gs.length - 2];
+if (L) {
+g.textContent = `${fmtN(L.weightKg, 2)} kg · ${fmtN(L.heightCm, 1)} cm`;
+const dd = P ? (new Date(L.date) - new Date(P.date)) / 86400000 : 0;
+document.getElementById('growthHeroSub').textContent = P && dd >= 1 ? `${L.weightKg >= P.weightKg ? '+' : '−'}${fmtN(Math.abs(L.weightKg - P.weightKg) * 1000 / dd, 0)} g por día desde el ${fmtD(new Date(P.date + 'T12:00:00').getTime())}` : 'Primera medida';
+document.getElementById('growthHeroDate').textContent = `Último control: ${fmtDY(new Date(L.date + 'T12:00:00').getTime())}`;
+}
+}
+}
+window.toggleMedForm = function (open) {
+const box = document.getElementById('medFormBox');
+box.classList.toggle('hidden', !open);
+if (open) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+};
 function triggerUndo(message, undoFn) {
 const banner = document.getElementById('undoBanner');
 document.getElementById('undoMessage').textContent = message;
@@ -4743,6 +4791,7 @@ renderTimeline();
 renderGrowthTab();
 renderMeds();
 renderHealth();
+renderSectionHeroes();
 renderQuestions();
 renderReportCard();
 if (!document.getElementById('tab-reports')?.classList.contains('hidden')) renderReportPage();
@@ -4756,7 +4805,7 @@ updateAlertPermissionLabel();
 // GitHub Pages guarda la página en caché unos minutos y la app instalada puede
 // quedarse con una versión vieja. Se compara con version.json (sin caché) al abrir,
 // al volver a la app y cada 5 minutos; si hay versión nueva, se recarga sola.
-const APP_VERSION = '20261202144248';
+const APP_VERSION = '20261202145409';
 async function checkForUpdate() {
 try {
 const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
@@ -4793,7 +4842,7 @@ updateNowHero();
 updateSleepTimerUI();
 checkScheduledAlerts();
 // Lo pesado cada 15 s (los cambios de datos ya refrescan al instante)
-if (tickCount % 15 === 0) { applyThemeAuto(); updateKPIs(); renderInsightsTab(); renderMeds(); }
+if (tickCount % 15 === 0) { applyThemeAuto(); updateKPIs(); renderInsightsTab(); renderMeds(); renderSectionHeroes(); }
 if (tickCount % 30 === 0) renderNotifications();
 }, 1000);
 window.addEventListener('online', () => { updateSyncBadge(); syncPendingQueue(false); });
